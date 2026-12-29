@@ -16,7 +16,7 @@ Pour poursuivre, lire les commentaires de la tâche avant de choisir une vidéo 
 | [V10](V10.md) | Trois icônes, une place | Chronologie ajoutée |
 | [V11](V11.md) | La lettre réagit au passage | Chronologie ajoutée |
 | [V12](V12.md) | Du solde au détail | Chronologie ajoutée |
-| [V13](V13.md) | Un cadre qui change de fonction | Passage ciblé |
+| [V13](V13.md) | Un cadre qui change de fonction | Chronologie ajoutée |
 | [V14](V14.md) | De la puce au dossier | Passage ciblé |
 | [V15](V15.md) | Un signal en plusieurs morceaux | Passage ciblé |
 | [V16](V16.md) | Autocollant dans un décor | Passage ciblé |
