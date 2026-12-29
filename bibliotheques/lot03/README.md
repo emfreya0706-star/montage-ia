@@ -13,7 +13,7 @@ Pour poursuivre, lire les commentaires de la tâche avant de choisir une vidéo 
 | Fiche | Sujet | État visuel |
 |---|---|---|
 | [V09](V09.md) | De l’onde à l’arbre | Chronologie ajoutée |
-| [V10](V10.md) | Trois icônes, une place | Passage ciblé |
+| [V10](V10.md) | Trois icônes, une place | Chronologie ajoutée |
 | [V11](V11.md) | La lettre réagit au passage | Passage ciblé |
 | [V12](V12.md) | Du solde au détail | Passage ciblé |
 | [V13](V13.md) | Un cadre qui change de fonction | Passage ciblé |
