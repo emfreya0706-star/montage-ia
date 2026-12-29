@@ -24,3 +24,12 @@ Ces consignes s’appliquent à ChatGPT, Codex et Claude. Répondre en français
 4. Une tâche terminée peut être close après vérification. Une fusion ne vaut pas validation artistique. Reporter uniquement les décisions explicites dans le registre, avec leur portée et leur provenance. Mettre à jour l’état global lors d’un changement d’étape.
 
 Pour le code partagé, exécuter `node outils/test.mjs` depuis la racine. Ces essais ne mesurent pas la qualité d’un rendu. Conserver les fichiers originaux et ne pas envoyer de ressources à un autre service sans accord.
+
+## Reprise obligatoire des validations d’Emmanuel · D09
+
+Avant de choisir une tâche, lire le [fil commun n°5](https://github.com/emfreya0706-star/montage-ia/issues/5) et les [validations complémentaires](projet/validations/README.md), y compris les propositions en attente et les dernières réponses. Le fil n°5 est un registre permanent, ne pas le réserver comme une mission. La consigne « on continue » signifie reprendre au dernier point explicitement validé, même si la décision vient d’une autre conversation. Ne pas redemander un accord déjà établi. Ne pas confondre la dernière contribution avec la dernière décision.
+
+- Produire, par défaut, un fichier neuf par contribution et une branche distincte à jour. Ne jamais remplacer une fiche existante, supprimer le travail d’un autre agent, réécrire l’historique partagé ou pousser de force. Ne pas écrire directement sur `main`.
+- Pour un travail déjà approuvé ailleurs, enregistrer ce qui a été validé, son périmètre, sa provenance et la version exacte dans une fiche séparée. Signaler cette fiche dans le fil n°5. Distinguer les autres suggestions. Une réponse « C » sans le texte de l’option ne suffit pas.
+- Si une proposition contredit une validation, garder l’acquis applicable et isoler la nouvelle version. Tout remplacement exige une décision explicite d’Emmanuel identifiant ce qui change. Un accord sur une variante ne modifie pas la règle générale. Continuer les autres travaux indépendants.
+- Avant de publier ou de fusionner une contribution ordinaire, vérifier sa base, la liste des fichiers et les écarts selon le [protocole](projet/validations/README.md). Ne pas fusionner automatiquement. Une correction de fichier commun doit être présentée séparément et conserver les décisions antérieures.
