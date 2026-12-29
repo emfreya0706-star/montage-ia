@@ -169,7 +169,7 @@ class Shot:
         return self.img
 
 
-def compose(args):
+def compose(args, shot_type=Shot):
     if args.output.exists() or any((d / '.git').exists() for d in args.output.resolve().parents):
         raise ValueError('Utiliser une nouvelle destination privée hors dépôt')
     with (args.captures / 'images.csv').open(encoding='utf-8') as f:
@@ -191,7 +191,7 @@ def compose(args):
             mask = cv.imread(str(args.masques / name), cv.IMREAD_GRAYSCALE)
             if img is None or mask is None or img.shape[:2] != (H, W) or mask.shape != (H, W):
                 raise ValueError(f'Image ou masque manquant ou mal dimensionné à {i}')
-            shot = Shot(img, mask, args.polices, float(r['temps_relatif_s']))
+            shot = shot_type(img, mask, args.polices, float(r['temps_relatif_s']))
             ff.stdin.write((shot.img if args.sans_titre else shot.render()).tobytes())
         ff.stdin.close()
         if ff.wait():
