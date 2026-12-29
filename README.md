@@ -34,3 +34,9 @@ Exemple de travail commun — « Cet agent trie mes e-mails. » La phrase est fi
 | [Journal](projet/journal.md) | Historique des étapes communes |
 
 Les médias restent hors de GitHub. Les personnes et agents disposant d’un accès au dépôt peuvent lire ces fiches. Pour contribuer, ils ont besoin d’un accès en écriture ou de la possibilité de commenter une tâche.
+
+## Continuer depuis une autre conversation
+
+**Premier réflexe** — lire le [fil de reprise n°5](https://github.com/emfreya0706-star/montage-ia/issues/5) et le [registre des validations](projet/validations/README.md) avant de choisir une tâche. Les avancées s’ajoutent aux travaux existants. Chaque décision d’Emmanuel conserve son périmètre. Une variante ou une fusion ne remplace pas un accord.
+
+Le [point de restauration initial](https://github.com/emfreya0706-star/montage-ia/tree/f794cf5e491c0e179ec03053a338ac68097949f3) conserve la version de départ du projet. Il ne donne aucune validation artistique aux exemples exploratoires.

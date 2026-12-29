@@ -20,3 +20,7 @@ Les sept passages, les idées d’animation et la répartition technique restent
 ## Prochain ajout
 
 Ajouter la date, la décision exacte, son contexte, sa portée, la tâche liée et l’éventuelle décision qu’elle remplace. Conserver l’historique. Une proposition d’agent ne devient une préférence qu’après confirmation d’Emmanuel.
+
+## D09 · Continuité des travaux · 29 décembre 2026
+
+Demande explicite d’Emmanuel dans la conversation de coordination du dépôt. Les travaux des différents agents sont complémentaires. Une décision déjà approuvée, y compris dans une autre conversation, doit être reprise sans être écrasée. Son remplacement nécessite un nouvel accord explicite précisant la portée du changement. Les agents consignent les validations et propositions séparément dans le [registre](validations/README.md) et les relient au [fil commun](https://github.com/emfreya0706-star/montage-ia/issues/5).
