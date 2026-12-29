@@ -1,0 +1,25 @@
+# Fichiers de travail et médias locaux
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+*.html
+prive/
+rushs/
+exports/
+node_modules/
+.DS_Store
+Thumbs.db

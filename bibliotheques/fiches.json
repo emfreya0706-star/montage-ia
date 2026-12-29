@@ -1,0 +1,266 @@
+{
+  "phase": "02.1.1",
+  "version": "0.3-recherche",
+  "statut": "Proposition ouverte à la discussion. Aucune approbation artistique déduite.",
+  "liberte": "Partir de l’intention. Réutiliser, combiner, inventer, simplifier ou laisser le plan sans effet. Les fiches n’énumèrent pas les seuls usages autorisés.",
+  "familles": [
+    "01 · Animations",
+    "02 · Typographies et texte animé",
+    "03 · Interfaces réalistes",
+    "04 · Cadrages et détourage",
+    "05 · Coupes et transitions",
+    "06 · Illustrations et plans réels",
+    "07 · Son et voix",
+    "08 · Couleur et lumière"
+  ],
+  "fiches": [
+    {
+      "video": "V01",
+      "debut": 31,
+      "fin": 34.5,
+      "titre": "Montrer où regarder",
+      "observation": "À gauche, une zone du logiciel est déjà marquée. La vue se rapproche du panneau de droite. Une bande colorée souligne ensuite une ligne de texte.",
+      "effets": [
+        "E01"
+      ],
+      "typographie": "Cadre, surlignage et zoom",
+      "etatTechnique": "Masque fixe disponible. Zoom et suivi du défilement à tester.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E01",
+          "nom": "Isoler une ligne de logiciel · e-mails",
+          "urls": [
+            "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/overlays.md"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand une phrase renvoie à un détail vérifiable dans une interface. Exemple — « Le client demande un remboursement ici. »",
+      "piste_de_depart": "Partir de la vraie capture anonymisée. Cadrer la ligne, attendre que l’image se stabilise, puis la surligner au moment où elle est citée.",
+      "risque_a_evaluer": "Si la ligne est absente ou illisible, on risque de suggérer une preuve inexistante.",
+      "autre_idee_non_testee": "Un message peut se détacher du reste de la boîte puis rejoindre sa catégorie. Une vue fixe peut aussi suffire.",
+      "exigence_de_fond": "Ne pas inventer de résultat. Utiliser une vraie capture anonymisée si elle sert de preuve.",
+      "test_possible": "La phrase surlignée reste entière et lisible sur téléphone. Aucune donnée privée ne doit être visible."
+    },
+    {
+      "video": "V02",
+      "debut": 6,
+      "fin": 8.75,
+      "titre": "Faire comprendre un grand nombre",
+      "observation": "À 6 s on lit 19 millions. À 6,75 s on lit 20 millions. Les petits carrés dispersés s’alignent ensuite et la phrase se complète.",
+      "effets": [
+        "E08",
+        "E21"
+      ],
+      "typographie": "Grand chiffre, unité plus discrète",
+      "etatTechnique": "Le compteur est confirmé à l’image. Le lien avec le code de la grille reste à tester.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E08",
+          "nom": "Chiffre et grille",
+          "urls": [
+            "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/motion.md"
+          ]
+        },
+        {
+          "id": "E21",
+          "nom": "Compteur · Counter",
+          "urls": [
+            "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/GlassWidgets.tsx"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand la quantité est l’idée centrale et qu’elle est sourcée. Exemple fictif — « Sur 100 messages, 20 exigent une réponse. »",
+      "piste_de_depart": "Fixer le total et l’unité. Faire converger les cases vers une grille. Dans cet exemple seulement, colorer exactement 20 cases sur 100. Maintenir le résultat immobile.",
+      "risque_a_evaluer": "Un défilement peut rendre une date ou une version difficile à retenir. Une date peut tout de même être animée pour raconter une évolution.",
+      "autre_idee_non_testee": "Pour raconter 2023–2026, les années peuvent défiler. Pour une date de rendez-vous, comparer à un affichage fixe. Les carrés peuvent aussi représenter des éléments à classer sans fonction de comptage.",
+      "exigence_de_fond": "Préserver les chiffres, les unités et les preuves. Une proportion représentée doit être justifiée.",
+      "test_possible": "Vérifier la valeur finale, l’unité, la source et l’échelle de la grille. Le nombre de cases de l’original n’a pas été compté."
+    },
+    {
+      "video": "V03",
+      "debut": 28.75,
+      "fin": 31.75,
+      "titre": "Annoncer plusieurs étapes",
+      "observation": "Trois points d’interrogation numérotés apparaissent sur le plan du présentateur. Le premier numéro se retrouve seul sur fond noir avec une phrase qui se construit.",
+      "effets": [
+        "E04",
+        "E09"
+      ],
+      "typographie": "Mots courts, nombre stable, un mot en couleur",
+      "etatTechnique": "Conversion des sous-titres disponible. Apparition des repères à tester.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E04",
+          "nom": "Repères numérotés",
+          "urls": [
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/overlays.md",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/motion.md"
+          ]
+        },
+        {
+          "id": "E09",
+          "nom": "Mot en accent",
+          "urls": [
+            "https://github.com/remotion-dev/skills/blob/main/skills/remotion-captions/SKILL.md",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/captions.md",
+            "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/reels.tsx"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand tu annonces un nombre précis d’étapes que tu vas réellement expliquer. Exemple — « L’agent lit, classe et prépare la réponse. »",
+      "piste_de_depart": "Créer un repère par étape, puis conserver le même numéro pour développer le premier point. Synchroniser les mots avec la prise de parole réelle.",
+      "risque_a_evaluer": "Plusieurs repères peuvent faire croire que des étapes vont suivre.",
+      "autre_idee_non_testee": "Utiliser un seul fil qui relie trois mots ou le laisser devenir un chemin entre des actions.",
+      "exigence_de_fond": "Ne pas attribuer au discours un ordre ou une promesse absente.",
+      "test_possible": "Les trois étapes annoncées sont traitées dans le bon ordre. Les repères ne masquent ni visage ni geste."
+    },
+    {
+      "video": "V04",
+      "debut": 2,
+      "fin": 5.5,
+      "titre": "Remplir une liste au fil de la phrase",
+      "observation": "Sur l’image assombrie, une fiche translucide change légèrement d’angle. Les lignes 01, 02 puis 03 se remplissent successivement.",
+      "effets": [
+        "E02"
+      ],
+      "typographie": "Titre court, chiffres alignés et texte courant",
+      "etatTechnique": "Recette à prototyper. Le mouvement exact n’a pas été mesuré.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E02",
+          "nom": "Liste sur le présentateur",
+          "urls": [
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/overlays.md",
+            "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand le spectateur doit retenir plusieurs critères ensemble. Exemple — « Vérifie l’expéditeur, l’objet et la pièce jointe. »",
+      "piste_de_depart": "Placer un titre court, réserver la hauteur des lignes, puis les révéler une par une sans déplacer celles déjà lues. Tester l’inclinaison séparément.",
+      "risque_a_evaluer": "L’inclinaison peut rendre un texte long moins lisible.",
+      "autre_idee_non_testee": "Une liste peut se transformer en deux colonnes ou disparaître à mesure que chaque tâche se termine.",
+      "exigence_de_fond": "Conserver le sens et la lisibilité de chaque élément essentiel.",
+      "test_possible": "Les lettres restent nettes même sur le côté incliné. Le dernier point a le temps d’être lu."
+    },
+    {
+      "video": "V05",
+      "debut": 12,
+      "fin": 15.75,
+      "titre": "Garder le regard au même endroit",
+      "observation": "Deux écritures jaunes se combinent. Une ligne verticale traverse un œil et reste au centre quand le cadrage s’élargit.",
+      "effets": [
+        "E05",
+        "E10"
+      ],
+      "typographie": "Accent manuscrit, mot principal en capitales",
+      "etatTechnique": "Polices exactes non identifiées. Raccord et trait à tester.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E05",
+          "nom": "Repère sur l’œil",
+          "urls": [
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/vertical.md",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/overlays.md"
+          ]
+        },
+        {
+          "id": "E10",
+          "nom": "Titre à deux niveaux",
+          "urls": [
+            "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+            "https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand le propos concerne la position d’un détail. Exemple — « Garde ton œil sur cette ligne quand tu changes de plan. »",
+      "piste_de_depart": "Aligner le détail sur les deux plans, garder la ligne au même endroit, puis la retirer après l’explication. Distinguer les mots de liaison et le terme important.",
+      "risque_a_evaluer": "Le trait peut détourner le regard.",
+      "autre_idee_non_testee": "Le même principe peut relier un regard et un détail d’interface par un changement de plan, sans trait visible.",
+      "exigence_de_fond": "La position des éléments doit préserver les informations essentielles.",
+      "test_possible": "Le point suivi se trouve au même endroit avant et après la coupe. Les lettres ne recouvrent pas l’œil."
+    },
+    {
+      "video": "V06",
+      "debut": 14.5,
+      "fin": 16.9,
+      "titre": "Faire passer un mot derrière toi",
+      "observation": "Un grand mot jaune entre en biais vers 15 s et se redresse derrière la tête. Le cadrage descend ensuite et un autre mot se forme devant le corps.",
+      "effets": [
+        "E14",
+        "E20"
+      ],
+      "typographie": "Grand mot épais et courte phrase secondaire",
+      "etatTechnique": "Exemple de configuration disponible. Détourage et rendu en mouvement à valider.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E14",
+          "nom": "Texte derrière le sujet · Text behind head",
+          "urls": [
+            "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/guide.tsx",
+            "https://github.com/aaksa/facecammaxxing/blob/main/examples/text-behind.json",
+            "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/index.tsx",
+            "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/Film.tsx"
+          ]
+        },
+        {
+          "id": "E20",
+          "nom": "Texte animé · Kinetic text",
+          "urls": [
+            "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/reels.tsx",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/captions.md"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand un seul mot doit rester en mémoire. Exemple — sur « Cet agent trie mes e-mails », essayer uniquement « E-MAILS ».",
+      "piste_de_depart": "Placer le mot entre la scène et la silhouette détourée. Tester successivement la profondeur, le mouvement d’entrée puis le relief. La couleur se choisira séparément.",
+      "risque_a_evaluer": "Des lettres masquées par des cheveux ou une main risquent de gêner la lecture.",
+      "autre_idee_non_testee": "Un mot peut quitter le fond et devenir un titre de section. Le relief, la couleur et la profondeur peuvent varier séparément.",
+      "exigence_de_fond": "Conserver la lisibilité des informations essentielles et respecter les autorisations sur les images.",
+      "test_possible": "Inspecter les contours au ralenti puis lire le mot à vitesse normale. Aucun halo, aucune lettre essentielle cachée."
+    },
+    {
+      "video": "V07",
+      "debut": 10,
+      "fin": 13.99,
+      "titre": "Montrer le résultat d’un geste",
+      "observation": "On voit l’appareil dans les mains, puis une photo encadrée avec ses réglages. Le montage revient au geste avant de montrer une autre photo.",
+      "effets": [
+        "E06"
+      ],
+      "typographie": "Légende courte hors de la zone de preuve",
+      "etatTechnique": "Cadre et raccord à tester sur les rushs.",
+      "avis": "À étudier",
+      "note": "",
+      "ressources": [
+        {
+          "id": "E06",
+          "nom": "Photo résultat encadrée",
+          "urls": [
+            "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+            "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/overlays.md"
+          ]
+        }
+      ],
+      "hypothese_usage": "Quand une action produit un résultat visible. Exemple — « Je clique sur trier » puis apparition des messages réellement classés.",
+      "piste_de_depart": "Couper après le geste, présenter le résultat correspondant dans un cadre sobre et laisser assez de temps pour l’examiner.",
+      "risque_a_evaluer": "Un résultat isolé peut sembler lié au mauvais geste.",
+      "autre_idee_non_testee": "Une comparaison simultanée peut remplacer le passage successif du geste à son résultat.",
+      "exigence_de_fond": "Le résultat montré comme preuve doit vraiment correspondre à l’action filmée.",
+      "test_possible": "Le résultat correspond à l’action. Les informations ajoutées sont exactes et lisibles."
+    }
+  ]
+}

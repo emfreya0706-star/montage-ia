@@ -1,0 +1,605 @@
+{
+  "phase": "02.1.1",
+  "date": "2026-12-29",
+  "sources": [
+    {
+      "cle": "anthropics/skills/skills/frontend-design/SKILL.md",
+      "local": null,
+      "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+      "git_blob": "a5333457c414d20d625f307df945842c0952ecc3",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "anthropics/skills/skills/theme-factory/SKILL.md",
+      "local": null,
+      "url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md",
+      "git_blob": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "anthropics/skills/skills/frontend-design/LICENSE.txt",
+      "local": null,
+      "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/LICENSE.txt",
+      "git_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "anthropics/skills/skills/theme-factory/LICENSE.txt",
+      "local": null,
+      "url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/LICENSE.txt",
+      "git_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/SKILL.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/SKILL.md",
+      "git_blob": "bcc66d0529b5247e78399c28d427bf8af8f52895",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/LICENSE",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/LICENSE",
+      "git_blob": "ae06b37e1c5116ccfaa615ac25ec1aabf5658d8c",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/SKILL.md",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/SKILL.md",
+      "git_blob": "d1ca3ff51606f668b6e110154b2ec0e619d01751",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/LICENSE",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/LICENSE",
+      "git_blob": "1c34ded2971e9d45ca26c69fb92fb7b854700990",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/docs/motion-rules.md",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/docs/motion-rules.md",
+      "git_blob": "57bf70505b057dcba886bac213bde8c8d427bf05",
+      "licence": "MIT"
+    },
+    {
+      "cle": "deenukhan/animation-styles/SKILL.md",
+      "local": null,
+      "url": "https://github.com/deenukhan/animation-styles/blob/main/SKILL.md",
+      "git_blob": "9282a39f32edf63194269789fe7e660202f7c583",
+      "licence": "MIT"
+    },
+    {
+      "cle": "deenukhan/animation-styles/LICENSE",
+      "local": null,
+      "url": "https://github.com/deenukhan/animation-styles/blob/main/LICENSE",
+      "git_blob": "74051641c79afa590418f29fde8f25517a5c44e4",
+      "licence": "MIT"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/LICENSE",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/LICENSE",
+      "git_blob": "ac910de62354ed873c7e5c873a7ef58b73365bab",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "remotion-dev/skills/skills/remotion-best-practices/SKILL.md",
+      "local": null,
+      "url": "https://github.com/remotion-dev/skills/blob/main/skills/remotion-best-practices/SKILL.md",
+      "git_blob": "3501ecd1f60d7b6da8accd2363f2b43805d41584",
+      "licence": "À vérifier, lien seul"
+    },
+    {
+      "cle": "remotion-dev/skills/skills/remotion-captions/SKILL.md",
+      "local": null,
+      "url": "https://github.com/remotion-dev/skills/blob/main/skills/remotion-captions/SKILL.md",
+      "git_blob": "fc633c0346da959584b639ff6d60661f07442905",
+      "licence": "À vérifier, lien seul"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/.claude/skills/short-form-edit/SKILL.md",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/.claude/skills/short-form-edit/SKILL.md",
+      "git_blob": "2a50926e158013dc623322b430ba56ace4b17763",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/docs/EDITING-PLAYBOOK.md",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/docs/EDITING-PLAYBOOK.md",
+      "git_blob": "5e3db51b63697d35ebec36761bec182f37447738",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/references/types/vertical.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/types/vertical.md",
+      "git_blob": "cb3c2521cad7027de45cbca9ff437cc08cab30dc",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/references/overlays.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/overlays.md",
+      "git_blob": "a09835b4eb869987bde73097d3586d6559c96f71",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/references/captions.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/captions.md",
+      "git_blob": "db99d8bd20134bd2674c63152d540f1f4b3c4aa7",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/references/motion.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/motion.md",
+      "git_blob": "b68b008476f1060a5b14602cdb29cf6531d12d77",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/references/format.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/format.md",
+      "git_blob": "5daac45926b9a1f2fab0e770d9aebb93d10b2396",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "heygen-com/hyperframes/skills/hyperframes/references/runtimes.md",
+      "local": null,
+      "url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/references/runtimes.md",
+      "git_blob": "addf4e8771e2aba5479a315040e88a371970e0ba",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/.claude/skills/short-form-edit/references/plan-schema.md",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/.claude/skills/short-form-edit/references/plan-schema.md",
+      "git_blob": "17ed23b558b2f4a767445d87ba574c2745859185",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/.claude/skills/short-form-edit/references/quality-gates.md",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/.claude/skills/short-form-edit/references/quality-gates.md",
+      "git_blob": "7487d3682141a5d88dfb0db938153fa1188fa09a",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/.claude/skills/short-form-edit/references/reference-analysis.md",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/.claude/skills/short-form-edit/references/reference-analysis.md",
+      "git_blob": "4902b5093f16e439dfc25b3af800139417339430",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/.claude/skills/short-form-edit/scripts/validate-plan.mjs",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/.claude/skills/short-form-edit/scripts/validate-plan.mjs",
+      "git_blob": "0860bdab829b363f5f5df1678756e9b63dc9a7ef",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "nateherkai/herk-edit-kit/.claude/skills/short-form-edit/scripts/validate-footage.mjs",
+      "local": null,
+      "url": "https://github.com/nateherkai/herk-edit-kit/blob/main/.claude/skills/short-form-edit/scripts/validate-footage.mjs",
+      "git_blob": "4d4be237d1dd7313ea9cc4c8daa57b64f82bfadf",
+      "licence": "MIT hors marque et médias"
+    },
+    {
+      "cle": "deenukhan/animation-styles/src/catalog.ts",
+      "local": null,
+      "url": "https://github.com/deenukhan/animation-styles/blob/main/src/catalog.ts",
+      "git_blob": "455a638c9cf9c133e0b1c377ef14405173b2f614",
+      "licence": "MIT"
+    },
+    {
+      "cle": "deenukhan/animation-styles/src/kit.tsx",
+      "local": null,
+      "url": "https://github.com/deenukhan/animation-styles/blob/main/src/kit.tsx",
+      "git_blob": "dde74d2b0c2dbe42cfb6b63d8e516457d5c3ec05",
+      "licence": "MIT"
+    },
+    {
+      "cle": "anthropics/skills/skills/theme-factory/themes/ocean-depths.md",
+      "local": null,
+      "url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/themes/ocean-depths.md",
+      "git_blob": "b675126f53c49af7b6c3e00793a6d4773fb77af6",
+      "licence": "Apache-2.0"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/effects/index.tsx",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/index.tsx",
+      "git_blob": "046d2f342c37b8ee9b5818ce8f6dbdc65290060f",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/examples/text-behind.json",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/examples/text-behind.json",
+      "git_blob": "fade81dbc98b4d754a5046f3f441edd91eafb064",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/effects/GlassWidgets.tsx",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/GlassWidgets.tsx",
+      "git_blob": "62af21583c10beca1dba1719a98aa6e9ca1cd2d9",
+      "licence": "MIT"
+    },
+    {
+      "cle": "deenukhan/animation-styles/src/styles/drawn/boards.tsx",
+      "local": null,
+      "url": "https://github.com/deenukhan/animation-styles/blob/main/src/styles/drawn/boards.tsx",
+      "git_blob": "585af327695949afdba76c131545a11ea086ce8e",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/effects/reels.tsx",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/reels.tsx",
+      "git_blob": "94263b9405b7f658d81a0ce0b4acabbedae7f611",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/effects/guide.tsx",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/effects/guide.tsx",
+      "git_blob": "1e8a9a3a6790ac14ab117ec4a2787af06b4b98a8",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/lib/core.ts",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/lib/core.ts",
+      "git_blob": "32f6aad88af59974a9115e765f8571e8bd03a28d",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/Film.tsx",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/Film.tsx",
+      "git_blob": "0ff7ccb1e413c3cc5fc6a2c3462062d036f00e43",
+      "licence": "MIT"
+    },
+    {
+      "cle": "deenukhan/animation-styles/src/styles/3d/glass.ts",
+      "local": null,
+      "url": "https://github.com/deenukhan/animation-styles/blob/main/src/styles/3d/glass.ts",
+      "git_blob": "8223e3cff7961293a90b29f7ec8b157aabe8e02c",
+      "licence": "MIT"
+    },
+    {
+      "cle": "aaksa/facecammaxxing/remotion/src/lib/fonts.ts",
+      "local": null,
+      "url": "https://github.com/aaksa/facecammaxxing/blob/main/remotion/src/lib/fonts.ts",
+      "git_blob": "c14c58fe78a16191f8d3c9a9319605decd6813cc",
+      "licence": "MIT"
+    }
+  ],
+  "effets": [
+    {
+      "id": "E01",
+      "nom": "Isoler une ligne de logiciel · e-mails",
+      "repere": "V01 33.33",
+      "statut": "Repère visuel observé",
+      "methode": "Capture réelle anonymisée + rectangle cible normalisé x, y, largeur, hauteur. Convertir en pixels, assombrir le reste et laisser la ligne intacte. Recaler après tout défilement.",
+      "test": "La ligne est lisible sur téléphone, sans donnée privée ni faux résultat.",
+      "renvois": [
+        "anthropics/skills/skills/frontend-design/SKILL.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md"
+      ],
+      "outil": "focus.mjs + outil.mjs zone",
+      "ligne": null
+    },
+    {
+      "id": "E02",
+      "nom": "Liste sur le présentateur",
+      "repere": "V04 4",
+      "statut": "Repère visuel observé",
+      "methode": "Limiter la liste aux idées dites, poser un voile local et révéler chaque ligne sur sa phrase. Régler inclinaison et interligne séparément.",
+      "test": "Le visage reste visible et chaque ligne se lit sans pause.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md",
+        "anthropics/skills/skills/frontend-design/SKILL.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E03",
+      "nom": "Cartes comparatives en verre",
+      "repere": "V01 73.33 · V06 20",
+      "statut": "Repère visuel observé",
+      "methode": "Préparer deux captures de même échelle, libérer la silhouette, distinguer les cartes arrière et avant. Tester sans flou avant d’en ajouter.",
+      "test": "Contours stables et aucune carte ne masque les yeux ou la preuve.",
+      "renvois": [
+        "aaksa/facecammaxxing/remotion/src/effects/GlassWidgets.tsx",
+        "deenukhan/animation-styles/src/styles/3d/glass.ts"
+      ],
+      "outil": "GlassBehind / GlassFront",
+      "ligne": null
+    },
+    {
+      "id": "E04",
+      "nom": "Repères numérotés",
+      "repere": "V03 30.03",
+      "statut": "Repère visuel observé",
+      "methode": "Associer une étape à chaque phrase et relier les repères. Éclairer seulement l’étape active.",
+      "test": "L’ordre suit la démonstration, même après une coupe.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/motion.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E05",
+      "nom": "Repère sur l’œil",
+      "repere": "V05 13.33 · V05 20",
+      "statut": "Repère visuel observé",
+      "methode": "Repérer l’œil sur chaque plan, aligner les recadrages et garder le trait au même x. Utiliser la grille du lien 2 comme repère uniquement.",
+      "test": "Pas de saut latéral au raccord ni de trait sur la pupille hors démonstration.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/types/vertical.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E06",
+      "nom": "Photo résultat encadrée",
+      "repere": "V07 12.31 · I01",
+      "statut": "Repère visuel observé",
+      "methode": "Conserver le ratio de la photo, la centrer sur un passe-partout et composer une légende issue des données réelles.",
+      "test": "Aucune métadonnée inventée, résultat lisible sans recadrage destructif.",
+      "renvois": [
+        "anthropics/skills/skills/frontend-design/SKILL.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E07",
+      "nom": "Portrait en médaillon",
+      "repere": "V04 12",
+      "statut": "Repère visuel observé",
+      "methode": "Découper le visage en cercle, ancrer les puces dans l’espace libéré. Faire suivre le masque au mouvement.",
+      "test": "Pas de menton coupé ni d’interférence avec les sous-titres.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/types/vertical.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E08",
+      "nom": "Chiffre et grille",
+      "repere": "V02 8",
+      "statut": "Repère visuel observé",
+      "methode": "Vérifier la valeur, l’unité et la source. Placer le nombre en premier puis sa représentation sur la grille.",
+      "test": "La grille représente la bonne proportion ou reste clairement décorative.",
+      "renvois": [
+        "anthropics/skills/skills/frontend-design/SKILL.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/motion.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E09",
+      "nom": "Mot en accent",
+      "repere": "V03 20.02",
+      "statut": "Repère visuel observé",
+      "methode": "Convertir les repères SRT puis aligner le mot sur la voix avant de le colorer. Un segment SRT ne fournit pas la position précise de chaque mot.",
+      "test": "Vérifier accent, orthographe et synchronisation à vitesse normale.",
+      "renvois": [
+        "remotion-dev/skills/skills/remotion-captions/SKILL.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/captions.md",
+        "aaksa/facecammaxxing/remotion/src/effects/reels.tsx"
+      ],
+      "outil": "outil.mjs srt",
+      "ligne": null
+    },
+    {
+      "id": "E10",
+      "nom": "Titre à deux niveaux",
+      "repere": "V07 0 · I01 · I04 · I06",
+      "statut": "Repère visuel observé",
+      "methode": "Composer une ligne secondaire courte et un titre principal. Comparer empattements et sans-serif sur la même image.",
+      "test": "L’œil lit le titre avant la précision, même en miniature.",
+      "renvois": [
+        "anthropics/skills/skills/frontend-design/SKILL.md",
+        "anthropics/skills/skills/theme-factory/SKILL.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": null
+    },
+    {
+      "id": "E11",
+      "nom": "Panoramique filé · Whip pan",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Raccorder deux panoramiques de même sens à leur pic de vitesse. Régler la durée du flou.",
+      "test": "Direction continue et aucune image noire.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/motion.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 462
+    },
+    {
+      "id": "E12",
+      "nom": "Raccord de forme · Match cut",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Aligner deux formes ou gestes par échelle, point d’ancrage et direction avant la coupe.",
+      "test": "Le regard reste sur la même zone.",
+      "renvois": [
+        "nateherkai/herk-edit-kit/docs/EDITING-PLAYBOOK.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 463
+    },
+    {
+      "id": "E13",
+      "nom": "Zoom ponctuel · Punch-in",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Animer l’échelle autour des yeux sur un mot important. Contrôler la définition restante au pic.",
+      "test": "Aucun saut de cadrage involontaire.",
+      "renvois": [
+        "aaksa/facecammaxxing/remotion/src/effects/index.tsx"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 464
+    },
+    {
+      "id": "E14",
+      "nom": "Texte derrière le sujet · Text behind head",
+      "repere": "V06 15 · I02 · I03 · I04 · I05 · I06 · I07",
+      "statut": "Repère visuel observé",
+      "methode": "Superposer plan original, titre, puis copie détourée synchronisée. Tester en blanc uni. Ajouter perspective ou relief seulement après validation des contours.",
+      "test": "Cheveux et mains nets, aucun halo pendant le mouvement, mot toujours identifiable.",
+      "renvois": [
+        "aaksa/facecammaxxing/remotion/src/effects/guide.tsx",
+        "aaksa/facecammaxxing/examples/text-behind.json",
+        "aaksa/facecammaxxing/remotion/src/effects/index.tsx",
+        "aaksa/facecammaxxing/remotion/src/Film.tsx"
+      ],
+      "outil": "outil.mjs titre → text-behind / TextBehind",
+      "ligne": 465
+    },
+    {
+      "id": "E15",
+      "nom": "Écran partagé · Split screen",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Séparer preuve et visage en deux zones puis recadrer chaque source indépendamment.",
+      "test": "Le détail de l’interface reste lisible.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/types/vertical.md",
+        "heygen-com/hyperframes/skills/hyperframes/references/format.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 466
+    },
+    {
+      "id": "E16",
+      "nom": "Variation de vitesse · Speed ramp",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Placer les points de vitesse sur un geste sans parole puis revenir à vitesse réelle avant le résultat.",
+      "test": "Pas de voix accélérée ni de geste saccadé.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/format.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 467
+    },
+    {
+      "id": "E17",
+      "nom": "Arrêt sur image · Freeze frame",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Maintenir une image nette, y fixer une annotation, reprendre au mouvement suivant.",
+      "test": "Pas de syllabe coupée ni d’annotation fugitive.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 468
+    },
+    {
+      "id": "E18",
+      "nom": "Voile lumineux · Light leak",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Superposer une texture autorisée en réglant opacité et durée loin de l’information clé.",
+      "test": "Aucun voile sur le texte ou le visage.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/overlays.md"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 469
+    },
+    {
+      "id": "E19",
+      "nom": "Parallaxe · Parallax",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Séparer fond et premier plan, remplir la zone révélée puis déplacer les couches à des vitesses différentes.",
+      "test": "Aucun bord vide ou trou derrière le sujet.",
+      "renvois": [
+        "heygen-com/hyperframes/skills/hyperframes/references/motion.md",
+        "deenukhan/animation-styles/src/kit.tsx"
+      ],
+      "outil": "Piste documentaire",
+      "ligne": 470
+    },
+    {
+      "id": "E20",
+      "nom": "Texte animé · Kinetic text",
+      "repere": "V06 14,5–16,9 s",
+      "statut": "Mouvement observé",
+      "methode": "Aligner les groupes de mots sur la voix. Paramétrer entrée, durée de lecture et sortie. Comparer au carton de V01 à 20 s sans en déduire sa courbe de mouvement.",
+      "test": "Pas de mot perdu ni d’effet en retard.",
+      "renvois": [
+        "aaksa/facecammaxxing/remotion/src/effects/reels.tsx",
+        "heygen-com/hyperframes/skills/hyperframes/references/captions.md"
+      ],
+      "outil": "KINETIC_CAPTION",
+      "ligne": 471
+    },
+    {
+      "id": "E21",
+      "nom": "Compteur · Counter",
+      "repere": "V02 6–8,75 s",
+      "statut": "Mouvement observé",
+      "methode": "Le nombre passe de 19 à 20 millions. Une évolution, y compris une suite de dates, peut se prêter à ce mouvement. Préserver la valeur finale et son unité.",
+      "test": "Valeur finale exacte et source jointe.",
+      "renvois": [
+        "aaksa/facecammaxxing/remotion/src/effects/GlassWidgets.tsx"
+      ],
+      "outil": "fmt",
+      "ligne": 472
+    },
+    {
+      "id": "E22",
+      "nom": "Découpage papier · Paper cut-out",
+      "repere": "",
+      "statut": "Piste du texte uniquement",
+      "methode": "Créer un contour autour d’un masque, ajouter une texture discrète et décaler les entrées.",
+      "test": "Bord uniforme et sujet identifiable.",
+      "renvois": [
+        "deenukhan/animation-styles/src/kit.tsx",
+        "deenukhan/animation-styles/src/styles/drawn/boards.tsx"
+      ],
+      "outil": "Paper / Rough",
+      "ligne": 473
+    }
+  ],
+  "defauts": {
+    "X01": "Altération du sens",
+    "X02": "Fait inventé ou correction sans accord",
+    "X03": "Désynchronisation audiovisuelle manifeste",
+    "X04": "Suppression d’un passage essentiel",
+    "X05": "Mot ou phrase involontairement tronqué",
+    "X06": "Ressource utilisée sans droits appropriés",
+    "X07": "Modification non autorisée de la voix ou de l’image",
+    "X08": "Instruction impérative enfreinte",
+    "X09": "Fichier corrompu ou export incomplet",
+    "X10": "Contrôle annoncé mais jamais réalisé"
+  },
+  "statut": "Pistes à explorer. Aucune direction artistique validée."
+}

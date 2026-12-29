@@ -1,0 +1,75 @@
+{
+  "projet": "",
+  "version": "",
+  "modele": "B",
+  "notes": {
+    "technique": {
+      "note": null,
+      "preuve": ""
+    },
+    "narrative": {
+      "note": null,
+      "preuve": ""
+    },
+    "artistique": {
+      "note": null,
+      "preuve": ""
+    },
+    "conformite": {
+      "note": null,
+      "preuve": ""
+    }
+  },
+  "controles": {
+    "X01": {
+      "defaut": "Altération du sens",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X02": {
+      "defaut": "Fait inventé ou correction sans accord",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X03": {
+      "defaut": "Désynchronisation audiovisuelle manifeste",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X04": {
+      "defaut": "Suppression d’un passage essentiel",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X05": {
+      "defaut": "Mot ou phrase involontairement tronqué",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X06": {
+      "defaut": "Ressource utilisée sans droits appropriés",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X07": {
+      "defaut": "Modification non autorisée de la voix ou de l’image",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X08": {
+      "defaut": "Instruction impérative enfreinte",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X09": {
+      "defaut": "Fichier corrompu ou export incomplet",
+      "etat": "non vérifié",
+      "preuve": ""
+    },
+    "X10": {
+      "defaut": "Contrôle annoncé mais jamais réalisé",
+      "etat": "non vérifié",
+      "preuve": ""
+    }
+  }
+}
