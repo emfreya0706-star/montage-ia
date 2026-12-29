@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import csv
+import multiprocessing as mp
 from pathlib import Path
 import subprocess
 
@@ -35,7 +36,8 @@ def render(args):
              '-crf','14','-vf','scale=out_color_matrix=bt709,format=yuv420p',
              '-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
              '-movflags','+faststart',str(out)]
-    with ProcessPoolExecutor(max_workers=args.processus) as pool, subprocess.Popen(
+    # Les workers ne doivent pas hériter du tube de FFmpeg lors du démarrage.
+    with ProcessPoolExecutor(max_workers=args.processus, mp_context=mp.get_context('spawn')) as pool, subprocess.Popen(
             command,stdin=subprocess.PIPE) as enc:
         # Blocs courts pour borner les images en mémoire même avec un encodeur lent.
         for begin in range(0,len(stamps),30):
