@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Montage IA · Essai 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#20221f;font:15px/1.45 'Segoe UI',system-ui,sans-serif;--line:#d6d7ce;--accent:#175149}
+main{width:min(94%,940px);margin:auto}header,.row,footer,button{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:64px;border-bottom:1px solid var(--line);font-size:12px}header b{font-size:17px;letter-spacing:-.7px}header i{display:inline-block;width:17px;height:13px;border-left:7px solid var(--accent);border-right:7px solid var(--accent);transform:skew(-19deg);margin-right:9px}
+small,.eyebrow{font-size:11px;letter-spacing:1.55px;font-weight:650;text-transform:uppercase;color:#5d645e}.eyebrow{color:var(--accent)}
+.grid{display:grid;grid-template-columns: minmax(270px, .87fr) minmax(355px,1fr);align-items:center;gap:7%;padding:25px 3%}
+.player{width:min(100%,42vh);justify-self:center}canvas{display:block;width:100%;border-radius:16px;aspect-ratio:9/16;background:#161718;cursor:pointer}
+button,select,input{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer;background:transparent;border:1px solid #c1c6bf;border-radius:8px;padding:8px 11px;justify-content:center}button:hover,select:hover{border-color:var(--accent)}
+.tools{margin-top:11px;font-size:12px;gap:10px;font-variant-numeric:tabular-nums;white-space:nowrap}.tools button{background:var(--accent);color:white;min-width:72px;border:0}
+input[type=range]{accent-color:var(--accent);width:100%;cursor:pointer;height:5px;margin:9px 0}
+h1{font:normal clamp(40px,4.2vw,56px)/1.01 Georgia,serif;letter-spacing:-.052em;margin:10px 0 16px}
+p{color:#515752;margin:0 0 18px;font-size:14px}.line{padding:13px 0 16px;border-top:1px solid var(--line)}
+.line input[type=text]{display:block;background:transparent;width:100%;border:0;padding:0;letter-spacing:-.035em;font:700 24px Arial;margin:5px 0 12px}
+.row input[type=number]{background:transparent;border:1px solid #c1c6bf;border-radius:7px;padding:8px 4px 8px 9px;width:62px}
+.row label,select,.button{font-size:13px}select{max-width:65%;padding:8px}.tag{color:var(--accent);font-size:12px}
+details{border-top:1px solid var(--line);padding:11px 0;font-size:13px}
+summary{cursor:pointer;list-style:none;color:#343833;display:flex;justify-content:space-between;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}
+.tune{display:grid;grid-template-columns:125px 1fr 54px;align-items:center;gap:12px;margin:12px 0}.tune output{text-align:right}details p{font-size:13px;margin:10px 0 0}footer{border-top:1px solid var(--line);padding:14px 0;color:#58615c;font-size:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#182320;color:#ecf3eb;padding:15px;border-radius:8px;font-size:12px}#notice{color:#98320c}#notice:empty{display:none}
+@media(max-width:740px){header{height:44px}main{width:min(92%,460px)}.grid{display:flex;flex-direction:column;gap:16px;padding:12px 0}.player{width:min(100%,30svh)}.tools{margin-top:6px;gap:6px}.panel{width:100%}h1{font-size:34px}.eyebrow{display:none}p{font-size:13px;margin:8px 0}.line{padding:9px 0}footer{font-size:11px}header small{font-size:10px}}
+</style></head>
+<body><main><header><b><i></i>Montage IA</b><small>Typographie &nbsp; / &nbsp; 01</small></header>
+<div class="grid"><section class="player">
+<canvas width="1080" height="1920" id="c" aria-label="Animation de cinq secondes sur fond neutre"></canvas>
+<div class="row tools"><button id="play">Pause</button><input id="seek" aria-label="Image" type="range" min="0" max="149" step="1" value="0"><span id="time">0,00 s</span></div>
+</section>
+<section class="panel"><div class="eyebrow">Sous-titres &nbsp; / &nbsp; 5 secondes</div><h1>Mes <em>habitudes.</em></h1>
+<p>La première ligne reste en place. La seconde arrive par le bas. Clique sur le texte ci-dessous pour l’essayer avec tes mots.</p>
+<div class="line"><div class="row"><small>01 &nbsp; Parole</small><span class="tag" id="t0"></span></div>
+<input id="l0" type="text" aria-label="Ligne 1" maxlength="48" value="Je fais toujours attention">
+<div class="row"><select aria-label="Police 1" id="f0"><option value="0">Arial · Gras</option><option value="1" >Georgia · Italique</option><option value="2">Segoe UI · Gras</option><option value="3">Georgia · Romain</option></select><label>Taille &nbsp; <input id="s0" type="number" min="32" max="138" value="62"> px</label></div></div><div class="line"><div class="row"><small>02 &nbsp; Accent</small><span class="tag" id="t1"></span></div>
+<input id="l1" type="text" aria-label="Ligne 2" maxlength="48" value="à mes habitudes.">
+<div class="row"><select aria-label="Police 2" id="f1"><option value="0">Arial · Gras</option><option value="1" selected>Georgia · Italique</option><option value="2">Segoe UI · Gras</option><option value="3">Georgia · Romain</option></select><label>Taille &nbsp; <input id="s1" type="number" min="32" max="138" value="96"> px</label></div></div>
+<details><summary>Placement, encadré et mouvement</summary>
+<div class="tune">Hauteur du centre<input id="y" type="range" min="20" max="82" value="50"><output id="oy"></output>
+Marge minimale<input type="range" id="pad" min="3" max="20" value="9"><output id="opad"></output>
+Entrée de la suite<input type="range" id="start" min="12" max="111" value="45"><output id="ostart"></output>
+Montée<input type="range" id="rise" min="0" max="70" value="24"><output id="orise"></output>
+Durée d’entrée<input type="range" id="dur" min="1" max="18" value="4"><output id="odur"></output></div>
+<label><input type="checkbox" id="box"> Encadré clair, texte noir</label>
+<p>Le centrage sert à examiner les lettres. La position sur le visage et le buste se réglera sur les plans réels. Les tailles sont données pour une largeur de 1 080 px.</p></details>
+<details id="tech"><summary>Voir le code et les réglages actuels</summary><p>Le dessin ci-dessous est celui que le lecteur exécute à chaque image. La fonction utilise le contexte 2D « ctx » d’un canevas de 1 080 × 1 920 px.</p><pre id="code"></pre></details>
+<details><summary>Origine de cet essai</summary><p>Le texte adapte le passage de la première vidéo vers 1,56–4,12 s. Ici, sa durée est étendue pour juger les lettres sans le son.</p><p>Le contraste entre caractères simples et lettres à empattements s’inspire de tes références Tokyo et Barcelona. L’italique est une proposition. La montée de quatre images vient des notes sur V28 à 11,58–11,71 s, adaptée à une deuxième ligne.</p><p>Les polices sont locales. Si elles manquent sur ton appareil, le navigateur les remplace. Le MP4 conserve le dessin d’origine.</p></details>
+<p id="notice"></p><div class="row" style="margin-top:10px"><button class="button" id="replay">↻ &nbsp; Rejouer les 5 s</button><button class="button" id="reset">Réinitialiser</button></div>
+</section></div><footer><span>1080 × 1920 &nbsp; · &nbsp; 30 i/s &nbsp; · &nbsp; 150 images</span><span>Essai à valider</span></footer></main>
+<script>
+const $=id=>document.getElementById(id), ctx=$('c').getContext('2d',{alpha:false});
+const fonts=[['700','Arial','sans-serif'],['italic','Georgia','serif'],['700','Segoe UI','sans-serif'],['400','Georgia','serif']];
+function options(){
+ const rows=[0,1].map(i=>({text:$('l'+i).value,font:fonts[+$('f'+i).value],size:Math.min(138,Math.max(32,+$('s'+i).value))}));
+ return {rows, y:+$('y').value, pad:+$('pad').value,start:+$('start').value,rise:+$('rise').value,dur:+$('dur').value,box:$('box').checked};
+}
+function draw(frame, p){
+ const clamp=x=>Math.min(1,Math.max(0,x));
+ const ease=t=>1-(1-clamp(t))**3;
+ ctx.fillStyle='#171819';
+ ctx.fillRect(0,0,1080,1920);
+ ctx.textAlign='center';
+ ctx.textBaseline='alphabetic';
+ const lines=p.rows.map(row=>{
+   const [style,name,fallback]=row.font;
+   let size=row.size, m;
+   do {
+     ctx.font=style+' '+size+'px "'+name+'", '+fallback;
+     ctx.letterSpacing=(-size*.037)+'px';
+     m=ctx.measureText(row.text);
+     if(Math.max(m.width,m.actualBoundingBoxLeft+m.actualBoundingBoxRight)+ (p.box?60:0)<=1080*(1-p.pad/50))break;
+     size--;
+   } while(size>6);
+   return {text:row.text,size,font:ctx.font,spacing:ctx.letterSpacing,w:m.width,top:m.actualBoundingBoxAscent,bottom:m.actualBoundingBoxDescent,offset:(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2};
+ });
+ const gap=p.box?40:19;
+ const height=lines.reduce((h,l)=>h+l.top+l.bottom,gap);
+ let y=1920*p.y/100-height/2;
+ lines.forEach((l,i)=>{
+   const t=i?(frame-p.start)/p.dur:(frame-2)/6;
+   const move=(1-ease(t))*(i?p.rise:12);
+   ctx.save();
+   ctx.globalAlpha=clamp(t)*(1-clamp((frame-135)/11));
+   ctx.translate(540,y+move);
+   ctx.font=l.font;
+   ctx.letterSpacing=l.spacing;
+   if(p.box&&l.text){
+     ctx.fillStyle='#f6f5f0';
+     ctx.beginPath();
+     ctx.roundRect(-l.w/2-24,-15,l.w+48,l.top+l.bottom+30,14);
+     ctx.fill();
+   }
+   ctx.fillStyle=p.box?'#171819':'#faf9f5';
+   ctx.fillText(l.text,l.offset,l.top);
+   ctx.restore();
+   y+=l.top+l.bottom+gap;
+ });
+ return lines;
+}
+let p,frame=0,playing=true,base=performance.now();
+function render(n){
+ frame=n;draw(n,p);$('seek').value=n;$('time').textContent=(n/30).toFixed(2).replace('.',',')+' s';
+}
+function update(){
+ p=options();
+ let lines=draw(frame,p), msg=[];
+ p.rows.forEach((r,i)=>{
+  $('l'+i).style.font=r.font[0]+' '+(i?30:23)+'px "'+r.font[1]+'", '+r.font[2];
+  const canvas=document.createElement('canvas').getContext('2d');
+  const widths=['monospace','serif'].map(f=>{canvas.font=r.font[0]+' 65px "'+r.font[1]+'", '+f;return canvas.measureText('HWiémpq').width});
+  if(widths[0]!==widths[1])msg.push(r.font[1]+' indisponible sur cet appareil.');
+  $('t'+i).textContent=(i?(p.start/30).toFixed(2):'0.07').replace('.',',')+' s  ·  '+lines[i].size+' px';
+  if(lines[i].size!==r.size)msg.push('Ligne '+(i+1)+' réduite pour respecter la marge.');
+ });
+ $('notice').textContent=msg.join(' ');
+ for(const [k,v] of Object.entries({y:p.y+' %',pad:p.pad+' %',start:(p.start/30).toFixed(2).replace('.',',')+' s',rise:p.rise+' px',dur:p.dur+' im.'}))$('o'+k).textContent=v;
+ $('code').textContent='const p = '+JSON.stringify(p,null,2)+';\n\n'+draw.toString()+'\n\n// frame va de 0 à 149 à 30 i/s.\ndraw(60, p);';
+}
+function play(go){playing=go;base=performance.now()-frame*1000/30;$('play').textContent=playing?'Pause':'Lecture'}
+function tick(t){if(playing){let n=Math.floor(Math.max(0,t-base)*.03)%150;if(n!==frame)render(n)}requestAnimationFrame(tick)}
+$('play').onclick=$('c').onclick=()=>play(!playing);
+$('seek').oninput=e=>{play(false);render(+e.target.value)};
+$('replay').onclick=()=>{render(0);play(true)};
+$('reset').onclick=()=>{document.querySelectorAll('.panel input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=el.defaultValue});$('f0').value='0';$('f1').value='1';update();$('replay').click()};
+document.querySelectorAll('.panel input,.panel select').forEach(el=>el.oninput=()=>{update();if(!playing&&frame<9)render(80)});
+update();render(0);requestAnimationFrame(tick);
+</script><script src="export.js"></script></body></html>
