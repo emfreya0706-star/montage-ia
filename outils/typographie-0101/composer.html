@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Montage IA · Composer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efeee8;color:#16241e;font:15px/1.45 'Segoe UI',sans-serif}main{width:min(94%,1030px);margin:auto}header,.bar,nav{display:flex;align-items:center;gap:10px;justify-content:space-between}header{padding:17px 0;border-bottom:1px solid #cacdc5}header b{font-size:20px;letter-spacing:-1px}small,output{font:13px Consolas,monospace}article{display:grid;grid-template-columns: .9fr 1.1fr;gap:6%;align-items:center;padding:28px 0}figure{width:min(100%,42vh);margin:auto}canvas{display:block;width:100%;border-radius:12px;box-shadow:0 8px 28px #0002;outline:1px solid #0001;margin:0 0 12px}h1{font-size:clamp(34px,4vw,51px);line-height:1;letter-spacing:-.055em;margin:0 0 13px}section,figure,label,input,select{min-width:0}label{display:block;font-size:13px;font-weight:600}select,input,button{font:15px 'Segoe UI',sans-serif;color:inherit;background:#fafaf6;border:1px solid #c7cbc3;border-radius:7px;padding:8px;width:100%;margin-top:4px;accent-color:#1a6047}button{cursor:pointer;width:auto;border:0;padding:10px 17px;background:#163a2c;color:white;border-radius:45px;white-space:nowrap}button:disabled{opacity:.5}button:hover{background:#205940}output{float:right;white-space:nowrap}input[type=range]{padding:0}input[type=color]{padding:3px;height:38px;cursor:pointer}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.all{grid-column:1/-1}#guide{padding:12px 0;border-block:1px solid #c7cbc3;margin:12px 0}#warn{font-size:13px;color:#8a3818}nav{flex-wrap:wrap;justify-content:flex-start;margin-top:15px}a{color:#175639}#play{min-width:88px}#clock{white-space:nowrap}details{margin-top:12px}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff9;padding:12px}.colors{display:flex;gap:5px}.colors label{flex:1}@media(max-width:710px){article{grid-template-columns:100%;gap:24px}figure{width:min(100%,36vh)}header{font-size:12px}select{font-size:14px}nav{gap:5px}button{padding:8px 12px}}
+</style>
+<main>
+<header><b>Montage IA</b><small>02.1.1 &nbsp; / &nbsp; Exploration</small></header>
+<article>
+<figure><canvas width="1080" height="1920" id="c" aria-label="Essai de typographie animée"></canvas>
+<div class="bar"><button id="play">Pause</button><input type="range" min="0" max="149" id="frame" aria-label="Image"><small id="clock"></small></div>
+</figure>
+<section><h1>Composer un geste</h1>
+<p id="guide"></p>
+<div class="grid">
+<label>Petite ligne<input id="pre" value="Il s’est" maxlength="55"></label>
+<label>Texte principal<input id="word" value="RELEVÉ" maxlength="60"></label>
+<label>Police du texte<select id="face"></select></label>
+<label>Mouvement<select id="act"></select></label>
+<label>Placement<select id="pos"></select></label>
+<label>Couleurs<select id="pal"></select></label>
+<label>Entrée <output id="startO"></output><input type="range" id="start" min="0" max="80" value="5"></label>
+<label>Durée du geste <output id="lenO"></output><input type="range" id="len" min="3" max="45" value="11"></label>
+<label>Largeur <output id="wideO"></output><input type="range" min="30" max="89" value="82" id="wide"></label>
+<label>Hauteur <output id="yO"></output><input type="range" min="25" max="75" value="50" id="y"></label>
+<label>Police de soutien<select id="sub"></select></label>
+<div class="colors"><label>Fond<input type="color" id="fond"></label><label>Texte<input type="color" id="encre"></label><label>Accent<input type="color" id="accent"></label></div>
+</div>
+<nav><button id="again">Rejouer</button><button id="reset">Réinitialiser</button><button id="save">Fiche JSON</button></nav>
+<p id="warn"></p>
+<details><summary>Paramètres et sources</summary><p>Une combinaison reste un essai. Les durées sont en images à 30 i/s. Les dimensions sont calculées sur une toile de 1080 × 1920. Le mot est réduit si la place manque. Le mouvement de sortie commence à l’image 140.</p><pre id="values"></pre>
+<a href="Rebond-03.html">03 · Rebond</a> &nbsp; <a href="Atelier-04-05.html">04 et 05 · Attention et Éclosion</a></details></section>
+</article></main>
+<script src="../../bibliotheques/02-typographies/polices-0101.js"></script>
+<script src="../../bibliotheques/01-animations/gestes-0101.js"></script>
+<script>
+const $=id=>document.getElementById(id),ctx=$('c').getContext('2d',{alpha:false});
+const {familles,palettes,placements}=Typographie;
+for(const [el,arr] of Object.entries({face:familles,sub:familles,pal:palettes,pos:placements,act:Gestes}))
+ arr.forEach((v,i)=>$(el).add(new Option(v.nom,i)));
+const sel=(k,list)=>list[+$(k).value];
+function colors(){let p=sel('pal',palettes);for(let n of ['fond','encre','accent'])$(n).value=p[n]}
+function place(){let p=sel('pos',placements);$('y').value=p.y;$('wide').value=p.largeur}
+function options(){
+ const largeur=+$('wide').value, bord=largeur/2+5;
+ return {texte:$('word').value.trim()||'…',soutien:$('pre').value.trim(),
+ police:sel('face',familles).id,secondaire:sel('sub',familles).id,geste:sel('act',Gestes).id,
+ x:Math.min(100-bord,Math.max(bord,sel('pos',placements).x)),y:+$('y').value,largeur,
+ debut:+$('start').value,duree:+$('len').value,fond:$('fond').value,encre:$('encre').value,accent:$('accent').value}
+}
+const clamp=t=>Math.min(1,Math.max(0,t)),courbe=t=>1-(1-clamp(t))**4;
+function metrics(s,id,maxW,maxH){
+ const face=familles.find(v=>v.id===id);
+ ctx.font=face.style+' 200px "'+face.nom+'",'+face.repli;
+ ctx.letterSpacing=face.approche*200+'px';ctx.textBaseline='alphabetic';ctx.textAlign='left';
+ const m=ctx.measureText(s),w=Math.max(1,m.actualBoundingBoxLeft+m.actualBoundingBoxRight),h=Math.max(1,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);
+ const k=Math.min(2.4,maxW/w,maxH/h);
+ return {k,h:h*k,left:(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2,base:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2};
+}
+function draw(n,p){
+ const g=Gestes.find(v=>v.id===p.geste);
+ ctx.fillStyle=p.fond;ctx.fillRect(0,0,1080,1920);
+ ctx.save();ctx.translate(p.x*10.8,p.y*19.2);
+ const fin=1-clamp((n-140)/10);
+ const m=metrics(p.texte,p.police,p.largeur*10.8,320);
+ if(p.soutien){
+   ctx.save();const a=courbe((n+1)/7);
+   const b=metrics(p.soutien,p.secondaire,Math.min(482,p.largeur*9),76);
+   ctx.globalAlpha=a*fin;ctx.translate(0,-m.h/2-68+(1-a)*20);ctx.scale(b.k,b.k);
+   ctx.fillStyle=p.accent;ctx.fillText(p.soutien,b.left,b.base);ctx.restore()
+ }
+ if(n>=p.debut){
+  const u=clamp((n-p.debut+1)/p.duree),temps=(n-p.debut)/30;
+  const letters=g.lettres?Array.from(new Intl.Segmenter('fr',{granularity:'grapheme'}).segment(p.texte),a=>a.segment):[p.texte];
+  let prefix='';
+  letters.forEach((l,i)=>{
+    const a=g.calcul({u,temps,position:i/Math.max(1,letters.length-1)});
+    ctx.save();
+    if(a.rideau){ctx.beginPath();ctx.rect(-540,-m.h*.55,1080,m.h*1.1);ctx.clip()}
+    const dx=Math.min(100,(Math.min(p.x,100-p.x)-p.largeur/2)*15);
+    ctx.translate((a.dx||0)*dx,(a.dy||0)*m.h-22*(1-fin));ctx.scale(m.k*(a.sx??1),m.k*(a.sy??1));
+    const left=m.left+ctx.measureText(prefix).width;
+    ctx.fillStyle=a.accent?p.accent:p.encre;
+    if(a.echo){ctx.save();ctx.globalAlpha=a.echo*fin;ctx.fillStyle=p.accent;
+     ctx.fillText(l,left,m.base+(m.h+22)/m.k);ctx.restore()}
+    ctx.globalAlpha=fin*(a.alpha??1);ctx.fillText(l,left,m.base);ctx.restore();
+    prefix+=l;
+  })
+ }
+ ctx.restore();return Math.round(200*m.k)
+}
+let current=0,playing=false,id,t0;
+function render(n){
+ current=n;const size=draw(n,options());$('frame').value=n;$('clock').textContent=(n/30).toFixed(2).replace('.',',')+' s';
+ $('warn').textContent=size<44?'Corps réduit à '+size+' px. Essayer un groupe plus court et vérifier sur téléphone.':'Corps calculé de '+size+' px · vérifier les polices locales et la lecture sur téléphone.';
+}
+function play(flag){
+ playing=flag;cancelAnimationFrame(id);$('play').textContent=flag?'Pause':'Lecture';
+ if(flag){t0=performance.now()-current*1000/30;id=requestAnimationFrame(tick)}
+}
+function tick(t){if(!playing)return;const n=Math.floor(Math.max(0,t-t0)*.03)%150;if(n!==current)render(n);id=requestAnimationFrame(tick)}
+function refresh(){
+ const p=options(),g=sel('act',Gestes);
+ $('guide').textContent=g.usage+' '+sel('face',familles).usage;
+ $('values').textContent=JSON.stringify({...p,origineGeste:g.source,originePolice:sel('face',familles).source,statut:'à étudier'},null,2);
+ for(const key of ['y','wide','start','len'])$(key+'O').textContent=$(key).value+(['y','wide'].includes(key)?' %':' im.');
+ render(current)
+}
+function restart(){render(0);play(true)}
+function reset(){
+ $('pre').value='Il s’est';$('word').value='RELEVÉ';
+ for(const [k,v] of Object.entries({act:2,face:0,sub:1,pos:0,pal:0,start:5,len:11}))$(k).value=v;
+ colors();place();refresh();restart()
+}
+document.querySelectorAll('section input,section select').forEach(el=>el.oninput=()=>{
+ if(el.id==='pal')colors();if(el.id==='pos')place();refresh();
+ if(['act','start','len'].includes(el.id))restart()
+});
+$('play').onclick=()=>play(!playing);$('again').onclick=restart;$('reset').onclick=reset;
+$('frame').oninput=()=>{play(false);render(+$('frame').value)};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('values').textContent],{type:'application/json'}));
+ a.download='essai-'+options().geste+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+};
+reset()
+</script>
+<script src="export.js"></script></html>

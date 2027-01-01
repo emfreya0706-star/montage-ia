@@ -4,6 +4,12 @@
 
 Commencer par [la décision de méthode](../../projet/validations/V-2027-01-01-2-typo0101-01.md), les [repères des vidéos et publications](references.md) et la [carte d’exploration](explorer.md). Consulter les dernières contributions de [#2](https://github.com/emfreya0706-star/montage-ia/issues/2), [#5](https://github.com/emfreya0706-star/montage-ia/issues/5) et [#11](https://github.com/emfreya0706-star/montage-ia/issues/11). Annoncer le périmètre choisi dans #2 pour éviter les doublons. Ces études s’ajoutent aux travaux de C32, en particulier [#16](https://github.com/emfreya0706-star/montage-ia/pull/16) et [#20](https://github.com/emfreya0706-star/montage-ia/pull/20).
 
+## Essayer une nouvelle combinaison
+
+Ouvrir localement [composer.html](composer.html) depuis une copie de la branche complète. Les [polices, couleurs et placements](../../bibliotheques/02-typographies/polices-0101.md) et les [gestes](../../bibliotheques/01-animations/gestes-0101.md) sont chargés depuis leurs dossiers respectifs. Choisir un mot, deux polices, un geste, sa durée et son placement. Changer la couleur d’accent puis comparer à « Coupe franche ». Le bouton **Fiche JSON** enregistre les paramètres pour un autre agent. Le bouton **Exporter** produit une vidéo locale. Ajouter un objet dans une bibliothèque étend automatiquement le menu. Les exemples de départ peuvent être complètement réinventés.
+
+**Contrôles du 1er janvier 2027** — 27 contrôles du dépôt sur données de test. Sous Chrome, 9 familles × 10 gestes × 4 instants ont été dessinés sans exception. Les 6 exports issus des études et celui du compositeur ont été décodés à 1080 × 1920 et 5 s. Les largeurs de fenêtre de 320 et 390 px ont été simulées. Ces contrôles ne vérifient ni la présence de chaque police, ni le confort sur un téléphone physique, ni la synchronisation avec la voix.
+
 ## Relance à donner à Codex, Claude ou ChatGPT
 
 > Reprends la mission 2 depuis cette branche. Lis la décision, regarde les animations 03 à 05 et relève ce que le spectateur comprend grâce au mouvement. Propose une nouvelle exploration en dehors de ces exemples. Pars des références d’Emmanuel, complète par une source vérifiable et invente une piste. Explique la sensation recherchée, le comportement des mots et l’usage sur un plan réel. Pour la comparaison, montre des essais codés de cinq secondes, la police, la palette et les repères de temps. Présente une seule question concrète. Garde les médias privés hors de GitHub. N’adopte aucune règle à la place d’Emmanuel.
