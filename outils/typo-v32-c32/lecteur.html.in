@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V32 · Comparaison typographique</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#f4f0e9;--gris:#acaeaf;--ligne:#353638;--accent:#ffce54}
+body{background:#131416;color:var(--fg);font:15px/1.4 Arial,sans-serif;margin:auto;padding:16px 20px;max-width:1280px}
+header,section,footer,.barre,.outils,.ligne,label{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 0 14px;border-bottom:1px solid var(--ligne);padding-bottom:13px}
+header strong{letter-spacing:-.7px;font-size:21px}
+header small{font:12px monospace;letter-spacing:.6px;color:var(--gris)}
+b{color:var(--accent);font:600 13px monospace;margin-right:14px}
+section{gap:26px;justify-content:center}
+#duo{display:flex;gap:8px;min-width:0;justify-content:center;flex:1}
+figure{flex:1;margin:0;min-width:0;max-width:calc((100svh - 236px)*.5625)}
+canvas,video{background:#27282a;display:block;width:100%;aspect-ratio:9/16}
+figcaption,h2{font:600 11px/1.4 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--gris)}
+figcaption{margin-bottom:7px}
+figure:last-child figcaption{color:var(--accent)}
+aside{width:269px;align-self:center}
+h1{font-size:30px;line-height:1.04;margin:0 0 12px;letter-spacing:-1.2px}
+h2{margin:18px 0 8px}
+p{color:#c0c0c2;line-height:1.47;margin:6px 0 15px}
+button,select{font:inherit;color:var(--fg);background:#232528;border:1px solid #434446;border-radius:6px;cursor:pointer;min-height:37px;padding:7px 10px}
+button:hover,select:hover{border-color:var(--fg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent)}
+select#plan{width:100%;margin:0 0 9px}
+.barre,.ligne,.outils{gap:8px}
+.barre{justify-content:space-between}
+label{gap:7px;cursor:pointer;font-size:14px}
+label+label{margin-top:7px}
+input{accent-color:var(--accent);margin:0}
+input[type=color]{background:none;border:0;width:40px;height:36px}
+input[type=range]{width:100%;margin:16px 0;cursor:pointer}
+#lire{color:#121315;background:var(--accent);border-color:var(--accent);font-weight:bold;min-width:100px}
+#horloge{font:13px/1.4 monospace;color:#e1dfdb;white-space:nowrap}
+#fond{flex:1}
+.outils{flex-wrap:wrap}
+footer{justify-content:space-between;gap:12px;margin-top:12px;border-top:1px solid var(--ligne);padding-top:14px}
+#png{width:100%;margin-top:14px;background:none}
+[hidden]{display:none!important}
+@media(max-width:800px),(max-height:634px){
+body{padding:10px 12px}
+header{margin-bottom:10px;padding-bottom:8px}
+header strong{font-size:18px}
+header small,aside p,h1{display:none}
+section{display:contents}
+main{display:flex;flex-direction:column}
+aside{order:3;width:100%;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+#duo{width:100%;gap:5px}
+figure{max-width:min(50%,34svh)}
+h2{margin:3px 0 5px}
+footer{order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;padding-top:8px}
+#horloge{text-align:right;grid-column:1/-1;grid-row:1}
+.outils{grid-column:1/-1}
+#lire{min-width:75px}
+.outils button,.outils select{font-size:14px;padding:5px 9px}
+input[type=range]{margin:10px 0}
+#plan,#fond{font-size:13px;width:100%;min-width:0;padding:4px}
+.ligne,.barre{gap:3px}
+.ligne>input{width:30px}
+label{font-size:13px}
+#png{font-size:13px;margin-top:4px}
+aside>div{min-width:0}
+}
+</style>
+<header><strong><b>V32</b>Typographie en mouvement</strong><small>720 × 1280 &nbsp; / &nbsp; 16 IPS</small></header>
+<main>
+<section>
+<div id="duo">
+  <figure id="gauche" hidden><figcaption>Référence</figcaption><video preload="auto" muted playsinline id="original"></video></figure>
+  <figure><figcaption>Reproduction</figcaption><canvas id="rendu" width="720" height="1280" aria-label="Titres animés sur fond uni"></canvas></figure>
+</div>
+<aside>
+  <div>
+    <h1>Comparer les gestes</h1>
+    <p>Observe le zéro qui monte, puis le 3 qui prend sa place. La première image du 3 est la 493.</p>
+    <h2>Passage</h2>
+    <select id="plan" aria-label="Passage">
+      <option value="0,754">Vidéo entière</option>
+      <option value="432,559" selected>Chute et rebond</option>
+      <option value="472,531">200 → 230</option>
+      <option value="531,559">That’s very high</option>
+      <option value="0,65">381 billion</option>
+      <option value="85,164">Greece</option>
+      <option value="164,191">Three years</option>
+      <option value="191,281">S&amp;P 500 · 80 %</option>
+      <option value="330,406">Why · Les dates</option>
+      <option value="406,432">Then bought big</option>
+      <option value="559,594">Waiting</option>
+      <option value="594,666">The real question</option>
+      <option value="666,754">Fin</option>
+    </select>
+    <label><input id="boucle" type="checkbox" checked> En boucle</label>
+    <label id="sonLabel" hidden><input id="son" type="checkbox"> Son d’origine</label>
+  </div>
+  <div>
+    <h2>Fond de la reproduction</h2>
+    <div class="ligne"><select id="fond" aria-label="Fond">
+      <option value="plans">Aplats</option>
+      <option value="#343a45">Graphite</option>
+      <option value="libre">Personnalisé</option>
+    </select><input aria-label="Couleur libre" type="color" id="nuance" value="#303442"></div>
+    <h2>Calques</h2>
+    <label><input type="checkbox" id="titres" checked>Sous-titres</label>
+    <label><input type="checkbox" id="grain" checked>Grain</label>
+    <label id="refLabel" hidden><input type="checkbox" id="ref" checked>Référence</label>
+    <button id="png">Exporter l’image PNG</button>
+  </div>
+</aside>
+</section>
+<input id="temps" type="range" min="432" max="558" step="1" value="493" aria-label="Numéro d’image">
+<footer>
+<div class="outils">
+  <button id="lire">Lecture</button>
+  <button id="retour" title="Revenir au début du passage">Début</button>
+  <button id="avant" aria-label="Image précédente">−1</button>
+  <button id="apres" aria-label="Image suivante">+1</button>
+  <select id="vitesse" aria-label="Vitesse"><option value=".25">× 0,25</option><option value=".5">× 0,5</option><option value="1" selected>× 1</option></select>
+</div>
+<output id="horloge" for="temps"></output>
+</footer>
+</main>
+<script>
+/* MOTEUR */
+</script>
+<script>
+'use strict'
+const data=/* FORMES */null
+const $=id=>document.getElementById(id)
+const vidéo=$('original'), barre=$('temps')
+const dessiner=construire($('rendu'),data)
+const source='__SOURCE__'
+const avec=source.startsWith('data:video/')
+let début=432,fin=559,n=493,lecture=false,prochaine=0,zéro=0,départ=0,frais=true
+if(avec){
+  vidéo.src=source
+  for(const i of ['gauche','sonLabel','refLabel'])$(i).hidden=false
+  vidéo.onloadedmetadata=()=>{if(!lecture)vidéo.currentTime=(n+.1)/16}
+}
+function montrer(f){
+  n=f
+  dessiner(n,{couleur:$('fond').value==='libre'?$('nuance').value:$('fond').value,
+              légendes:$('titres').checked,matière:$('grain').checked})
+  barre.value=String(n)
+  $('horloge').textContent='Image '+String(n).padStart(3,'0')+' / 753  ·  '+(n/16).toFixed(4).replace('.',',')+' s'
+}
+function aller(f){
+  montrer(Math.min(fin-1,Math.max(début,f)))
+  if(avec && vidéo.readyState>=1)vidéo.currentTime=(n+.08)/16
+  départ=n
+  zéro=performance.now()
+}
+function pause(){
+  lecture=false
+  vidéo.pause()
+  $('lire').textContent='Lecture'
+  cancelAnimationFrame(prochaine)
+}
+function tick(t){
+  if(!lecture)return
+  const frame=avec?Math.floor(vidéo.currentTime*16):départ+Math.floor((t-zéro)*.016*Number($('vitesse').value))
+  if(frame>=fin || (avec && vidéo.ended)){
+    if(!$('boucle').checked){pause();aller(fin-1);return}
+    aller(début)
+    if(avec && vidéo.paused)vidéo.play().catch(pause)
+  }else if(frame!==n && frame>=début)montrer(frame)
+  prochaine=requestAnimationFrame(tick)
+}
+function jouer(){
+  if(lecture){pause();aller(n);return}
+  aller(frais || n===fin-1?début:n)
+  frais=false
+  lecture=true
+  $('lire').textContent='Pause'
+  if(avec)vidéo.play().catch(pause)
+  prochaine=requestAnimationFrame(tick)
+}
+function viser(f){pause();frais=false;aller(f)}
+$('plan').onchange=()=>{
+  ;[début,fin]=$('plan').value.split(',').map(Number)
+  barre.min=début
+  barre.max=fin-1
+  viser(début)
+}
+$('vitesse').onchange=()=>{
+  vidéo.playbackRate=Number($('vitesse').value)
+  départ=n
+  zéro=performance.now()
+}
+$('ref').onchange=()=>{$('gauche').hidden=!$('ref').checked}
+$('son').onchange=()=>{vidéo.muted=!$('son').checked}
+$('lire').onclick=jouer
+$('avant').onclick=()=>viser(n-1)
+$('apres').onclick=()=>viser(n+1)
+$('retour').onclick=()=>viser(début)
+barre.oninput=()=>viser(Number(barre.value))
+$('nuance').oninput=()=>{$('fond').value='libre';montrer(n)}
+for(const id of ['fond','titres','grain'])$(id).onchange=()=>montrer(n)
+$('png').onclick=()=>{
+  const lien=document.createElement('a')
+  lien.href=$('rendu').toDataURL()
+  lien.download='V32-'+n+'.png'
+  lien.click()
+}
+document.onkeydown=e=>{
+  if(e.target.tagName==='SELECT')return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    viser(n+(e.key==='ArrowLeft'?-1:1))
+  }
+  if(e.code==='Space' && !['BUTTON','INPUT'].includes(e.target.tagName)){
+    e.preventDefault()
+    jouer()
+  }
+}
+montrer(n)
+</script>
+</html>
