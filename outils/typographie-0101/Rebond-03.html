@@ -1,0 +1,187 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rebond — Typographie 03</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101414;color:#eff3ef;font:15px/1.5 "Segoe UI",sans-serif}main{width:min(94%,960px);margin:auto}header,.bar,label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:60px;border-bottom:1px solid #ffffff24;font-size:13px}header b{font-size:17px;letter-spacing:-.7px}article{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:24px 0;align-items:center}figure{width:min(100%,42vh);margin:auto}canvas{width:100%;display:block;border-radius:10px;margin-bottom:12px}button{background:#202826;border:1px solid #43524b;border-radius:7px;color:inherit;padding:9px 13px;font:inherit;cursor:pointer}button:hover,button.active{background:#aff2d5;color:#061a12}#play{min-width:85px}input{accent-color:#aff2d5;min-width:0}input[type=range]{width:100%}output,small{font:13px Consolas,monospace;color:#aff2d5;white-space:nowrap}h1{font-size:clamp(44px,6vw,78px);margin:0;line-height:1.13;letter-spacing:-.065em;font-weight:600}h1 i{font:italic 1.03em Garamond,serif;color:#aff2d5}p{color:#c1cac7}nav{gap:4px;margin:26px 0}nav button{padding:10px 0;flex:1;font-size:14px}label{border-top:1px solid #ffffff25;padding:15px 0}summary{cursor:pointer;padding:12px 0}details{border-top:1px solid #ffffff25}pre{overflow:auto;max-height:420px;padding:18px;background:#050908}section{min-width:0}footer{margin-bottom:36px}@media(max-width:720px){article{display:flex;flex-direction:column;gap:20px}figure{width:min(100%,36vh);min-width:min(100%,265px)}section{width:98%}main{width:92%}nav{margin:16px 0}}
+</style></head>
+<body><main><header><b>Montage IA</b><span>Typographie &nbsp; / &nbsp; 03</span></header>
+<article><figure><canvas id="c" width="1080" height="1920" aria-label="Il est tombé 20 fois. Il s’est relevé 21 fois."></canvas><div class="bar"><button id="play">Pause</button><input id="seek" aria-label="Image" type="range" min="0" max="149" value="0"><output id="time">0,00 s</output></div></figure>
+<section><small>ÉTUDE DE MOUVEMENT &nbsp; / &nbsp; 05 S</small><h1>Le <i>rebond</i></h1>
+<p>« Il est tombé 20 fois. Il s’est relevé 21 fois. »</p>
+<nav><button data-frame="14">Tombé</button><button data-frame="42">20 fois</button><button data-frame="75">Relevé</button><button data-frame="109">21 fois</button></nav>
+<label>Vitesse<input id="speed" type="range" min="50" max="160" step="5" value="100"><output id="sp">1,00 ×</output></label>
+<label>Taille<input id="size" type="range" min="45" max="100" value="100"><output id="sz">100 %</output></label>
+<label>Effets de lumière et traînées<input id="fx" type="checkbox" checked></label>
+<button id="reset">Réinitialiser</button>
+<p><small>1080 × 1920 &nbsp; / &nbsp; 30 i/s &nbsp; / &nbsp; sans son</small></p></section></article>
+<footer><details><summary>Typographie et couleur</summary><p>Impact pour les verbes, Garamond italique pour les mots courts. Les chiffres 0, 1 et 2 sont des tracés vectoriels originaux. Les polices de cette page dépendent de ton appareil. Le MP4 conserve le dessin du rendu Windows.</p><p>Fond carbone #07090B, blanc cassé #F5F4EC et reflets vert d’eau #ABF8D8. La palette s’inspire du feuillage derrière le deuxième invité. Les réglages de la page servent à comparer les mouvements. Ils laissent le MP4 intact.</p></details>
+<details><summary>Rythme et références</summary><p>0,00 s · Chute des lettres. &nbsp; 0,80 s · Entrée du 20. &nbsp; 2,00 s · Le sens du mouvement s’inverse. &nbsp; 3,00 s · Le 21 apparaît.</p><p>Le contraste des lettres serrées et de l’italique vient de STRUCTURE, autour de 14,72 s. La courbe lumineuse s’inspire du point sur un arc de DM me « VIDÉO », vers 0,70 s. Les chiffres prennent la place du sujet pendant cet essai. Leur taille reste à régler sur un vrai plan.</p></details>
+<details><summary>Voir le code du dessin et des mouvements</summary><pre id="code"></pre></details></footer></main>
+<script id="src">const $=id=>document.getElementById(id), c=$('c'), x=c.getContext('2d',{alpha:false});
+const PI=Math.PI, clamp=a=>Math.min(1,Math.max(0,a)),u=(f,a,b)=>clamp((f-a)/(b-a)),out=(f,a,b)=>1-(1-u(f,a,b))**4,sm=(f,a,b)=>.5-.5*Math.cos(PI*u(f,a,b)),pow=(f,a,b)=>u(f,a,b)**3;
+const pale='#f5f4ec',ice='#abf8d8',white='#ffffff';
+function on(fn){x.save();fn();x.restore()}
+function scale(s){x.scale(s,s)}
+function mask(a,b,w,h){x.beginPath();x.rect(a,b,w,h);x.clip()}
+function gradient(points,colors){
+ const g=x.createLinearGradient(...points);colors.forEach(([at,col])=>g.addColorStop(at,col));return g
+}
+function haze(a,b,w,h,color,amt){
+ if(amt<=.001)return;
+ on(()=>{x.translate(a,b);x.scale(w,h);x.globalAlpha*=clamp(amt);const g=x.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,color);g.addColorStop(.4,color+'72');g.addColorStop(1,color+'00');x.fillStyle=g;x.fillRect(-1,-1,2,2)})
+}
+function spark(a,b,s){
+ if(s<.01)return;
+ on(()=>{x.translate(a,b);scale(s);x.globalCompositeOperation='lighter';haze(0,0,120,56,'#5ffdbd',.5);haze(0,0,36,36,'#efffff',.85);
+ x.beginPath();x.moveTo(0,-37);for(let i=0;i<4;i++){x.quadraticCurveTo(1,-1,37,0);x.rotate(PI/2)}x.fillStyle='#edfff1';x.fill()})
+}
+function font(sz,serif=false){
+ x.font=serif?'italic '+sz+'px Garamond,"Times New Roman",serif':sz+'px Impact,"Arial Narrow",sans-serif';
+ x.letterSpacing=(-sz*(serif?.063:.027))+'px';x.textAlign='left';x.textBaseline='alphabetic'
+}
+function italic(s,w,y,col){
+ font(156,true);let m=x.measureText(s);
+ on(()=>{x.translate(0,y);scale(w/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight));x.fillStyle=col;x.fillText(s,(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*.5,0)})
+}
+// Chiffres sur une grille de 320 × 460, aux courbes dessinées pour cet essai.
+const glyphs=[
+ new Path2D('M0 153 C0 56 57 -6 157 -6 C253 -6 314 44 314 129 C314 208 270 250 210 297 L124 363 H316 V460 H0 V368 L141 243 C190 200 209 171 209 137 C209 103 189 86 157 86 C120 86 104 110 104 153 Z'),
+ new Path2D('M162 -6 C270 -6 324 69 324 204 V256 C324 391 270 466 162 466 C54 466 0 391 0 256 V204 C0 69 54 -6 162 -6 Z M162 90 C119 90 108 131 108 203 V257 C108 329 119 370 162 370 C205 370 216 329 216 257 V203 C216 131 205 90 162 90 Z'),
+ new Path2D('M0 81 Q77 62 107 0 H204 V460 H93 V130 Q55 162 0 171 Z')
+];
+function platinum(f,green=false,dx=0,dy=0){
+ const l=sm(f,2,36);
+ return gradient([-220+dx,-240+dy,195+dx,205+dy],green?[[0,'#edfff7'],[.32,'#caffe3'],[.49,'#83ecbd'],[.64,'#51d4a9'],[.89,'#a9ffda'],[1,'#e1fff1']]:[[0,'#fffef7'],[.14+l*.21,'#f1f3ea'],[.4+l*.19,'#bccac9'],[.69+l*.14,'#f9f9f2'],[1,'#e5e9e3']])
+}
+// Halo doux et grain fixe sur le fond d’étude.
+let seed=723;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const grain=document.createElement('canvas');grain.width=grain.height=300;
+const gc=grain.getContext('2d'),noise=gc.createImageData(300,300);
+for(let i=0;i<noise.data.length;i+=4){let a=rand()>.5?255:0;noise.data.set([a,a,a,rand()*8],i)}
+gc.putImageData(noise,0,0);const pattern=x.createPattern(grain,'repeat');
+function field(f,fx){
+ x.fillStyle='#07090b';x.fillRect(-540,-960,1080,1920);
+ if(!fx)return;
+ const a=sm(f,53,75),b=sm(f,85,104);
+ haze(-245+350*a,0,860,810,'#23474b',.36);
+ haze(270-460*b,220-475*a,640,470,'#087454',.2+.22*b);
+ haze(-170+340*sm(f,0,141),115,640,360,'#a3fed9',.18*(1-sm(f,24,36)) * sm(f,19,24)+.21*sm(f,86,92)*(1-sm(f,92,104)));
+ x.fillStyle=pattern;x.fillRect(-540,-960,1080,1920)
+}
+// Rémanence sur les verbes. Le décalage entre les lettres est inférieur à trois images.
+function verb(f,rise,fx){
+ const dir=rise?-1:1, word=rise?'RELEVÉ':'TOMBÉ', lead=rise?'Il s’est':'Il est',end=rise?31:26;
+ const impact=out(f,2,10),release=pow(f,end-6,end+1);
+ on(()=>{
+  x.translate(0,dir*(release*300-13*(1-impact)));scale(1+.033*sm(f,6,end)-.055*release);
+  x.globalAlpha*=1-.69*release;
+  on(()=>{let a=out(f,0,7);x.translate(0,-112);x.rotate(-.048*(1-a));mask(-310,-140,620,191);
+   x.translate(0,(1-a)*dir*-92);italic(lead,rise?249:191,0,ice)});
+  font(292);let m=x.measureText(word);const fac=836/(m.actualBoundingBoxRight+m.actualBoundingBoxLeft);
+  x.translate(0,160);x.scale(fac,.99);let pos=-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2;
+  const offset=[...word].map((s,i)=>pos+x.measureText(word.slice(0,i)).width);
+  const coat=gradient([-200,-251,140,51],[[0,'#ffffff'],[.44,'#e4e6df'],[.69,'#ffffff'],[1,'#c3d6d1']]);
+  function print(d,outline){
+   for(let j=0;j<word.length;j++){
+    const t=f-1.5-j*.48-d,k=out(t,0,9),drop=dir*(-254*(1-k)+11*Math.sin(PI*sm(t,2,10)));
+    if(k<=0)continue;
+    on(()=>{
+     x.translate(offset[j],drop);x.scale(1,1+.28*(1-k));x.globalAlpha*=Math.sqrt(k);
+     if(outline){x.lineWidth=1.5;x.strokeStyle=ice;x.strokeText(word[j],0,0)}
+     else {x.fillStyle=coat;x.fillText(word[j],0,0)}
+    })
+   }
+  }
+  if(fx)for(let i=3;i>0;i--)on(()=>{
+   const t=sm(f,3,9)*(1-sm(f,11,end-3));x.globalAlpha*=t*(.64-.15*i);
+   x.translate(0,-dir*i*(22+9*t));print(i*.36,true)
+  });
+  on(()=>{mask(-900,-302,1800,361);print(0,false)});
+ })
+}
+function arc(f,rise,front){
+ const a=out(f,3,28),b=sm(f,27,rise?49:42);if(a<=b)return;
+ on(()=>{
+  x.rotate((rise?-.4:.35)+.14*sm(f,0,35));x.scale(1,rise?-1:1);
+  let start=front?Math.max(b,.5):b,stop=front?a:Math.min(.5,a);
+  if(stop<=start)return;
+  const xy=t=>[450*Math.cos((t*2-.5)*PI),208*Math.sin((t*2-.5)*PI)];
+  x.lineCap='round';
+  for(let i=0;i<3;i++)on(()=>{
+   x.scale(1+i*.012,1+i*.042);
+   x.strokeStyle=i===0?'#abffe0':'#72febb';x.globalAlpha*=(i===0?.81:.27);
+   const p=xy(start);x.beginPath();x.moveTo(...p);
+   for(let j=1;j<=120;j++)x.lineTo(...xy(start+(stop-start)*j/120));
+   x.lineWidth=i===0?2.4:1;x.stroke()
+  });
+  if(stop===a)spark(...xy(stop),1.1*(1-sm(f,20,28)))
+ })
+}
+function figures(f,rise,fx,d){
+ const entry=out(f,0,8),exit=pow(f,d-6,d+1);
+ const s=(1+.073*(1-sm(f,6,26))+.053*sm(f,27,d))+.51*(1-entry);
+ const dir=rise?-1:1;
+ on(()=>{
+  x.translate(0,-12+dir*(14*Math.sin(sm(f,0,10)*PI)+exit*440));
+  scale(s*(rise?1-.19*sm(f,35,41)+.034*sm(f,41,46):1));x.globalAlpha*=1-exit;
+  if(fx)arc(f,rise,false);
+  const tx=rise?[-310,26]:[-362,-31];
+  
+  for(let i=0;i<2;i++)on(()=>{
+   const a=out(f,i*1.35,7+i*2);
+   if(a<=0)return;
+   const path=glyphs[i===0?0:rise?2:1];const dy=dir*(-410*(1-a));
+   x.translate(tx[i],-236);x.globalAlpha*=Math.sqrt(a);
+   if(fx&&a<.996)for(let j=5;j>=1;j--)on(()=>{
+    x.translate(0,dy-dir*j*(1-a)*34);x.globalAlpha*=.11;x.fillStyle=ice;x.fill(path)
+   });
+   x.translate(0,dy);
+   if(fx){
+    x.shadowColor='#01090a9e';x.shadowBlur=27;x.shadowOffsetY=14;x.fillStyle='#15231e';x.fill(path);
+    x.shadowColor='transparent';x.shadowOffsetY=0;x.shadowBlur=0;
+   }
+   x.fillStyle=platinum(f,rise,-tx[i],236);x.fill(path);
+   if(fx)on(()=>{
+    x.clip(path);x.translate(-tx[i],236);
+    let at=-730+1460*sm(f,9,32);
+    x.globalCompositeOperation='screen';x.fillStyle=gradient([at-185,60,at+145,-73],[[0,'#ffffff00'],[.32,'#faffff14'],[.57,'#ffffffca'],[.76,'#ffffff36'],[1,'#ffffff00']]);x.fillRect(-650,-340,1300,680);
+   })
+  });
+  if(fx)arc(f,rise,true);
+  const k=out(f,6,14);
+  if(k>0)on(()=>{
+   x.translate((rise?224:238)+110*(1-k),234+42*(1-k));
+   x.rotate(-.105-.13*(1-k));x.globalAlpha*=k;
+   font(205,true);let m=x.measureText('fois.');
+   scale(307/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight));x.scale(1,.83);
+   let start=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*.5;
+   x.lineWidth=8;x.lineJoin='round';x.strokeStyle='#061315';x.strokeText('fois.',start,0);
+   x.fillStyle=rise?pale:ice;x.fillText('fois.',start,0)
+  });
+  if(fx&&rise)spark(352,222,1.45*sm(f,39,43)*(1-sm(f,43,51)));
+ })
+}
+function draw(f,o){
+ on(()=>{
+  x.translate(540,960);field(f,o.fx);scale(o.zoom);
+  if(f<24)verb(f+3,false,o.fx);
+  else if(f<60)figures(f-23,false,o.fx,37);
+  else if(f<90)verb(f-59,true,o.fx);
+  else figures(f-89,true,o.fx,60);
+ })
+}</script>
+<script>
+let frame=0,running=false,stamp=0,request=0;
+function options(){return {zoom:+$('size').value/100,fx:$('fx').checked}}
+function render(n){
+ frame=n;draw(n,options());$('seek').value=n;$('time').textContent=(n/30).toFixed(2).replace('.',',')+' s';
+ document.querySelectorAll('nav button').forEach((btn,i)=>btn.classList.toggle('active',i===(n<24?0:n<60?1:n<90?2:3)))
+}
+function tick(t){if(!running)return;render(Math.floor(Math.max(0,(t-stamp))*.03*+$('speed').value/100)%150);request=requestAnimationFrame(tick)}
+function play(flag){cancelAnimationFrame(request);running=flag;$('play').textContent=flag?'Pause':'Lecture';if(flag){stamp=performance.now()-frame/(.03*+$('speed').value/100);request=requestAnimationFrame(tick)}}
+function update(){$('sp').textContent=(+$('speed').value/100).toFixed(2).replace('.',',')+' ×';$('sz').textContent=$('size').value+' %';render(frame);play(running)}
+$('play').onclick=()=>play(!running);$('seek').oninput=()=>{play(false);render(+$('seek').value)};
+for(let k of ['size','speed','fx'])$(k).oninput=update;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{play(false);render(+b.dataset.frame)});
+$('reset').onclick=()=>{$('size').value=100;$('speed').value=100;$('fx').checked=true;frame=0;update();play(true)};
+$('code').textContent=$('src').textContent;render(0);play(true)
+</script><script src="export.js"></script></body></html>

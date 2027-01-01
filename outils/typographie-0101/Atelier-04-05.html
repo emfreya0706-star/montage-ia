@@ -1,0 +1,281 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Montage IA · Études 04 + 05</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#171719;font:15px/1.53 "Segoe UI",sans-serif}main{width:min(94%,950px);margin:auto}header,.bar,label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:65px;border-bottom:1px solid #cccac3;font-size:13px}header b{font-size:17px;letter-spacing:-.7px}article{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:24px 0;align-items:center}figure{width:min(100%,42vh);margin:auto}canvas{width:100%;display:block;border-radius:8px;margin-bottom:12px;box-shadow:0 6px 25px #0001;outline:1px solid #0001}button{background:transparent;border:1px solid #cccbc5;border-radius:50px;color:inherit;padding:9px 13px;font:inherit;cursor:pointer}button:hover,button.active{background:#121318;color:white}#play{min-width:84px}input{accent-color:#14151b;min-width:0}input[type=range]{width:100%}output,small{font:13px Consolas,monospace;white-space:nowrap}h1{font-size:clamp(44px,5vw,71px);margin:0;line-height:1.13;letter-spacing:-.064em;font-weight:600}h1.first{font:italic bold clamp(50px,5.6vw,82px)/1.1 'Bodoni MT',Georgia,serif;color:#193dcd}h1.second{font-family:'Century Gothic',Arial,sans-serif;color:#cf2e15}p{color:#444547}nav{gap:7px;margin:0 0 23px}nav button{padding:10px 0;flex:1;font-size:14px}label{border-top:1px solid #d3d1c9;padding:14px 0}summary{cursor:pointer;padding:14px 0;font-weight:600}details{border-top:1px solid #d3d1c9}pre{overflow:auto;max-height:420px;padding:18px;background:#11141b;color:#f2f1e5}section{min-width:0}footer{margin-bottom:36px}@media(max-width:720px){article{display:flex;flex-direction:column;gap:20px}figure{width:min(100%,36vh);min-width:min(100%,265px)}section{width:98%}main{width:92%}nav{margin:6px 0 16px}small{font-size:11px}}
+</style></head>
+<body><main><header><b>Montage IA</b><span>Typographie &nbsp; / &nbsp; 04 + 05</span></header>
+<article><figure><canvas id="c" width="1080" height="1920" aria-label="Essai de typographie en mouvement"></canvas><div class="bar"><button id="play">Pause</button><input id="seek" aria-label="Image" type="range" min="0" max="149" value="0"><output id="time">0,00 s</output></div></figure>
+<section><nav><button id="a">04 · Attention</button><button id="b">05 · Éclosion</button></nav>
+<h1 id="h"></h1><p id="quote"></p><p id="note"></p>
+<label>Vitesse<input id="speed" type="range" min="50" max="160" step="5" value="100"><output id="sp">1,00 ×</output></label>
+<label>Taille<input id="size" type="range" min="45" max="100" value="100"><output id="sz">100 %</output></label>
+<label>Afficher les effets et le décor<input id="fx" type="checkbox" checked></label>
+<button id="reset">Réinitialiser</button>
+<p><small>1080 × 1920 &nbsp; / &nbsp; 30 i/s &nbsp; / &nbsp; 5 s sans son</small></p></section></article>
+<footer>
+<details open><summary>Repères de la bibliothèque</summary>
+<p><b>03 · Rebond — direction appréciée, sans classement.</b> Garder comme référence la chute de « tombé » et l’élan de « relevé ». Le geste rend le sens du verbe visible. Les autres choix de cet essai restent ouverts.</p>
+<p><b>04 · Attention — direction appréciée, sans classement.</b> Bodoni MT gras italique et Franklin Gothic Medium. Papier, encre, bleu outremer. D’après les contrastes de STRUCTURE à 10,04 s et la composition circulaire de 🧛 à 5,41 s. Adaptation française condensée de la première vidéo. Pour une énumération, écouter la cadence de chaque idée avant de placer les changements.</p>
+<p><b>05 · Éclosion — direction appréciée, sans classement.</b> Century Gothic normal et gras. Noir, blanc cassé et vermillon. Dans LILIUM à 5,82 s, la fleur masque une partie du titre. Ici, une fleur calculée en 3D grandit sur une phrase écrite pour le test. Piste pour un moment fort, à essayer sur un plan réel après sélection.</p>
+<p>Les deux essais restent séparés des images des invités. Les MP4 conservent les polices du rendu. Cette page utilise les polices disponibles sur ton appareil et la fluidité de l’animation 3D dépend de sa puissance.</p>
+</details><details><summary>Voir le code des deux essais</summary><pre id="code"></pre></details></footer></main>
+<script id="src">const $=s=>document.getElementById(s),c=$('c'),x=c.getContext('2d',{alpha:false});
+const {PI,sin,cos,abs,min,max,sqrt,pow}=Math,tau=PI*2,C=t=>min(1,max(0,t)),u=(f,a,b)=>C((f-a)/(b-a)),O=(f,a,b)=>1-(1-u(f,a,b))**4,S=(f,a,b)=>.5-.5*cos(PI*u(f,a,b)),I=(f,a,b)=>u(f,a,b)**3;
+const ink='#121319',blue='#193dcd',paper='#f4f1e9',snow='#fffdf7';
+function layer(fn){x.save();fn();x.restore()}
+function mask(a,b,w,h){x.beginPath();x.rect(a,b,w,h);x.clip()}
+function scale(k){x.scale(k,k)}
+function circle(a,b,r,color){x.fillStyle=color;x.beginPath();x.arc(a,b,r,0,tau);x.fill()}
+function gradient(a,b,r,col){const g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');x.fillStyle=g;x.fillRect(a-r,b-r,r*2,r*2)}
+function set(ty){
+ const styles={bod:'italic bold 200px "Bodoni MT",Georgia,serif',sans:'bold 180px "Century Gothic",Arial,sans-serif',thin:'180px "Century Gothic",Arial,sans-serif',cap:'bold 150px "Franklin Gothic Medium",Arial,sans-serif'};
+ x.font=styles[ty];x.letterSpacing=({bod:-11,sans:-12,thin:-9,cap:-4})[ty]+'px';x.textAlign='left';x.textBaseline='alphabetic'
+}
+function label(t,face,w,cy,col,style=null){
+ layer(()=>{set(face);const m=x.measureText(t);let k=w/(m.actualBoundingBoxLeft+m.actualBoundingBoxRight);
+ x.translate(0,cy);scale(k);let left=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)*.5,y=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*.5;
+ x.fillStyle=col;
+ if(!style){x.fillText(t,left,y);return}
+ for(let i=0;i<t.length;i++)layer(()=>{
+   const a=left+x.measureText(t.slice(0,i)).width;
+   x.translate(a,y);style(i,t[i],k,a*k);
+ })
+ })
+}
+function bloom(a,b,r,angle,col,n=10){
+ layer(()=>{x.translate(a,b);x.rotate(angle);x.fillStyle=col;
+ for(let j=0;j<n;j++){x.rotate(tau/n);x.fillRect(-r*.102,-r,r*.204,r)}
+ })
+}
+const grain=document.createElement('canvas');grain.width=grain.height=256;
+const gx=grain.getContext('2d'),noise=gx.createImageData(256,256);let seed=38;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+for(let i=0;i<noise.data.length;i+=4){const a=rand()>.5?0:255;noise.data.set([a,a,a,rand()*8],i)}
+gx.putImageData(noise,0,0);const pat=x.createPattern(grain,'repeat');
+function field(col){x.fillStyle=col;x.fillRect(-540,-960,1080,1920)}
+function draw(f,o){
+ layer(()=>{x.translate(540,960);
+ if(!o.guest){
+  field(paper);gradient(-200,-240,996,'#ffffffaa');
+  layer(()=>{scale(o.zoom);book(f,o.fx)});
+ }else{
+  field('#080809');gradient(0,150,760,'#40120f8e');
+  layer(()=>{scale(o.zoom);bud(f,o.fx)});
+ }
+ if(o.fx)field(pat)
+ })
+}
+// 04 — Chaque nom commande un geste. Les petits mots gardent leur place.
+function book(f,fx){
+ const cuts=[0,32,70,108,151],idx=f<32?0:f<70?1:f<108?2:3;
+ const t=f-cuts[idx],d=cuts[idx+1]-cuts[idx],release=I(t,d-6,d);
+ const pre=['Je fais','à mes','à mes','à mon'][idx],key=['attention','habitudes','pensées','entourage.'][idx],w=[786,800,716,812][idx];
+ const y=idx===2?47:38;
+ let r=O(t+1,0,8),p=O(t+1,0,12);
+ const z=1+.026*S(t,9,d-2);
+ layer(()=>{
+  scale(z);x.translate(0,-95*release);x.globalAlpha*=1-release*.9;
+  if(idx===1&&fx){
+   for(let j of [-2,-1,1,2])layer(()=>{
+    const dist=abs(j),k=O(t,3+dist*1.6,13+dist*2)*(1-S(t,21+dist,31+dist));
+    if(k<.01)return;if(j<0)mask(-530,-700,1060,543);else mask(-530,125,1060,575);
+    x.translate((1-k)*j*150,(j*166+(j<0?-94:0))*k);x.globalAlpha*=k*k*(dist===1?.31:.14);
+    label(key,'bod',w,y,blue)
+   })
+  }
+  if(idx===0&&fx){
+   let a=O(t,0,11),sw=443*a,sh=93+22*a;
+   x.strokeStyle=blue;x.lineWidth=5;
+   for(let sign of [1,-1])for(let side of [1,-1])layer(()=>{
+    x.translate(sw*sign,y+sh*side);x.scale(sign,side);x.beginPath();x.moveTo(-44,0);x.lineTo(0,0);x.lineTo(0,-44);x.stroke()
+   });
+   const k=S(t,3,21);
+   if(k>0&&k<1)layer(()=>{x.globalAlpha*=sin(k*PI);x.fillStyle=blue;x.fillRect(-440+879*k,-67,4,210)})
+  }
+  if(idx===3&&fx)layer(()=>{
+   const path=O(t,3,26),begin=S(t,32,43);
+   x.rotate(-.11);x.strokeStyle=blue;x.lineWidth=4.8;
+   const a=.31*PI+tau*begin,b=.31*PI+tau*path;
+   if(a<b){
+    x.beginPath();x.ellipse(0,10,476,199,0,a,b);x.stroke();
+    circle(476*cos(b),10+199*sin(b),11,blue);
+    for(let i=0;i<5;i++){
+     let angle=.31*PI+i*tau/5;
+     if(angle<b&&angle>=a){
+      const size=O(t,[5,6,8,11,15][i],[11,12,14,17,21][i]);circle(476*cos(angle),10+199*sin(angle),14*size,blue)
+     }
+    }
+   }
+  });
+  const a=O(t+2,0,7);
+  layer(()=>{
+   x.globalAlpha*=a;x.translate(-24*(1-a),-105+18*(1-a));
+   
+   label(pre,'cap',idx===0?180:147,0,ink)
+  });
+  if(idx===2&&fx){
+   for(let j=0;j<3;j++){
+    let k=O(t,j*4+4,j*4+13)*(1-I(t,29,39));
+    bloom([368,422,-391][j],[-89,-170,38][j]+14*cos(.15*t+j),[40,21,24][j]*k,t*.038+j,blue,8)
+   }
+  }
+  layer(()=>{
+   if(idx<2)mask(-490,-86,980,274);
+   if(idx===0){x.translate(0,103*(1-p));x.scale(1,.75+.25*p);x.globalAlpha*=r}
+   if(idx===1)x.translate(-165*(1-p),0);
+   if(idx===3){x.scale(.68+.32*p+.036*sin(PI*p),1);x.globalAlpha*=r}
+   if(idx===2||idx===1){
+    label(key,'bod',w,y,idx===1?ink:blue,(i,l,k)=>{
+     const q=O(t+1,.63*i,9+.63*i);x.globalAlpha*=q;
+     if(idx===1)x.translate(0,147*(1-q)/k);
+     else {
+      const ph=t*.28-i*.77;
+      x.translate(0,(86*(1-q)+sin(ph)*(12+24*(1-S(t,6,21))))/k);
+      x.rotate(.055*cos(ph));x.scale(.92+.08*q,1)
+     }
+     x.fillText(l,0,0)
+    });
+   }else label(key,'bod',w,y,idx===3?ink:blue);
+   if(idx===0&&fx)layer(()=>{
+     mask(-511,-132,71+879*S(t,3,21),390);label(key,'bod',w,y,ink)
+   })
+  })
+ })
+}
+// 05 — Surface des pétales en 3D, projection orthographique et tampon de profondeur.
+const petal=document.createElement('canvas'),N=760;
+petal.width=petal.height=N;
+const pc=petal.getContext('2d'),im=pc.createImageData(N,N),rgba=im.data,zz=new Float32Array(N*N);
+function tri(A,B,D){
+ const [x0,y0,z0,c0]=A, dx=B[0]-x0,dy=B[1]-y0, ex=D[0]-x0,ey=D[1]-y0;
+ const area=dx*ey-dy*ex;if(abs(area)<.00001)return;
+ const x1=max(0,Math.ceil(min(x0,B[0],D[0]))),x2=min(N-1,Math.floor(max(x0,B[0],D[0]))),
+ y1=max(0,Math.ceil(min(y0,B[1],D[1]))),y2=min(N-1,Math.floor(max(y0,B[1],D[1])));
+ for(let j=y1;j<=y2;j++)for(let i=x1;i<=x2;i++){
+  const a=((i-x0)*ey-(j-y0)*ex)/area,b=((j-y0)*dx-(i-x0)*dy)/area;
+  if(a<-.00001||b<-.00001||a+b>1.00001)continue;
+  const ix=j*N+i,z=z0+a*(B[2]-z0)+b*(D[2]-z0);
+  if(z<=zz[ix])continue;zz[ix]=z;
+  const light=c0+a*(B[3]-c0)+b*(D[3]-c0),k=ix*4;
+  if(light<0){rgba[k]=15-light*56;rgba[k+1]=8-light*19;rgba[k+2]=7-light*13}
+  else {rgba[k]=19+284*light;rgba[k+1]=2+19*light+104*max(0,light-.79);rgba[k+2]=3+10*light+33*max(0,light-.94)}
+  rgba[k+3]=255;
+ }
+}
+function flower(open,turn){
+ zz.fill(-999);rgba.fill(0);
+ let tilt=.39+.46*open+.054*sin(turn*5),sn=sin(tilt),cs=cos(tilt);
+ function project(X,Y,Z,l){return [380+X*300,460+(sn*Y-cs*Z)*300,cs*Y+sn*Z,l]}
+ for(let ring=0;ring<2;ring++){
+  const count=ring?5:6,wide=tau/count*.644,len=ring?.76:1;
+  for(let n=0;n<count;n++){
+   const phase=2.7*n+ring*3,rot=turn+tau*n/count+.39*ring+.07*sin(phase);
+   const p=C(open*1.25-.15*ring-.1*(1+sin(phase))),angle=.04+p*(ring?.98:1.26)+.08*cos(phase);
+   const H=29,W=64;let last=[];
+   for(let j=0;j<=H;j++){
+    const t=j/H,row=[];
+    for(let i=0;i<=W;i++){
+     const v=i/W*2-1;
+     const a=rot+wide*v*(1+.14*sin(PI*t))+.14*t*t;
+     const vein=sin(v*18+phase+t*2)+.55*sin(v*33-4*t+phase)+.29*sin(67*v+phase);
+     const tip=1-.23*pow(abs(v),3)+.036*sin(v*7+phase)+.011*vein;
+     const r=.082+len*t*(sin(angle)*tip+.20*(1-p)*sin(PI*t))+.012*vein*t*t;
+     const z=len*t*(cos(angle)*tip-.12*sin(PI*t)+.125*v*v+.09*v+.078*sin(6*v+phase)*t)+.028*vein*t**3+.052*ring;
+     const shine=.64+.24*cos(a+2.18)+.118*vein+.125*cos(7*v+phase+t*1.7);
+     const light=max(.02,(.1+.92*pow(t,.74))*shine+.29*t**12+.09*ring+.064*sin(v*113+.8*t)*t);
+     row.push(project(r*cos(a),r*sin(a),z,light));
+     if(i&&j){tri(last[i-1],last[i],row[i]);tri(last[i-1],row[i],row[i-1])}
+    }
+    last=row
+   }
+  }
+ }
+ // Étamines et cœur, avec le même test de profondeur que les pétales.
+ for(let k=0;k<132;k++){
+  const a=k*2.39996+turn,r=.105+(k%11)*.0106,h=.17+.065*sin(k*13)+r*.45;
+  for(let q=0;q<32;q++){
+   const t=q/31,[xx,yy,z]=project(r*cos(a)*t,r*sin(a)*t,h*t,0),R=q==31?4:1;
+   for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){
+    if(i*i+j*j>R*R)continue;
+    let ix=(Math.round(yy)+i)*N+Math.round(xx)+j;
+    if(z<zz[ix])continue;zz[ix]=z;
+    rgba.set(q===31&&k%6===0?[219,166,123,255]:[23+q,10+q*.5,13,255],ix*4)
+   }
+  }
+ }
+ pc.putImageData(im,0,0)
+}
+function bud(f,fx){
+ const red='#ff3920',cut=[0,34,69,93,150],idx=f<34?0:f<69?1:f<93?2:3;
+ const t=f-cut[idx],d=cut[idx+1]-cut[idx],end=I(t,d-6,d+1);
+ const q=O(t+1,0,9);
+ if(idx<2)layer(()=>{
+  x.translate(0,-90*end);x.globalAlpha*=1-end;scale(1+.045*S(t,7,d));
+  const lead=idx?'ne suffit':'Une',main=idx?'pas.':'idée';
+  layer(()=>{
+   mask(-530,-265,1060,157);
+   x.translate(0,104*(1-q));
+   label(lead,'thin',idx?411:210,-169,snow)
+  });
+  const a=O(t,2,14);
+  layer(()=>{
+   mask(-510,-106,1020,428);
+   x.translate(0,210*(1-a));
+   x.transform(.86+.14*a,0,-.18*(1-a),1,0,0);
+   label(main,'sans',idx?690:747,74,idx?red:snow,(i,l,sc)=>{
+    const v=O(t,2+i*.9,11+i*.9);
+    x.globalAlpha*=v;x.translate(0,95*(1-v)/sc);
+    if(i===0&&idx===0&&fx){
+     layer(()=>{mask(-30,-101,210,157);x.fillText(l,0,0)});
+     layer(()=>{const h=S(t,23,34);x.translate(0,-6*h);x.fillStyle=red;x.shadowColor=red;x.shadowBlur=18*abs(sin(t*.15));mask(-50,-230,160,129);x.fillText(l,0,0)})
+    }else x.fillText(l,0,0)
+   })
+  });
+ });
+ if(idx===2)layer(()=>{
+   const k=O(t+1,0,10);
+   x.translate(0,-34-125*end);x.globalAlpha*=1-end;
+   x.transform(k,0,-.07*(1-k),1,0,0);
+   label('Fais-la','sans',725,0,snow);
+ });
+ if(idx===3)layer(()=>{
+  const a=O(t+1,0,14);
+  x.translate(0,11-175*S(t,6,29)-22*S(t,29,53));
+  scale(.67+.33*a+.04*S(t,16,52));
+  label('grandir.','sans',877,0,snow,(i,s,k)=>{
+   const m=O(t+1,.88*i,9+.88*i);
+   x.globalAlpha*=m;x.translate(s==='.'?-10:0,128*(1-m)/k);x.fillText(s,0,0)
+  });
+ });
+ if(f>=69&&fx)layer(()=>{
+  const a=O(f,69,93),p=S(f,86,129),h=S(f,111,148);
+  const sx=-9+23*sin(f*.064),sy=504-201*a-157*p-27*h,r=.25*a+.72*p+.14*h;
+  if(r<.005)return;
+  x.translate(sx,sy);x.rotate(-.16+.105*sin(f*.087));
+  const g=x.createLinearGradient(-18,145,78,625);
+  g.addColorStop(0,'#a12818');g.addColorStop(.31,'#63201b');g.addColorStop(1,'#481c1200');
+  x.beginPath();x.moveTo(-5,70*r);x.bezierCurveTo(45,268,-119,429,65,737);x.bezierCurveTo(-98,404,58,265,6,70*r);x.fillStyle=g;x.fill();
+  scale(r);flower(p,f*.011-.47);x.drawImage(petal,-380,-380);
+ });
+}</script>
+<script>
+let frame=0,running=false,stamp=0,request=0,guest=0;
+function options(){return {guest,zoom:+$('size').value/100,fx:$('fx').checked}}
+function render(n){
+ frame=n;draw(n,options());$('seek').value=n;$('time').textContent=(n/30).toFixed(2).replace('.',',')+' s'
+}
+function tick(t){if(!running)return;const n=Math.floor(Math.max(0,(t-stamp))*.03*+$('speed').value/100)%150;if(n!==frame)render(n);request=requestAnimationFrame(tick)}
+function play(flag){cancelAnimationFrame(request);running=flag;$('play').textContent=flag?'Pause':'Lecture';if(flag){stamp=performance.now()-frame/(.03*+$('speed').value/100);request=requestAnimationFrame(tick)}}
+function update(){$('sp').textContent=(+$('speed').value/100).toFixed(2).replace('.',',')+' ×';$('sz').textContent=$('size').value+' %';render(frame);play(running)}
+function choose(j){guest=j;
+ $('a').classList.toggle('active',!j);$('b').classList.toggle('active',!!j);
+ $('h').className=j?'second':'first';$('h').textContent=j?'Éclosion':'Attention';
+ $('quote').textContent=j?'« Une idée ne suffit pas. Fais-la grandir. »':'« Je fais attention à mes habitudes, à mes pensées, à mon entourage. »';
+ $('note').textContent=j?'Les lettres s’élargissent et les pétales s’ouvrent devant le mot « grandir ».':'Le texte se répète, ondule puis se retrouve entouré. Chaque nom a son propre mouvement.';
+ render(0);play(true)
+}
+$('play').onclick=()=>play(!running);$('seek').oninput=()=>{play(false);render(+$('seek').value)};
+for(let k of ['size','speed','fx'])$(k).oninput=update;
+$('a').onclick=()=>choose(0);$('b').onclick=()=>choose(1);
+$('reset').onclick=()=>{$('size').value=100;$('speed').value=100;$('fx').checked=true;frame=0;update();play(true)};
+$('code').textContent=$('src').textContent;choose(0)
+</script><script src="export.js"></script></body></html>

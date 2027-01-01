@@ -1,0 +1,220 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Montage IA — Typographie 02</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#17191e;font:15px/1.48 'Segoe UI',Arial,sans-serif;--line:#d6d5ce}
+main{width:min(94%,940px);margin:0 auto 60px}header,.row,nav,label{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:64px;border-bottom:1px solid var(--line);font-size:13px}header b{font-size:19px;letter-spacing:-.7px}header b:before{display:inline-block;content:'';background:#20242a;width:13px;height:13px;margin-right:8px;border-radius:50%}section{display:grid;grid-template-columns: minmax(292px,.95fr) 1.05fr;gap:6%;padding:28px 0;align-items:center}
+figure{margin:auto;width:min(100%,43vh);min-width:290px}canvas{display:block;width:100%;height:auto;border-radius:13px}
+button,input{cursor:pointer}button{background:transparent;color:inherit;border:1px solid #c2c1bc;padding:10px 15px;border-radius:40px;font:600 14px 'Segoe UI',sans-serif}
+button:hover{border-color:#13171b}button[aria-pressed=true]{background:#181b20;border-color:#181b20;color:white}nav button{flex:1}
+figure .row{padding-top:12px}#play{min-width:86px;padding:8px 12px}input{accent-color:#22272e;margin:0}input[type=range]{width:100%;min-width:0}output,#hex,.sub{font:13px Consolas,monospace;white-space:nowrap}h1{font-size:clamp(34px,4vw,47px);letter-spacing:-.063em;line-height:1.04;margin:10px 0 24px}p{margin:10px 0 20px}#note{min-height:46px}#example{color:#fff;font-size:39px;letter-spacing:-.06em;line-height:1;background:var(--base);padding:19px 14px 24px;border-radius:11px;text-align:center}#example b{color:var(--tone)}#example i{font-family:Georgia,serif;font-weight:400}#fonts,small{font-size:13px;color:#54575c}#fonts{margin:9px 0 15px}label{border-top:1px solid var(--line);padding:14px 0}label span{min-width:106px}label output{min-width:54px;text-align:right}#tone{height:32px;width:62px;padding:0;background:none;border:0;margin-left:auto}#reset{font-size:13px;padding:7px 15px}.sub{color:#606168;text-transform:uppercase;letter-spacing:1px}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-size:17px;font-weight:600;letter-spacing:-.4px}pre{max-height:450px;overflow:auto;background:#111720;color:#dfeafa;padding:18px;border-radius:10px;font:14px/1.55 Consolas,monospace}li{margin:8px 0}ul{padding-left:22px}
+@media(max-width:720px){section{display:flex;flex-direction:column;gap:22px;padding-top:16px}article{width:100%}figure{width:min(95%,34vh);min-width:260px}header{height:54px}main{width:91%}h1{margin-bottom:16px}#example{font-size:28px}nav button{padding-inline:6px}#clock{font-size:11px}}
+</style></head><body><main>
+<header><b>Montage IA</b><span>Typographie &nbsp; / &nbsp; Essai 02</span></header>
+<section><figure><canvas id="c" width="1080" height="1920" aria-label="Animation de sous-titres sur un fond de test"></canvas>
+<div class="row"><button id="play">Pause</button><input id="time" type="range" min="0" max="149" value="0" aria-label="Image"><output id="clock"></output></div></figure>
+<article><div id="scene" class="sub"></div><h1>Le rythme des mots</h1>
+<nav><button id="a">A · Les habitudes</button><button id="b">B · Se relever</button></nav>
+<p id="note"></p>
+<div id="example"></div><div id="fonts"></div>
+<label><span>Couleur</span><input id="tone" type="color"><output id="hex"></output></label>
+<label><span>Taille du texte</span><input id="size" type="range" min="55" max="105"><output id="scale"></output></label>
+<label><span>Hauteur</span><input id="place" type="range" min="400" max="1520" step="10"><output id="height"></output></label>
+<div class="row"><small>1080 × 1920 &nbsp; · &nbsp; 30 i/s &nbsp; · &nbsp; 5 s</small><button id="reset">Réinitialiser</button></div>
+</article></section>
+<details><summary>Les phrases et les choix de montage</summary>
+<p>Deux adaptations françaises courtes pour juger le rythme en silence. Les fonds colorés servent à isoler les lettres. Aucun plan des invités n’est inclus.</p>
+<p><b>A · Studio</b> &nbsp; « Je fais toujours attention à mes habitudes, à mes pensées, à mon entourage. » Le bleu clair sur encre rappelle la lumière froide du studio. Le cercle est une façon de guider le regard. Pour une conversation entière, on peut espacer les effets.</p>
+<p><b>B · Plein air</b> &nbsp; « Il est tombé 20 fois. Il s’est relevé 21 fois. » Le pin reprend le feuillage, l’ivoire rappelle la chemise et le corail distingue le dernier chiffre. Au changement, seul le chiffre des unités défile.</p>
+<p>Les deux essais sont indépendants. Les tailles indiquées correspondent aux valeurs de départ, à 100 %. Pour comparer les deux comme des sous-titres, essaie 70 % de taille et 68 % de hauteur. Les réglages restent locaux jusqu’à la fermeture de cette page. Les fichiers vidéo gardent le rendu initial. Le navigateur peut substituer des polices si Georgia ou Segoe UI manquent sur ton appareil.</p></details>
+<details><summary>Repères dans les huit vidéos</summary><p>Instants observés dans les références fournies. Les mouvements proposés ici sont des interprétations.</p>
+<ul><li><b>STRUCTURE · 10,04 s et 14,72 s</b> — L’italique accompagne le mot fort entouré à la main. C’est le point de départ du cercle de A.</li>
+<li><b>Warren Buffett · 24,31 s</b> — Les dates ressortent sur des aplats de couleur. Ici, l’aplat arrive sur 21 pour rendre le changement évident.</li>
+<li><b>🧛 · 0,70 s</b> — Alternance de caractères droits et italiques, avec un détail rouge. Les deux essais reprennent ce contraste typographique.</li>
+<li><b>Make it felt · 6,37 s</b> — Une écriture souple côtoie un mot plus dense. Le dessin du trait apporte cette souplesse.</li>
+<li><b>LILIUM · 5,82 s</b> — La fleur passe devant les lettres. Cet effet de profondeur dépend du cadrage et reste à tester sur un vrai plan.</li>
+<li><b>Lyric video · 0,70 s</b> — Les lettres en perspective occupent le décor derrière le sujet. À réserver pour un titre.</li>
+<li><b>DM me « VIDÉO » · 0,70 s</b> — Un point lumineux et un arc attirent le regard. Ici, le tracé seul suffit.</li>
+<li><b>Visual Test 01 · 5,83 s</b> — Le profil chaud se détache sur un fond sombre. C’est une piste pour la palette du deuxième invité.</li></ul></details>
+<details><summary>Code de l’animation</summary><p>Le moteur dessine chaque image dans le navigateur. Les deux fonctions de composition sont <b>studio</b> et <b>exterior</b>. Pour rejouer une image dans la console, utilise <code>play(false); render(105)</code>.</p><button id="copy">Copier le moteur</button><pre id="code"></pre></details>
+</main><script id="motion">const $=id=>document.getElementById(id), ctx=$('c').getContext('2d',{alpha:false});
+const palettes=[
+ {base:'#090f20',light:'#233c70',ink:'#f6f7ff',accent:'#88baff'},
+ {base:'#071c19',light:'#255747',ink:'#fff5e6',accent:'#ff946e'}
+];
+const sat=n=>Math.min(1,Math.max(0,n)), range=(n,a,b)=>sat((n-a)/(b-a)), ease=x=>1-Math.pow(1-x,4), ramp=(f,a,b)=>ease(range(f,a,b)), smooth=x=>x*x*(3-2*x), S=(f,a,b)=>smooth(range(f,a,b));
+function layer(fn){ctx.save();fn();ctx.restore()}
+function font(size,type='bold'){
+ ctx.font=(type==='italic'?'italic '+size+'px Georgia, serif':(type==='normal'?'600 ':'700 ')+size+'px "Segoe UI", Arial, sans-serif');
+ ctx.letterSpacing=(-size*(type==='italic'?.048:.063))+'px';
+ ctx.textBaseline='alphabetic';ctx.textAlign='left';
+}
+function measure(s){return ctx.measureText(s).width}
+function clip(x,y,w,h){ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()}
+function label(s,x,y,col){ctx.fillStyle=col;ctx.fillText(s,x,y)}
+function wash(f,p){
+ ctx.fillStyle=p.base;ctx.fillRect(0,0,1080,1920);
+ const a=f*Math.PI/75;
+ const x=445+260*Math.cos(a),y=860+290*Math.sin(a);
+ let grad=ctx.createRadialGradient(x,y,0,x,y,1000);
+ grad.addColorStop(0,p.light+'a0');grad.addColorStop(.58,p.light+'4a');grad.addColorStop(1,p.light+'00');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+}
+// Tracé à épaisseur variable. La pointe précède les lettres au changement de groupe.
+function inkPath(xy,part,erase,color,width){
+ if(part<=erase)return;
+ ctx.lineCap='round';ctx.strokeStyle=color;
+ let [u,v]=xy(erase);
+ for(let i=1;i<=180;i++){
+  const t=erase+(part-erase)*i/180,[x,y]=xy(t);
+  ctx.lineWidth=width*(.12+.78*Math.sin(Math.PI*t)**.54+.15*Math.sin(10*t)**2);
+  ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(x,y);ctx.stroke();u=x;v=y;
+ }
+}
+function ring(x,y,rx,ry,progress,erase,c){
+ inkPath(t=>{const a=-1.24-6.78*t;return [x+rx*Math.cos(a)*(1.045-.09*t),y+ry*Math.sin(a)-.036*rx*Math.cos(a)+14*t-9]},progress,erase,c,10)
+}
+function streak(x,y,w,progress,erase,c){
+ inkPath(t=>[x+t*w,y-20*Math.sin(t*2.52)-6*t],progress,erase,c,14);
+ inkPath(t=>[x+w*(.26+.61*t),y+5-13*Math.sin(.3+2*t)],sat((progress-.7)/.3),erase,c,5)
+}
+function words(text,y,size,style,c,f,start,stop,up=1){
+ layer(()=>{
+  font(size,style);
+  let w=measure(text);ctx.scale(Math.min(1,860/w),1);let x=-w/2;
+  clip(-560,y-size*.99,1120,1.3*size);
+  for(const [i,s] of text.split(' ').entries()){
+   const a=ramp(f,start+i*2,start+i*2+12),b=S(f,stop,stop+8);
+   const prev=ctx.globalAlpha;ctx.globalAlpha*=Math.sqrt(a)*(1-b);
+   label(s,x,y+up*size*((1-a)*.95-b),c); x+=measure(s+' ');
+   ctx.globalAlpha=prev;
+  }
+ })
+}
+function studio(f,p){
+ words('Je fais toujours attention',-119,76,'italic',p.ink,f,-4,144);
+ const lines=[['à mes ','habitudes',6,46],['à mes ','pensées',46,91],['à mon ','entourage.',91,145]];
+ for(let [i,[start,word,b,e]] of lines.entries()){
+  if(f<b||f>e+7)continue;
+  layer(()=>{
+   const t=f-b,out=S(f,e-5,e+1),a=ramp(t,0,13);ctx.translate(0,-30*out);ctx.globalAlpha*=1-out;
+   font(131);const w=measure(word);font(100,'normal');const v=measure(start)+(i===0?37:21);
+   const scale=Math.min(1,845/(w+v));ctx.scale(scale,scale);
+   const x=-(w+v)*.5,l=x+v,base=79;
+   
+   if(i===2)layer(()=>{
+    const k=S(t,7,21);ctx.translate(l-14,base-116);ctx.rotate(-.021);
+    ctx.fillStyle=p.accent;ctx.beginPath();ctx.roundRect(0,0,(w+40)*k,172,Math.min(16,12*k));ctx.fill()
+   });
+   layer(()=>{
+    clip(-570,-63,1140,211);
+    const alpha=ctx.globalAlpha;ctx.globalAlpha=alpha*Math.sqrt(a);
+    label(start,x,base+(1-a)*114,p.ink);
+    font(131);
+    let at=l;
+    for(let j=0;j<word.length;j++){
+     let k=ramp(t,2+j*.65,14+j*.65);
+     let y=base+141*(1-k)-6*Math.sin(k*Math.PI);
+     ctx.globalAlpha=alpha*Math.sqrt(k);
+     label(word[j],at,y,i===1?p.accent:p.ink);
+     if(i===2)layer(()=>{clip(l-15,-60,(w+40)*S(t,7,21),200);label(word[j],at,y,p.base)});
+     at=l+measure(word.slice(0,j+1));
+    }
+   });
+   if(i===0)ring(l+w/2+1,base-40,w/2+43,104,S(t,11,33),S(f,e-6,e+3),p.accent);
+   if(i===1)streak(l,base+52,w+13,S(t,10,26),S(f,e-6,e+4),p.accent);
+  })
+ }
+}
+function exterior(f,p){
+ words('Il est tombé',-185,94,'normal',p.ink,f,-5,59,-1);
+ words('Il s’est relevé',-185,94,'normal',p.ink,f,62,145);
+ const lift=S(f,59,71),land=S(f,72,88);
+ const y=181+17*S(f,51,60)-33*lift+16*land;
+ const roll=S(f,67,84);
+ 
+ layer(()=>{
+  ctx.translate(-12,y);
+  font(346);
+  const w=measure('2')+1;
+  font(190,'italic');const tail=measure('fois.');
+  const x=-(2*w+99+tail)/2;
+  const left=x-27;
+  const k=S(f,70,86);const impact=S(f,76,86)-S(f,86,99);ctx.scale(1+impact*.039,1+impact*.039);
+  if(k>0)layer(()=>{
+   ctx.translate(left,-264);ctx.rotate(-.024);ctx.fillStyle=p.accent;
+   ctx.beginPath();ctx.roundRect(0,0,2*w+58,298*k,18);ctx.fill()
+  });
+  const digits=col=>{
+   font(346);clip(x-26,-268,2*w+54,300);
+   for(let j=0;j<2;j++){
+    const t=ramp(f,5+3*j,21+3*j);
+    const dy=-289*(1-t)+12*Math.sin(Math.PI*t);
+    const xx=x+w*j;
+    if(j===0)label('2',xx,dy,col);
+    else {label('0',xx,dy-305*roll,col);if(roll>0)label('1',xx,dy+305*(1-roll),col)}
+   }
+  };
+  layer(()=>digits(p.ink));
+  if(k>0)layer(()=>{ctx.translate(left,-264);ctx.rotate(-.024);ctx.beginPath();ctx.roundRect(0,0,2*w+58,298*k,18);ctx.clip();ctx.rotate(.024);ctx.translate(-left,264);digits(p.base)});
+  const fx=x+2*w+99;
+  layer(()=>{
+   font(190,'italic');const a=ramp(f,12,26);
+   ctx.globalAlpha*=a;ctx.translate(fx+34*(1-a),-18+16*Math.sin(roll*Math.PI));
+   label('fois.',0,0,p.ink);
+  });
+  if(f<72)streak(x-21,58,w*2+37,S(f,18,37),S(f,54,67),p.accent);
+  else {
+   for(let j=0;j<3;j++){
+    const a=-1.24+j*.45;
+    inkPath(t=>{let r=42+(72-j*9)*t;return [fx+tail*.85+r*Math.cos(a),-194+r*Math.sin(a)]},S(f,83+j*3,96+j*3),S(f,120,136),p.accent,13)
+   }
+  }
+ })
+}
+function draw(f,o){
+ const p={...palettes[o.guest],accent:o.accent||palettes[o.guest].accent};
+ wash(f,p);
+ layer(()=>{
+  const exit=S(f,143,150);
+  ctx.translate(540,o.y-32*exit);ctx.globalAlpha=1-exit;
+  const size=o.zoom*(.987+.022*S(f,0,142));
+  ctx.scale(size,size);
+  if(o.guest===0)studio(f,p);else exterior(f,p);
+ })
+}</script><script>let guest=0,frame=0,running=false,zero=0,id=0;
+const config=palettes.map(p=>({accent:p.accent,y:960,zoom:1}));
+function options(){return {guest,...config[guest]}}
+function render(n){
+ frame=n;draw(n,options());$('time').value=n;
+ $('clock').textContent=(n/30).toFixed(2).replace('.',',')+' / 5 s';
+}
+function tick(t){if(!running)return;render(Math.floor(Math.max(0,t-zero)*.03)%150);id=requestAnimationFrame(tick)}
+function play(state){
+ cancelAnimationFrame(id);running=state;
+ $('play').textContent=state?'Pause':'Lecture';
+ if(state){zero=performance.now()-frame*1000/30;id=requestAnimationFrame(tick)}
+}
+function choose(index){
+ guest=index;
+ $('a').setAttribute('aria-pressed',!guest);$('b').setAttribute('aria-pressed',!!guest);
+ const o=options();
+ $('tone').value=o.accent;$('size').value=o.zoom*100;$('place').value=o.y;
+ $('scene').textContent=guest?'B   /   Plein air':'A   /   Studio';
+ $('example').innerHTML=guest?'<b>21</b> <i>fois.</i>':'<i>attention</i> <b>habitudes</b>';
+ $('fonts').textContent=guest?'Segoe UI SemiBold 94 px et Bold 346 px · Georgia Italic 190 px':'Georgia Italic 76 px · Segoe UI SemiBold 100 px et Bold 131 px';
+ $('note').textContent=guest?'Le 20 tombe, puis le 0 remonte pour donner 21. Le corail marque le moment où il se relève.':'La première ligne reste en place. Un cercle, un trait puis un aplat accompagnent les trois changements de mot.';
+ update();render(0);play(true)
+}
+function update(){
+ const p=config[guest];p.accent=$('tone').value;p.zoom=+$('size').value/100;p.y=+$('place').value;
+ $('hex').textContent=p.accent.toUpperCase();$('scale').textContent=$('size').value+' %';$('height').textContent=Math.round(p.y/19.2)+' %';
+ document.documentElement.style.setProperty('--tone',p.accent);
+ document.documentElement.style.setProperty('--base',palettes[guest].base);render(frame)
+}
+$('a').onclick=()=>choose(0);$('b').onclick=()=>choose(1);
+$('play').onclick=()=>play(!running);
+$('time').oninput=()=>{play(false);render(+$('time').value)};
+for(let k of ['size','tone','place'])$(k).oninput=update;
+$('reset').onclick=()=>{config[guest]={accent:palettes[guest].accent,y:960,zoom:1};choose(guest)};
+$('code').textContent=$('motion').textContent;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copié'}catch{let r=document.createRange();r.selectNodeContents($('code'));let s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Ctrl + C'}};
+choose(0);</script><script src="export.js"></script></body></html>
