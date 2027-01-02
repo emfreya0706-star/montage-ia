@@ -1,0 +1,19 @@
+{
+  "id": "raccord-decale",
+  "type": "hypothese",
+  "source": "Remy Gaskell, Content Principles, version 18f9670, § 10 et Adobe, raccords J et L · adaptation détaillée dans memoire/conception/principes.md et production.md",
+  "contexte": "La parole et l’action n’ont pas la même durée.",
+  "mots": [
+    "raccord",
+    "décalé",
+    "son",
+    "écran",
+    "synchronisation",
+    "voix"
+  ],
+  "principe": "Faire commencer la voix suivante avant la coupe image ou laisser finir la précédente sur le nouveau plan selon l’information qui doit arriver en premier.",
+  "limite": "Une main, un clic ou une bouche visible peut trahir une fausse synchronisation.",
+  "alternative": "Garder la coupe simultanée puis tenir le résultat et l’ambiance.",
+  "test": "Revoir chaque geste avec sa phrase et écouter les raccords sans image.",
+  "suite": "Sur une prise séparée, vérifier le premier et le dernier repère de synchronisation."
+}

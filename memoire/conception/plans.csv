@@ -1,0 +1,13 @@
+version,piste,debut_s,fin_s,source,entree_s,sortie_s
+A,image,0,10,E,0,10
+A,son,0,4,C,12,16
+A,son,4,6,A,0,2
+A,son,6,10,C,16,20
+B,image,0,5,C,8,13
+B,image,5,15,E,0,10
+B,image,15,16,C,20,21
+B,image,16,20,C,22,26
+B,son,0,8,C,8,16
+B,son,8,11,A,0,3
+B,son,11,16,C,16,21
+B,son,16,20,C,22,26
