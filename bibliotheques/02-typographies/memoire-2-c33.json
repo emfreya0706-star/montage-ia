@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "source": "fe04631099f099d57599ed26a8c9e09d9ce79e15",
+  "repere": "Numéros absolus depuis zéro, bornes incluses. La ligne de code explique le changement principal du passage. Les calques déjà installés continuent de jouer.",
+  "colonnes": ["debut", "fin", "observation", "construction", "fichier", "ligneDebut", "ligneFin"],
+  "gestes": [
+    {
+      "id":"B1", "titre":"Déplacer l’attention entre les mots", "source":"Still looking for an editor", "hz":[30,1], "plages":[[1,39]], "pose":24,
+      "intention":"Faire lire la question puis le métier recherché.",
+      "recherche":["accroche","rebond","cache","surbrillance","mot par mot","question","accent","halo","lettre"],
+      "couches":["fond noir","ligne légère","lettres épaisses","rectangle lumineux","ordinateur"],
+      "mesure":"Séparer le mouvement du bloc et le retard propre à chaque lettre. Marquer la première image où chaque mot est occulté.",
+      "transfert":"Choisir le mot qui doit rester en mémoire. Mesurer les mots du nouveau texte et placer un cache sur le groupe qui cède sa place. Garder une amorce plus légère si la seconde ligne porte le sens.",
+      "risque":"Le rectangle masque des lettres. Si un nom ou un chiffre doit rester visible, l’effet contredit l’intention.",
+      "controle":"Relire la phrase sans le contexte. Vérifier les images 21, 22, 25, 28 et 30. Les coins autour de l’ordinateur de la source ne sont pas reproduits.",
+      "etapes":[
+        [1,9,"L’amorce glisse puis se stabilise.","Interpoler la position globale entre des poses. Réduire le flou et augmenter l’opacité pendant le freinage.","gestes.js",57,72],
+        [10,21,"Le bas de la phrase se construit par lettres.","Distribuer les départs sur neuf images. Chaque lettre a son horloge. Son échelle passe par 0,43 puis 1,08 puis 1. Faire pivoter autour de son propre centre.","gestes.js",81,98],
+        [22,29,"Still, looking et for sont couverts à tour de rôle.","Garder les dimensions du groupe visé. Dessiner le rectangle puis sa diffusion sur 3, 3 et 2 images. La couleur du second cache est plus pâle.","gestes.js",99,105],
+        [30,39,"Un ordinateur remplace le mot de liaison.","Réutiliser l’emplacement du groupe libéré. Incliner l’objet autour de son centre et donner au trait lumineux une trajectoire indépendante.","gestes.js",106,118]
+      ]
+    },
+    {
+      "id":"B2", "titre":"Faire sentir un changement d’échelle", "source":"SaaSWAVE", "hz":[24,1], "plages":[[531,562]], "pose":546,
+      "intention":"Faire sentir la taille de la promesse avant de rendre la conclusion lisible.",
+      "recherche":["échelle","géant","hors cadre","traversée","flou","masque","typographie","taille","contraste"],
+      "couches":["fond ivoire","mot sombre","double rose découpé","carré","mot géant","conclusion"],
+      "mesure":"Prendre le panneau supérieur. Suivre le bord gauche du R tant qu’il est visible. Une fois sorti, se servir des lettres encore entières. Compter les poses doublées.",
+      "transfert":"Repérer d’abord le moment où le spectateur doit avoir compris. Réserver la place de la conclusion avant de calculer la traversée. Une lettre hors champ reste identifiable si elle a été visible avant.",
+      "risque":"La sortie du cadre peut supprimer un chiffre, une négation ou une unité indispensables.",
+      "controle":"Sur les images 555, 556, 557, vérifier les largeurs 128, 128, 49 sur la grille de 240. Les trois bandes de flou simulent une profondeur.",
+      "etapes":[
+        [531,540,"Un carré traverse le petit mot, qui change de couleur.","Dessiner le mot sombre entier, puis le même mot rose dans un rectangle découpé à la position du carré. Partager x entre le cache et le carré.","gestes.js",128,133],
+        [541,544,"Le R entre par la droite en ralentissant.","La coordonnée horizontale passe de 156 à 74, 40 puis 16. Les autres lettres conservent leurs décalages dans le mot.","gestes.js",134,143],
+        [545,554,"Les bords du mot sortent du panneau et le pied des lettres est plus flou.","Laisser x devenir négatif. Redessiner les lettres dans trois bandes de hauteur avec un flou croissant vers le bas. Sauvegarder puis restaurer le contexte pour chaque bande.","gestes.js",134,149],
+        [555,562,"La conclusion reste grande deux images puis rétrécit brusquement.","Conserver chaque largeur, doublons compris. Recalculer le coin gauche à partir du centre et de la demi-largeur pour garder le même axe.","gestes.js",150,153]
+      ]
+    },
+    {
+      "id":"B3", "titre":"Transformer un état en un autre", "source":"After Effects · signal", "hz":[30,1], "plages":[[1,168]], "pose":137,
+      "intention":"Montrer que plusieurs indicateurs se réunissent en un seul signe.",
+      "recherche":["interface","morphing","métamorphose","pictogramme","barres","chargement","connexion","arc","points","signal"],
+      "couches":["aplat lavande","barres ou points","signal central","arc ouvert"],
+      "mesure":"Isoler les masses sombres sur le panneau du haut, relever leurs boîtes puis attribuer un rôle à chaque forme. Les légendes de la démonstration ne bougent pas.",
+      "transfert":"Définir deux états compréhensibles à l’arrêt. Choisir ce qui reste identifiable pendant la transition. Conserver le même centre si le regard doit y rester.",
+      "risque":"Deux formes qui se touchent peuvent être comptées comme une seule. Les seuils spatiaux du détecteur sont propres à cet écran.",
+      "controle":"À 49 lire les trois groupes. À 107 retrouver le signal central et à 137 compter quatre points sous l’ouverture. La fin du zoom n’est pas codée.",
+      "etapes":[
+        [1,27,"Le disque grandit puis part en courbe et rétrécit.","Lire la boîte mesurée du disque à chaque image. Son centre donne la position et ses demi-axes donnent les rayons.","gestes.js",189,191],
+        [28,81,"Quatre barres et une batterie encadrent le signal.","Repérer les composantes par position et proportions. Employer des extrémités rondes. Refaire les étages du signal central par des arcs.","gestes.js",155,175],
+        [82,103,"Le trait passe autour du signal pendant que les barres s’arrondissent.","Interpoler un angle en degrés autour du centre. Convertir les angles en radians seulement au dessin de l’arc.","gestes.js",176,183],
+        [104,168,"L’arc s’allonge et les points se rangent en dessous.","Piloter les deux extrémités de l’arc séparément. Utiliser les centres mesurés pour les points et conserver l’ouverture pendant le zoom.","gestes.js",184,192]
+      ]
+    },
+    {
+      "id":"B4", "titre":"Superposer l’écriture et le papier", "source":"STICKER", "hz":[25,1], "plages":[[140,184]], "pose":156,
+      "intention":"Faire lire la base blanche avant que le geste jaune traverse la ligne et que les capitales prennent le relais.",
+      "recherche":["papier","écriture","script","boucle","superposition","collage","affine","ascendante","sticker","jaune","lettres découpées","tracé"],
+      "couches":["ciel en pixels","ligne blanche","écriture jaune","touche","quatre papiers","fin de phrase"],
+      "mesure":"Isoler le jaune avant l’arrivée du papier. Étudier les contreformes des deux o et le sommet du l à 156. Séparer le dessin fixe des déplacements, inclinaisons et changements de taille.",
+      "transfert":"Décider quelles lettres de la ligne de base doivent rester intactes. Construire la liaison dans les espaces disponibles. Dessiner une forme stable puis déplacer le groupe. Choisir les impacts suivants en fonction du rythme du récit.",
+      "risque":"Une boîte correcte peut entourer des boucles décalées. Après 167 le papier jaune fausse la mesure du script si on ne resserre pas la zone.",
+      "controle":"Examiner 151 et 152 pour l’entrée, 156 pour les vides, 159 pour le contact avec la touche et 173 pour les quatre papiers. Le ciel et les découpes restent interprétés.",
+      "etapes":[
+        [140,151,"La ligne blanche se dévoile avant l’écriture jaune.","Garder le texte à sa pleine largeur et élargir seulement le masque. Une ombre courte sépare les lettres des nuages.","gestes.js",221,228],
+        [152,158,"La boucle monte devant la première ligne.","Appliquer les six nombres de la pose au dessin local. Dessiner le C puis deux boucles. Le remplissage pair-impair préserve leurs ouvertures. Ajouter les raccords ensuite.","plume.js",1,51],
+        [159,166,"La boucle s’incline et la petite touche entre à droite.","La hampe garde ses deux bords distincts. La même matrice transforme tout le mot. La touche possède ensuite son propre pivot, indépendant du tracé.","plume.js",53,72],
+        [167,174,"Les morceaux de papier apparaissent dans l’ordre F, R, O, M.","Le morceau j devient visible à 167 + 2 × j. À 25 images/s, les impacts sont séparés de 80 ms. Déplacer puis incliner chaque morceau avant de dessiner le papier et sa lettre ensemble.","gestes.js",247,257],
+        [175,184,"La sans blanche revient sous les capitales.","Le compteur démarre à 175 avec zéro caractère. Le premier apparaît à 176. Garder une origine commune et faire progresser la longueur visible.","gestes.js",258,261]
+      ]
+    },
+    {
+      "id":"V27", "titre":"Guider le regard avec un point", "source":"V27 · You looked", "hz":[30,1], "plages":[[93,129]], "pose":102,
+      "intention":"Préparer l’endroit où la prochaine lettre apparaît.",
+      "recherche":["point","traînée","sillage","lumière","lueur","halo","rebond","onde","lettre","glow"],
+      "couches":["grille","traînée","diffusion additive","lettres nettes","point et onde"],
+      "mesure":"Repérer le centre lumineux et le premier instant de chaque caractère. À partir de la pose stable 128, chercher la position des formes dans les images précédentes.",
+      "transfert":"Distinguer le moteur du mouvement et ce qui lui répond. Caler la pointe sur la direction de lecture puis l’apparition sur l’âge propre de chaque lettre.",
+      "risque":"Une somme de halos peut effacer les ouvertures. Un reflet clair peut être confondu avec le point lors du suivi.",
+      "controle":"Le Y apparaît à 96. Examiner le dernier caractère à 108, le départ de l’onde en 114 puis la lisibilité à 128.",
+      "etapes":[
+        [93,95,"La lumière entre avant les lettres.","Relier les huit positions précédentes du point, en diminuant la largeur et l’opacité avec la distance temporelle. Les positions antérieures à 93 sont extrapolées.","serie.js",151,161],
+        [96,108,"Les caractères émergent à des instants différents.","Soustraire à chaque image la date de naissance du caractère. Faire diminuer le flou dans les trois premières poses. Conserver le dessin net dans une couche à part.","serie.js",129,150],
+        [109,113,"Les dernières lettres se stabilisent pendant que la lueur s’affaiblit.","Additionner trois diffusions du calque lumineux puis poser les lettres directement au-dessus. Garder la netteté indépendante de l’intensité.","serie.js",161,170],
+        [114,129,"L’onde se détache puis s’efface.","Donner au rayon une progression exponentielle qui plafonne. Baisser son opacité séparément pour que le point final reste visible.","serie.js",171,181]
+      ]
+    },
+    {
+      "id":"V28", "titre":"Ancrer le reflet au mot", "source":"V28 · WORD", "hz":[2997,100], "plages":[[459,488]], "pose":481,
+      "intention":"Donner du poids au mot pendant sa montée et son arrêt.",
+      "recherche":["reflet","miroir","montée","flou vertical","poids","rouge","papier","surface","ancrage"],
+      "couches":["fond clair","reflet inversé et diffus","mot rouge","amorce noire","grain"],
+      "mesure":"Mesurer la différence entre rouge et vert. Relever le bord haut, la largeur et l’étalement vertical. Conserver les images répétées dans les pistes.",
+      "transfert":"Définir d’abord le point de contact physique. Lier la position du reflet au pied du mot au lieu d’animer à la main un second bloc.",
+      "risque":"Un espace constant en coordonnées écran détache le reflet pendant la montée. Le flou du reflet et le flou de mouvement répondent à deux causes différentes.",
+      "controle":"La pose 459 se répète à 460. Vérifier que le pied et le reflet restent séparés par 7 px avant diffusion. Contrôler le recul de 481 à 488.",
+      "etapes":[
+        [459,467,"Le mot monte vite avec une traînée verticale.","Superposer des copies décalées seulement en hauteur. Pondérer chaque copie par l’inverse du nombre de passes pour garder une densité comparable.","serie.js",211,219],
+        [468,479,"Le reflet suit le mot qui ralentit.","Calculer le bas à partir de y et de la hauteur. Inverser le dessin autour de cette limite. Le pied se retrouve exactement à bas + 7 avant le flou.","serie.js",198,210],
+        [480,488,"Le titre se resserre sans perdre son axe.","Faire dépendre les deux lignes et la hauteur du mot de la même largeur mesurée. Mettre à jour le reflet sur cette géométrie à chaque pose.","serie.js",198,208]
+      ]
+    },
+    {
+      "id":"V29", "titre":"Redistribuer les lettres dans le cadre", "source":"V29 · IN BLOOM", "hz":[30,1], "plages":[[118,144]], "pose":130,
+      "intention":"Faire reconnaître un titre malgré les déplacements de ses lettres et la rupture de cadrage.",
+      "recherche":["alignement","danse","colonne","lettre","bascule","fond","agrandissement","cadrage","rouge","oscillation"],
+      "couches":["fond noir puis pâle","glyphes rouges indépendants","recadrage"],
+      "mesure":"Identifier chaque lettre même quand son rang horizontal change. Les deux O restent des repères après la sortie des bords.",
+      "transfert":"Conserver une identité par lettre et une période de lecture du mot complet. Choisir ce qui reste visible à travers le changement de fond.",
+      "risque":"Trier les formes uniquement par x fait passer le M pour un O. Les glyphes coupés ne permettent pas de déduire seuls leur taille entière.",
+      "controle":"Observer les colonnes à 123 et 124. Contrôler la lisibilité à 130–132 et le raccord sur les O en 133.",
+      "etapes":[
+        [118,123,"Les lettres se présentent sur des hauteurs différentes.","Conserver l’identité des glyphes visibles dans la piste. L’absence d’un indice laisse sa place vide.","serie.js",222,229],
+        [124,129,"Le second O prend sa colonne et le M se décale.","Utiliser les boîtes de la nouvelle pose pour les mêmes identifiants. Le M conserve l’indice 6, même avant l’arrivée de la lettre 5.","serie.js",224,229],
+        [130,132,"Le fond clair apparaît derrière le mot entier.","Changer uniquement le fond en 130. Garder les formes et leurs positions sur leur couche rouge.","serie.js",222,228],
+        [133,144,"Le cadre se rapproche et coupe les extrémités.","Ancrer les positions estimées des lettres extérieures sur les O encore visibles. Le canevas coupe les dessins qui sortent de ses limites.","serie.js",225,229]
+      ]
+    },
+    {
+      "id":"V31", "titre":"Faire du curseur le bord du masque", "source":"V31 · action, intention, curiosity", "hz":[24,1], "plages":[[201,219],[238,252],[266,280]], "pose":246,
+      "intention":"Donner un départ et une fin visibles à chaque mot d’une liste.",
+      "recherche":["curseur","révélation","découpe","masque","pavé","saisie","liste","mot","objet"],
+      "couches":["fond sombre","objet en pixels","texte masqué","pavé blanc","diffusion"],
+      "mesure":"Relever la colonne gauche du pavé, sa largeur et le début du mot. À chaque nouvel objet, remettre l’horloge locale à zéro.",
+      "transfert":"Utiliser le même bord pour terminer la zone de texte visible et commencer le curseur. Réserver un espace entre l’objet et la phrase.",
+      "risque":"Animer le masque et le curseur séparément crée une fuite de lettres. Les intervalles absents dans le montage d’étude ne sont pas interpolés.",
+      "controle":"À 201, le bloc mesure 218 px de large. À 219, il ne fait plus que 6 px. Vérifier les redémarrages à 238 et 266.",
+      "etapes":[
+        [201,219,"Le pavé libère le premier mot puis devient un trait.","Découper le mot à x, restaurer le contexte, puis dessiner le pavé à partir de ce même x. Le texte existe en entier dès le début.","serie.js",311,317],
+        [238,252,"Le livre arrive et le deuxième mot repart derrière le bloc.","Changer de piste, choisir le mot par son indice et réinitialiser le temps local à l’image du nouveau plan.","serie.js",301,315],
+        [266,280,"Le disque tourne pendant que le troisième mot se découvre.","Animer l’objet sur son propre tampon, le composer avant le masque et garder le curseur net. Les notes décoratives de la source sont omises.","serie.js",296,317]
+      ]
+    }
+  ]
+}
