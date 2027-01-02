@@ -1,0 +1,18 @@
+{
+  "id": "question-reponse",
+  "type": "hypothese",
+  "source": "Remy Gaskell, Content Principles, version 18f9670, § 3 et 4 · adaptation détaillée dans memoire/conception/principes.md et production.md",
+  "contexte": "Une ouverture suscite une attente que le montage risque d’oublier.",
+  "mots": [
+    "curiosité",
+    "attente",
+    "réponse",
+    "promesse",
+    "conclusion"
+  ],
+  "principe": "Associer l’attente à un moment qui apporte la réponse ou précise sa limite.",
+  "limite": "Prolonger artificiellement une interrogation peut cacher la preuve utile.",
+  "alternative": "Donner la réponse en premier et consacrer la suite à ses conditions.",
+  "test": "À la fin, la personne sait-elle ce qui est établi et ce qui reste incertain ?",
+  "suite": "Revoir un autre extrait autonome sans son introduction longue."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "temps-utile",
+  "type": "hypothese",
+  "source": "Remy Gaskell, Content Principles, version 18f9670, § 2, 7 et 8 · adaptation détaillée dans memoire/conception/principes.md et production.md",
+  "contexte": "Le début semble lent ou une pause sépare deux étapes utiles.",
+  "mots": [
+    "attention",
+    "durée",
+    "silence",
+    "entrée",
+    "lecture"
+  ],
+  "principe": "Dater la première information utile. Couper le préambule à l’essai et comparer ce qui devient plus difficile à comprendre.",
+  "limite": "Un silence peut coïncider avec une action ou une lecture indispensable.",
+  "alternative": "Conserver la durée de l’écran et déplacer la phrase suivante sur sa fin.",
+  "test": "Après une lecture normale, restituer le statut et son contexte sans pause.",
+  "suite": "Comparer le même passage sur un petit écran."
+}
