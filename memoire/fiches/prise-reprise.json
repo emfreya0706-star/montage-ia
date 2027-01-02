@@ -1,0 +1,17 @@
+{
+  "id": "prise-reprise",
+  "type": "repere",
+  "source": "Projet Montage IA · E01.3.1 à E01.3.3",
+  "contexte": "La personne improvise puis reprend une phrase.",
+  "mots": [
+    "improvisation",
+    "reprise",
+    "phrase",
+    "correction"
+  ],
+  "principe": "Comparer les formulations complètes et la suite. Garder le sens correct et les ajouts utiles.",
+  "limite": "Une hésitation peut exprimer un doute voulu.",
+  "alternative": "Conserver la respiration et ne retirer que le faux départ.",
+  "test": "Écouter la coupe sans image. Une réserve a-t-elle disparu ?",
+  "suite": "Contrôler la prochaine reprise qui ne contient aucun mot d’excuse."
+}

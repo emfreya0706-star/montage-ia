@@ -1,0 +1,17 @@
+{
+  "id": "voix-continuite",
+  "type": "repere",
+  "source": "Projet Montage IA · E01.3.5 et X07",
+  "contexte": "La prise comprend plusieurs sources audio.",
+  "mots": [
+    "voix",
+    "micro",
+    "audio",
+    "synchronisation"
+  ],
+  "principe": "Écouter chaque piste, vérifier le synchronisme et préserver la voix et les intentions autorisées.",
+  "limite": "La piste la plus forte peut saturer ou changer de timbre au raccord.",
+  "alternative": "Retenir une source cohérente et traiter localement les défauts identifiés.",
+  "test": "Comparer à niveau perçu égal. Écouter la phrase avant et après la coupe.",
+  "suite": "Recontrôler le décalage en début et en fin d’export."
+}

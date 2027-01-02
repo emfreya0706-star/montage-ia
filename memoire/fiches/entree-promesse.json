@@ -1,0 +1,17 @@
+{
+  "id": "entree-promesse",
+  "type": "repere",
+  "source": "Projet Montage IA · E01.2 et E01.4",
+  "contexte": "Une introduction tarde à donner une raison de regarder.",
+  "mots": [
+    "accroche",
+    "introduction",
+    "promesse",
+    "rythme"
+  ],
+  "principe": "Chercher une phrase autonome dans le développement et vérifier ce que promet son déplacement.",
+  "limite": "La phrase peut révéler trop tôt le dénouement ou perdre une condition.",
+  "alternative": "Commencer au premier geste compréhensible et conserver la question orale.",
+  "test": "Comparer deux ouvertures sur la même prise. Peut-on expliquer le sujet sans inventer la conclusion ?",
+  "suite": "Vérifier la première transition après la nouvelle entrée."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "texte-lecture",
+  "type": "hypothese",
+  "source": "Projet Montage IA · E01.5.4 et D04",
+  "contexte": "Un chiffre prononcé est également affiché.",
+  "mots": [
+    "chiffre",
+    "texte",
+    "statistique",
+    "typographie",
+    "sous-titre"
+  ],
+  "principe": "Donner une fenêtre de lecture au chiffre final avec son unité et sa réserve.",
+  "limite": "Une date ou une version ne se comporte pas toujours comme une quantité.",
+  "alternative": "Faire apparaître la valeur directement avec son contexte.",
+  "test": "Après un seul passage, restituer la valeur et la réserve. Vérifier le sens auprès de la source.",
+  "suite": "Changer la longueur du nombre et tester de nouveau la place disponible."
+}

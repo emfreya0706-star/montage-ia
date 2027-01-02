@@ -1,0 +1,17 @@
+{
+  "id": "mouvement-regard",
+  "type": "hypothese",
+  "source": "Projet Montage IA · D04 et E01.5.3",
+  "contexte": "Deux informations se disputent l’attention pendant une explication.",
+  "mots": [
+    "mouvement",
+    "regard",
+    "animation",
+    "hiérarchie"
+  ],
+  "principe": "Conserver un élément fixe et essayer de faire évoluer uniquement la relation à comprendre.",
+  "limite": "Une émotion ou une comparaison simultanée peut demander une image stable.",
+  "alternative": "Laisser l’image brute ou séparer les informations dans le temps.",
+  "test": "Comparer les deux versions sans son. Le regard arrive-t-il au bon endroit avant l’action ?",
+  "suite": "Essayer sur une scène sans interface et expliquer ce qui change."
+}

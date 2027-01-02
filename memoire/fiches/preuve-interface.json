@@ -1,0 +1,19 @@
+{
+  "id": "preuve-interface",
+  "type": "repere",
+  "source": "Projet Montage IA · E01.3.4, E01.5.4 et X01",
+  "contexte": "Un écran doit démontrer ce qui s’est réellement produit.",
+  "mots": [
+    "preuve",
+    "écran",
+    "résultat",
+    "interface",
+    "démonstration",
+    "statut"
+  ],
+  "principe": "Faire suivre la demande, l’action et le résultat vérifiable. Laisser le temps de lire le statut.",
+  "limite": "Un zoom sur un bouton peut masquer le résultat ou une réserve.",
+  "alternative": "Garder le cadrage et réduire les annotations près du résultat.",
+  "test": "Sur téléphone, lire le statut final sans mettre en pause.",
+  "suite": "Sur la prochaine interface, repérer de nouveau la zone de preuve avant de placer les textes."
+}

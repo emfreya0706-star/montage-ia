@@ -1,0 +1,18 @@
+{
+  "id": "recit-pause",
+  "type": "hypothese",
+  "source": "Projet Montage IA · E01.5.1 à E01.5.5",
+  "contexte": "Un propos personnel change de direction après une pause.",
+  "mots": [
+    "récit",
+    "émotion",
+    "doute",
+    "silence",
+    "rythme"
+  ],
+  "principe": "Éprouver le silence comme un élément du sens avant de le raccourcir.",
+  "limite": "Un temps mort de manipulation peut rompre le fil.",
+  "alternative": "Couper l’attente technique en gardant le regard ou la réaction.",
+  "test": "Réécouter sans image. Le changement de ton reste-t-il compréhensible ?",
+  "suite": "Tester sur une prise improvisée avec une pause similaire."
+}

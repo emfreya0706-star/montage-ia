@@ -1,0 +1,19 @@
+{
+  "id": "retour-controle",
+  "type": "repere",
+  "source": "Projet Montage IA · D07 et E01.7.1 à E01.7.5",
+  "contexte": "Une nouvelle prise suit un défaut déjà corrigé.",
+  "mots": [
+    "mémoire",
+    "erreur",
+    "défaut",
+    "retour",
+    "vérification",
+    "export"
+  ],
+  "principe": "Retrouver la cause et le test à rejouer avant de transposer la solution.",
+  "limite": "Le placement ou le format de la nouvelle vidéo peut inverser le problème.",
+  "alternative": "Reprendre le but du contrôle et changer la solution.",
+  "test": "Joindre le résultat du nouveau contrôle ou indiquer non vérifié.",
+  "suite": "Comparer le nouvel export au précédent sur la zone concernée."
+}
