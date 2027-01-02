@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montage IA · Studio typographique V32</title>
+<style>
+*{box-sizing:border-box}
+:root{--p:#f9f8f4;--ink:#1d201f;--muted:#656866;--hair:#dfdfd8;--hot:#fa592e;--black:#191b1d;--light:#f1f0eb;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;color:var(--ink);font:14px/1.45 Inter,Arial,sans-serif;background:var(--p)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{border:0;background:none;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;border-radius:6px;line-height:1.32}
+button:hover{background:#0000000c}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fe8738;outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:17px;height:17px;flex-shrink:0;vertical-align:middle}
+header,.row,.between,.brand,.controls,.modes,.tabs,nav,.field,.color{display:flex;align-items:center}
+header,.between{justify-content:space-between}
+header{height:66px;padding:0 23px;border-bottom:1px solid var(--hair);gap:10px}
+.brand{font-size:20px;letter-spacing:-.95px;font-weight:800;gap:10px;white-space:nowrap}
+.brand svg{height:31px;width:33px;color:#ed4c22}
+.bread{font-weight:500;letter-spacing:0;font-size:14px;color:#666c69;padding-left:22px;border-left:1px solid var(--hair);margin-left:14px}
+.tag{font:600 11px var(--mono);letter-spacing:.02em;background:#efece4;color:#565754;border-radius:4px;padding:5px 7px}
+nav{gap:7px;font-size:13px}
+.line{border:1px solid #d6d7d1;background:white}
+.primary{color:white;background:#202322;border:1px solid #202322}
+.primary:hover{background:#404443}
+main{display:grid;grid-template-columns:clamp(246px,21.5vw,348px) minmax(330px,1fr) clamp(315px,26vw,412px);height:calc(100dvh - 66px);min-height:560px}
+aside,article{overflow:auto;scrollbar-width:thin;scrollbar-color:#d0d0ca transparent}
+aside{display:flex;flex-direction:column;overflow:hidden}
+.heading{padding:21px 18px 15px}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:-.75px}
+.search{display:flex;gap:9px;align-items:center;padding:0 11px;margin:15px 0 11px;border:1px solid var(--hair);border-radius:7px;background:white;color:var(--muted)}
+.search input{border:0;background:transparent;outline:0;width:100%;height:34px;font-size:13px}
+.search:focus-within{border-color:var(--hot)}
+.filters{display:flex;gap:2px;flex-wrap:wrap}
+.filters button{font-size:12px;padding:5px 6px;color:var(--muted)}
+.filters button.active,.tabs button.active{background:#202322;color:white}
+#list{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#d0d0ca transparent;padding:0 10px 24px}
+.item{border:1px solid transparent;width:100%;margin-bottom:4px;justify-content:flex-start;padding:8px;border-radius:8px;text-align:left;gap:11px}
+.item canvas{border-radius:5px;width:74px;height:60px;flex-shrink:0}
+.item span{font-size:13.5px;letter-spacing:-.22px}
+.item small{display:block;color:var(--muted);font:11px var(--mono);margin-top:5px;letter-spacing:0}
+.item.active{background:#fff1e9;border-color:#fa7b51}
+.item.active small{color:#a73513}
+.stage{display:grid;grid-template-rows:58px minmax(0,1fr) 98px;color:#eeeee9;background:var(--black);min-width:0}
+.toolbar{padding:0 21px;gap:12px}
+.modes{background:#2c2f31;padding:3px;border-radius:7px;gap:2px}
+.modes button{font-size:12px;padding:6px 12px;color:#b1b2b4}
+.modes button.active{background:#f3f2ed;color:#151618}
+.meta,.label,.time{font:11px/1.4 var(--mono);color:#abadaf}
+.viewport{display:grid;place-items:center;min-height:0;container-type:size;background:radial-gradient(#303234 1px,transparent 1px) center / 15px 15px}
+#screen{height:min(100cqh,166cqw);width:auto;max-height:100cqh;aspect-ratio:9/16;display:block;box-shadow:0 6px 36px #0005;background:repeating-conic-gradient(#414347 0 25%,#343639 0 50%) 0 0/24px 24px}
+.transport{padding:12px 24px 0}
+#track{position:relative;height:31px;display:flex;align-items:center}
+#track:before{content:'';position:absolute;inset:2px 6px 20px;background:repeating-linear-gradient(90deg,#6a6c6d 0 1px,transparent 1px 5%)}
+#events{position:absolute;left:6px;right:6px;bottom:2px}
+#events i{position:absolute;width:6px;height:6px;background:#ffb598;transform:translate(-3px,0) rotate(45deg);cursor:pointer}
+input[type=range]{accent-color:var(--hot);cursor:pointer;min-width:0;margin:0}
+#frame{position:relative;width:100%;height:14px}
+.controls{justify-content:space-between;gap:4px;margin-top:8px}
+.controls button{font-size:12px;padding:7px;color:#eeeeeb}
+.controls button:hover{background:#313335}
+#play{background:#f3f2ee;color:#17191a;border-radius:50%;width:35px;height:35px}
+#play:hover{background:white}
+#clock{font:12px var(--mono);min-width:110px}
+#rate{color:#dededd;background:#2c2f31;border:1px solid #46494b;border-radius:6px;padding:5px;font:12px var(--mono)}
+.controls .row{gap:5px}
+article{padding:0 21px 36px}
+article>.top{background:var(--p);position:sticky;top:0;padding:23px 0 14px;z-index:2;border-bottom:1px solid var(--hair)}
+h2{font-size:22px;letter-spacing:-.78px;line-height:1.12}
+#origin{font:11px var(--mono);color:var(--muted);margin:7px 0 17px}
+.tabs{gap:5px}
+.tabs button{font-size:13px;flex:1}
+h3{font-size:13px;letter-spacing:-.1px;font-weight:700}
+.sub{padding:16px 0 17px;border-bottom:1px solid var(--hair)}
+.sub h3{margin-bottom:10px}
+.sub h3:only-child,.sub .between h3{margin:0}
+.mini{font-size:12px;font-weight:500;color:var(--muted);padding:3px 4px}
+#words{display:grid;gap:6px;margin-top:9px}
+.field{gap:6px}
+.field span{font:11px var(--mono);color:var(--muted);width:18px}
+.field input[type=text],article select{padding:7px 9px;border-radius:6px;background:white;border:1px solid #d8d9d4;font-size:13px;height:35px;width:100%}
+.field input[type=text]{font-weight:600;flex:1}
+input[type=color]{height:32px;width:32px;cursor:pointer;padding:0;background:none;border:0}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+input[type=color]::-webkit-color-swatch{border-radius:5px;border:1px solid #0002}
+#swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.color{gap:7px;font-size:12px;line-height:1.2;cursor:pointer}
+.color code{font:11px var(--mono);display:block;color:var(--muted)}
+.hint,.note{font-size:12px;color:#676b69;line-height:1.48}
+.note{padding:9px 10px;border-radius:6px;background:#eeeee8}
+.note.warn{background:#fff0dd;color:#85480f}
+.slider{display:grid;align-items:center;grid-template-columns:65px 1fr 52px;font-size:12px;margin:11px 0;gap:6px}
+.slider output{text-align:right;font:12px var(--mono)}
+.check{display:inline-flex;align-items:center;gap:6px;color:#444847;font-size:12px;cursor:pointer}
+.check input{accent-color:var(--ink);margin:0}
+#notice{position:fixed;bottom:19px;left:50%;transform:translateX(-50%);z-index:6;background:#181b1c;color:white;border:1px solid #686863;box-shadow:0 2px 18px #0003;padding:11px 18px;border-radius:8px;max-width:90vw}
+#guide p{font-size:14px;line-height:1.55;color:#454844}
+#guide h3{font-size:14px;margin-bottom:7px}
+#guide strong{font:12px var(--mono)}
+#guide .sub:first-child{padding:15px;background:#eeeee8;border-radius:8px;margin-top:16px}
+#guide .sub:first-child p{font-size:16px;color:#171918;letter-spacing:-.2px}
+#markers{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 0}
+#markers button{font:12px var(--mono);border:1px solid #ccc;padding:6px 7px}
+pre{font:12px/1.6 var(--mono);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;background:#212426;color:#f6eee2;border-radius:6px}
+#source details{margin-top:16px}
+summary{cursor:pointer}
+#files button,#positions button{font-size:12px}#positions button{padding:5px 10px}
+#photoName{word-break:break-all;margin:6px 0}
+#help{margin-top:8px}
+@media(max-width:1060px) and (min-width:851px){main{grid-template-columns:222px minmax(300px,1fr) 298px}.item canvas{width:60px;height:49px}.heading{padding-left:12px}.toolbar{padding:0 11px}.meta{font-size:10px}article{padding:0 13px 22px}.controls #clock{min-width:74px;font-size:10px}.controls button{padding:5px}.transport{padding:12px 12px 0}.time{display:none}}
+@media(max-width:850px){
+header{height:55px;padding:0 12px}.brand{font-size:17px}.brand svg{width:25px;height:25px}.bread,#import span,#still span,nav svg{display:none}nav button{padding:6px 9px;font-size:12px}nav #import svg,nav #still svg{display:block}
+main{display:flex;flex-direction:column;height:auto}
+aside{order:2}.heading{padding:10px 12px 0;display:flex;gap:9px;align-items:center;justify-content:space-between}
+h1{font-size:16px}.heading .tag,.search{display:none}.filters button{font-size:11px}
+#list{display:flex;overflow-x:auto;flex:auto;padding:7px 10px 10px}
+.item{flex-direction:column;flex:0 0 109px;text-align:center;padding:5px 3px;gap:5px;margin:0 3px 0 0}
+.item span{font-size:11px;line-height:1.18}
+.item small{display:none}.item canvas{width:100px;height:57px;object-fit:cover}
+.stage{height:clamp(355px,55svh,630px);grid-template-rows:43px minmax(0,1fr) 75px}
+.toolbar{padding:0 12px}.modes button{font-size:11px;padding:4px 10px}
+.transport{padding:5px 12px 0}.controls{margin-top:3px}.controls #clock{min-width:75px}
+article{order:3;overflow:visible;padding:0 14px 40px}article>.top{padding:12px 0 10px;border-top:1px solid var(--hair)}h2{font-size:20px}#origin{margin-bottom:8px}.time{display:none}
+}
+@media(max-width:520px){
+header{gap:4px;padding:0 9px}.brand{gap:5px;letter-spacing:-.7px}.brand .tag{display:none}
+nav{gap:4px}nav button{padding:7px;white-space:nowrap}nav #video{font-size:0;gap:0}
+nav #video:after{content:'MP4';font-size:12px}nav #video:disabled:after{content:'…'}
+.filters button{padding:4px 5px}
+}
+@media(max-width:375px){
+.brand{font-size:15px}.brand svg{width:20px}.heading{flex-wrap:wrap;gap:3px}
+.controls{gap:1px}.controls button{padding:5px}.transport{padding-inline:7px}
+}
+</style>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 34" fill="currentColor"><path d="M1 29V9L8 4V24ZM11 29V9L18 4V24ZM21 29V9L28 4V24Z"/><path d="M31 29V17L35 14V26Z"/></svg>Montage IA<span class="bread">Studio typographique</span><span class="tag">V32</span></div>
+<nav>
+<button id="import" title="Importer un projet JSON" aria-label="Importer un projet JSON"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17h16v-5M10 13V2M5 7l5-5 5 5"/></svg><span>Importer</span></button>
+<button id="save" class="line" title="Enregistrer le projet JSON">Projet</button>
+<button id="still" class="line" title="Exporter en PNG" aria-label="Exporter en PNG"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 14l5-5 3 3 3-3 5 5"/><circle cx="13" cy="6.5" r="1"/></svg><span>PNG</span></button>
+<button id="video" aria-label="Exporter MP4" class="primary" title="Exporter ce plan animé sans son">Exporter MP4</button></nav>
+</header>
+<main>
+<aside>
+<div class="heading"><div class="between"><h1>Bibliothèque</h1><span class="tag" id="count">20</span></div>
+<label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="5.6"/><path d="M12 12l5 5"/></svg><input id="query" type="search" placeholder="Chercher un geste, un fond…" aria-label="Chercher une composition"></label>
+<div class="filters" id="filters"></div></div><div id="list"></div>
+</aside>
+<section class="stage">
+<div class="between toolbar"><div class="modes"><button id="review">Revoir</button><button class="active" id="edit">Adapter</button></div><span class="meta">720 × 1280 &nbsp;·&nbsp; 16 i/s</span></div>
+<div class="viewport"><canvas id="screen" width="720" height="1280" aria-label="Aperçu du plan animé"></canvas></div>
+<div class="transport"><div id="track"><div id="events"></div><input id="frame" aria-label="Image du plan" type="range" min="0" max="27" value="25"></div>
+<div class="controls">
+<div id="clock"></div>
+<div class="row"><button id="start" title="Revenir au début" aria-label="Début"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 3h2v14H4zm13 1L7 10l10 6Z"/></svg></button><button id="prev" title="Image précédente">−1</button><button id="play" aria-label="Lecture"></button><button id="next" title="Image suivante">+1</button></div>
+<div class="row"><span id="seconds" class="time"></span><select id="rate" title="Ralenti de contrôle uniquement" aria-label="Vitesse d’aperçu"><option value=".25">¼ ×</option><option value=".5">½ ×</option><option value="1" selected>1 ×</option></select></div>
+</div></div>
+</section>
+<article>
+<div class="top"><h2 id="name"></h2><div id="origin"></div>
+<div class="tabs"><button class="active" data-page="settings">Réglages</button><button data-page="guide">Fiche</button><button data-page="source">Code</button></div></div>
+<div id="settings">
+<div id="lock" hidden class="sub"><p class="note" id="lockText"></p><label class="check" id="captionsLabel"><input type="checkbox" id="captions" checked> Sous-titres du rendu</label></div>
+<div id="params">
+<div class="sub">
+<div class="between"><h3>Texte</h3><button class="mini" id="restore">Réinitialiser</button></div>
+<div id="words"></div>
+<p class="hint" id="help"></p>
+<div class="between" style="gap:8px;margin-top:10px"><select id="font" aria-label="Famille de caractères"></select><button class="mini" id="inherit" style="flex:none">Encres auto</button></div>
+</div>
+<div class="sub">
+<h3>Palette</h3><select id="colors" aria-label="Palette"></select><div id="swatches"></div>
+<p class="note" id="contrast"></p>
+<p id="paletteInfo" class="hint" style="margin-top:7px"></p>
+</div>
+<div class="sub">
+<h3>Placement et mouvement</h3>
+<div class="row" style="gap:6px;flex-wrap:wrap" id="positions"><button class="line" data-pos="source">Origine</button><button class="line" data-pos="haut">Haut</button><button class="line" data-pos="bas">Buste</button></div>
+<div id="sliders"></div><div class="between">
+<label class="check"><input type="checkbox" id="grain"> Grain</label>
+<label class="check"><input type="checkbox" id="freeze"> Position fixe</label>
+</div></div>
+<div id="files" class="sub">
+<h3>Arrière-plan</h3>
+<div class="between"><button class="line" id="choose">Essayer une photo</button><button id="clear" hidden>Retirer</button>
+<label class="check"><input type="checkbox" id="alpha"> Transparent</label></div>
+<p class="hint" id="photoName"></p>
+<p class="hint">La photo reste sur cet appareil. Le PNG conserve la transparence. Le MP4 est muet et utilise un fond plein.</p>
+</div>
+</div>
+</div>
+<div id="guide" hidden></div>
+<div id="source" hidden><div class="sub"><div class="between"><h3>Appel du moteur</h3><button id="copy" class="line">Copier</button></div><pre id="snippet"></pre><p class="hint" id="codeHelp"></p></div>
+<details><summary>Fonction de dessin</summary><pre id="drawing"></pre></details>
+<details><summary>Fiche pour un autre agent</summary><pre id="record"></pre></details>
+</div>
+</article>
+</main>
+<div role="status" id="notice" hidden></div>
+<input hidden id="project" type="file" accept=".json,application/json"><input hidden id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+<script src="../../bibliotheques/08-couleur/v32-couleurs.js"></script>
+<script src="../../bibliotheques/02-typographies/v32-fiches.js"></script>
+<script src="../../bibliotheques/02-typographies/v32-lettres.js"></script>
+<script src="../../bibliotheques/01-animations/v32-gestes.js"></script>
+<!-- RELECTURE -->
+<script src="export.js"></script>
+<script src="atelier.js"></script>
+</body></html>
