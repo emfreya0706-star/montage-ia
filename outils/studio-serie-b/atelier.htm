@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de typographie · Série B</title>
+<style>
+/* POLICES */
+:root{color-scheme:dark;--fond:#111215;--surface:#1b1c21;--fin:#36373f;--gris:#b6b7c3;--vert:#d4ff72;--lilas:#c7b5ff}
+*{box-sizing:border-box;min-width:0}body{margin:auto;max-width:1710px;background:var(--fond);color:#f8f7f9;font:14px/1.5 Inter,Arial,sans-serif;padding:0 clamp(12px,3vw,58px) 36px}
+header,nav,.bar,.ligne,footer,.chiffres{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid var(--fin);justify-content:space-between}
+header b{font-size:18px;letter-spacing:-.6px}header span,small,.meta,footer,figcaption{color:var(--gris);font-size:12px}
+.serie,.id,output,.meta,figcaption,code{font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.serie{color:var(--vert);letter-spacing:1px;margin-right:12px}
+h1{font-size:clamp(26px,3.1vw,49px);letter-spacing:-.05em;line-height:1.08;margin:0}
+h2{font-size:21px;line-height:1.22;letter-spacing:-.5px;margin:10px 0}
+h3{font-size:12px;margin:16px 0 3px;color:var(--lilas);font-weight:650}
+p{margin:3px 0 9px}nav{margin:19px 0 15px;gap:6px}
+button,select,input:not([type=range],[type=checkbox]){background:#25262c;color:inherit;border:1px solid var(--fin);border-radius:8px;font:inherit;padding:8px 11px;max-width:100%}
+select,button{cursor:pointer}button:hover,select:hover{border-color:var(--lilas)}
+:focus-visible{outline:2px solid var(--lilas);outline-offset:2px}
+button.actif,.primaire{background:var(--vert);border-color:var(--vert);color:#111509;font-weight:640}
+button:disabled{opacity:.48;cursor:default}input{accent-color:var(--vert)}input[type=range]{width:100%;margin:0;cursor:pointer}
+.id{font-size:12px;opacity:.78;margin-right:6px}nav button{font-size:13px}nav select{margin-left:auto;max-width:100%}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(315px,30%,424px);gap:24px;align-items:start}
+#sous{display:flex;justify-content:space-between;align-items:center;margin:7px 0 12px;gap:7px;flex-wrap:wrap}
+.meta{letter-spacing:.1px}#modes{display:flex;gap:6px;flex-wrap:wrap}#modes button{font-size:13px}
+#zone{background:#09090c;border-radius:13px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1px;border:1px solid #303139}
+figure{margin:0;text-align:center;position:relative}figure+figure{border-left:1px solid #27272c}
+figcaption{font-size:11px;letter-spacing:1.4px;text-align:left;padding:9px 12px;border-bottom:1px solid #25252b}
+#resultat figcaption{color:var(--vert)}
+.ecran{display:flex;align-items:center;justify-content:center;height:clamp(280px,47vh,624px);overflow:hidden;position:relative}
+#zone.large .ecran{height:clamp(210px,23vw,397px)}
+canvas{display:block;max-width:100%;max-height:100%}.ecran canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:crosshair}
+#zone.grille .ecran:after{position:absolute;inset:0;background:linear-gradient(to right,transparent 33.15%,#c8dbf455 33.3%,transparent 33.5%,transparent 66.5%,#c8dbf455 66.7%,transparent 66.85%),linear-gradient(transparent 33.15%,#c8dbf455 33.3%,transparent 33.5%,transparent 66.5%,#c8dbf455 66.7%,transparent 66.85%);pointer-events:none;content:''}
+#zone.zoom canvas{transform:scale(2)}
+.bar{padding:7px 0;gap:6px}.bar button,.bar select{padding:6px 10px}.bar output{margin-left:auto;font-size:13px;color:var(--vert)}
+#stat{display:flex;justify-content:space-between;font-size:12px;color:var(--gris);align-items:center;gap:6px;flex-wrap:wrap}
+#courbe{width:100%;height:35px;margin-top:8px}#curseur{display:block;height:18px}
+aside{background:var(--surface);padding:18px 20px;border:1px solid #303137;border-radius:13px}
+aside select{width:100%}#lecture p{color:#e3e1e8;font-size:13.5px}.chiffres{margin:12px 0 8px;gap:7px;font-size:12px}.puce{display:inline-block;width:14px;height:14px;vertical-align:-2px;border:1px solid #777;border-radius:4px}
+#filmstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:13px}
+#filmstrip button{display:grid;gap:3px;place-items:center;background:#16171b;font-size:11px;color:#cccad3;padding:4px;border-radius:5px}
+#filmstrip .ici{border-color:var(--vert);color:var(--vert)}
+#filmstrip img{object-fit:contain;width:100%;height:65px;background:#0b0b0e}
+#champ{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#champ label,#tons label{display:flex;flex-direction:column;gap:3px;color:var(--gris);font-size:12px}
+#champ input[type=text]{width:100%;color:#fff;font-size:14px}
+#tons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+#tons input[type=color]{padding:0;width:100%;height:31px;cursor:pointer;border:none;background:transparent}
+details{border-top:1px solid var(--fin);margin-top:12px;padding-top:11px}summary{cursor:pointer;color:var(--lilas)}
+code,pre{display:block;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#121216;padding:10px;border-radius:6px}
+#erreur{color:#ffa88e}footer{margin-top:20px;border-top:1px solid var(--fin);padding:13px 0;justify-content:space-between}
+[hidden]{display:none!important}.pale{color:var(--gris)}.outils{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#info{color:var(--vert)}
+@media(max-width:1030px){main{grid-template-columns:1fr 306px;gap:14px}aside{padding:14px}nav select{margin-left:0}.ecran{height:39vh}}
+@media(max-width:830px){main{grid-template-columns:1fr}.ecran{height:44vh}nav{margin-top:10px}#zone.large .ecran{height:28vw;min-height:130px}#sous{gap:9px}header{padding:12px 0}nav button{padding:6px 7px;font-size:12px}#filmstrip img{height:48px}.bar output{font-size:12px}figcaption{font-size:10px;letter-spacing:.1px;padding:6px}aside{padding:16px}#filmstrip{gap:2px}#filmstrip button{padding:2px}}
+</style>
+</head>
+<body>
+<header><b><span class="serie">SÉRIE B</span> Atelier de typographie</b><span>Montage IA &nbsp; / &nbsp; Études à valider</span></header>
+<nav id="sources" aria-label="Choix de la vidéo"><select id="archives" aria-label="Autres études"><option value="">Autres études · V27 à V31</option></select></nav>
+<main>
+<section>
+<h1 id="titre"></h1>
+<div id="sous"><div class="meta" id="format"></div><div id="modes"><button id="analyser">Analyser</button><button id="comparer">Comparer</button><button id="creer">Modifier</button></div></div>
+<div id="zone">
+<figure id="original"><figcaption id="sourceLabel">RÉFÉRENCE</figcaption><div class="ecran"><canvas id="source"></canvas></div></figure>
+<figure id="resultat"><figcaption>RECONSTITUTION · CODE</figcaption><div class="ecran"><canvas id="rendu"></canvas></div></figure>
+</div>
+<canvas id="courbe" width="1200" height="35" aria-label="Variation des pixels"></canvas>
+<input type="range" aria-label="Position" id="curseur" min="0" value="0">
+<div class="bar">
+<button id="debut" title="Début">Début</button><button id="avant" aria-label="Image précédente">−1</button><button id="jouer" class="primaire">Lire</button><button id="apres" aria-label="Image suivante">+1</button>
+<select id="vitesse" aria-label="Vitesse"><option value=".1">× 0,1</option><option value=".25">× 0,25</option><option value=".5" selected>× 0,5</option><option value="1">× 1</option></select>
+<output id="temps"></output>
+</div>
+<div id="stat"><div class="outils"><label>Image <input type="number" id="numero" min="0" style="width:80px;padding:4px"></label><label><input id="zoom" type="checkbox"> Zoom ×2</label><label><input id="grille" type="checkbox"> Tiers</label></div><span id="pipette">Cliquer sur l’image pour prélever une couleur</span></div>
+<div id="filmstrip"></div>
+<small id="note"></small>
+</section>
+<aside>
+<div id="lecture">
+<div class="meta" id="compte"></div>
+<select id="chapitre" aria-label="Aller à un passage"></select>
+<h2 id="nom"></h2><div class="meta" id="periode"></div>
+<h3>Typographie et graphisme</h3><p id="type"></p>
+<h3>Mouvement observé</h3><p id="mouvement"></p>
+<h3>Calques proposés · du fond vers l’avant</h3><p id="couches"></p>
+<h3>Pour l’adapter</h3><p id="adapter"></p>
+<div class="chiffres" id="couleurs"></div><small id="variations"></small>
+<details><summary>Univers, fond et contrôle</summary><p id="general"></p><p id="palette"></p><p id="contexte"></p><p id="controle"></p></details>
+<button id="voir" class="primaire" style="margin-top:15px">Voir le passage codé</button>
+</div>
+<div id="edition">
+<div class="meta" id="plage"></div>
+<h2 id="nomPlan"></h2><p id="detail"></p>
+<div class="ligne" style="margin:12px 0"><button id="ref">Relevé</button><button id="v1">Variante 1</button><button id="v2">Variante 2</button></div>
+<div id="champ"></div><div id="tons"></div>
+<div class="ligne"><label><input id="decor" type="checkbox" checked> Décor</label><label><input id="alpha" type="checkbox"> Fond transparent</label></div>
+<div id="forcebloc"><label for="force">Effets</label> <output id="dose">100 %</output><input id="force" type="range" min="0" max="150" value="100"></div>
+<p id="erreur" role="alert"></p>
+<div class="ligne"><button id="film" class="primaire">MP4</button><button id="png">PNG</button><button id="reglages">Réglages JSON</button></div>
+<small id="info"></small>
+<details open><summary>Contexte et variante</summary><p id="usage"></p><p id="variante"></p></details>
+<details><summary>Code du rendu</summary><p>Avec les scripts de la série B et un élément canvas.</p><code id="code"></code><button id="sauver">Enregistrer le code JS</button></details>
+</div>
+</aside>
+</main>
+<footer><span>← → Image par image &nbsp; · &nbsp; Espace Lecture &nbsp; · &nbsp; Origine 0</span><span>Local · Sans audio · Aucun envoi</span></footer>
+<details><summary>Mesures et limites</summary>
+<p>Le mode Analyser couvre les quatre vidéos B à leur cadence de lecture. Les miniatures mesurent 240 px de large. Seize images repères sont aussi disponibles en 720 px dans la version avec sources. La grille de tiers concerne la fenêtre. La pipette lit la copie WebP affichée. La courbe représente la différence RVB moyenne entre images voisines. Les deux couleurs indicatives sont les médianes des coins et des pixels les plus colorés. Sur B2 et B3, elles concernent le panneau supérieur.</p>
+<p>Le mode Comparer synchronise le passage recodé et sa référence. B2 et B3 sont recadrés sur le rendu du haut. Les études V portent sur des extraits, avec des sauts entre les trois plans de V31. Les polices de substitution, les ombres, les objets, les maquettes et les chemins de mouvement sont des interprétations. Les exports vidéo H.264 requièrent un navigateur compatible WebCodecs. Pour un fond transparent, utiliser le PNG.</p>
+<p>Les images fournies servent à la comparaison privée. Les images clés du projet de montage et les noms exacts des polices restent inconnus.</p>
+<details><summary>Licences des polices embarquées</summary><pre id="licences"></pre></details>
+</details>
+<script>
+/* MODULES */
+/* DONNEES */
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),aff=(id,str)=>$(id).textContent=str;
+const {fiches,banque,mesures,details}=Etude;
+const local=id=>(id<20?'B':'V')+id;
+const texteTemps=(n,fps)=>(n/fps).toFixed(3).replace('.',',')+' s';
+const tab=['analyser','comparer','creer'];
+let p,cle,fiche,mode,images,index,chrono=0,depart,origine,options,actif,chap,exportation=false;
+const etats={},cache=new Map();
+const action=(nom,fn)=>$(nom).addEventListener('click',fn);
+const versOpt=(id,label)=>new Option(label,id);
+for(const q of SerieB.plans){
+  if(q.id>20){$('archives').add(versOpt(q.id,'V'+q.id+' · '+q.nom));continue}
+  const b=document.createElement('button');
+  b.id='video'+q.id;b.innerHTML='<span class="id">B'+q.id+'</span>'+['Question','SaaSWAVE','Signal','STICKER'][q.id-1];
+  b.onclick=()=>choisir(q.id,mode==='analyser'?'analyser':null);
+  $('sources').insertBefore(b,$('archives'));
+}
+$('archives').onchange=e=>choisir(+e.target.value||1);
+aff('licences',Etude.licences.join('\n')||'Polices du système');
+function url(n,hd=false){
+  const data=(hd&&details[cle+'/'+n])||banque[cle]?.[n];
+  return data?'data:image/webp;base64,'+data:'';
+}
+function reference(n){
+  const a=$('source'),key=cle+'/'+n;
+  const hd=!!details[key],src=url(n,true);
+  if(!src)return;
+  let im=cache.get(key);
+  const afficher=()=>{
+    if(key!==cle+'/'+images[index]||mode==='creer')return;
+    const zone=mode==='comparer'&&[2,3].includes(p.id);
+    let [x,y,w,h]=zone?(p.id===2?[0,71,240,135]:[11,15,218,122]):[0,0,im.width,im.height];
+    if(zone&&hd){x*=3;y*=3;w*=3;h*=3}
+    if(a.width!==w)a.width=w;
+    if(a.height!==h)a.height=h;
+    a.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);
+    aff('sourceLabel','RÉFÉRENCE'+(zone?' · HAUT':'')+' · '+w+' PX');
+  };
+  if(!im){
+    im=new Image();cache.set(key,im);
+    if(cache.size>35)cache.delete(cache.keys().next().value);
+    im.src=src;
+  }
+  if(im.complete&&im.naturalWidth)afficher();else im.onload=afficher;
+}
+function pause(){
+  cancelAnimationFrame(chrono);chrono=0;aff('jouer','Lire');
+}
+function clicLecture(){
+  if(chrono){pause();actualiser();return}
+  if(index===images.length-1)index=0;
+  depart=performance.now();origine=index;aff('jouer','Pause');
+  function boucle(now){
+    const j=origine+Math.floor((now-depart)*p.fps*Number($('vitesse').value)/1000);
+    if(j>=images.length){pause();position(images.length-1);return}
+    if(index!==j||now===depart)position(j);
+    chrono=requestAnimationFrame(boucle);
+  }
+  boucle(depart);
+}
+function choisir(id,nouveau,n){
+  pause();p=SerieB.plans.find(a=>a.id===id);cle=local(id);fiche=fiches[cle];
+  const possede=!!banque[cle];
+  mode=nouveau||'comparer';
+  if(!possede||(mode==='analyser'&&!fiche))mode='creer';
+  images=mode==='analyser'?Array.from({length:fiche.total},(_,i)=>i):p.frames;
+  const choisi=n==null?(mode==='analyser'?0:p.frames[p.pose]):n;
+  index=images.includes(choisi)?images.indexOf(choisi):p.pose;
+  for(let i=1;i<=4;i++)$('video'+i).classList.toggle('actif',id===i);
+  $('archives').value=id>20?id:'';
+  for(const t of tab)$(t).classList.toggle('actif',mode===t);
+  $('analyser').hidden=!possede||!fiche;$('comparer').hidden=!possede;
+  $('lecture').hidden=mode!=='analyser';$('edition').hidden=mode==='analyser';
+  $('original').hidden=mode==='creer';$('resultat').hidden=mode==='analyser';
+  $('zone').classList.toggle('large',mode==='comparer'&&p.w>p.h);
+  $('zone').classList.remove('zoom');$('zoom').checked=false;
+  $('filmstrip').hidden=!possede||mode==='creer';$('filmstrip').replaceChildren();
+  $('curseur').max=images.length-1;
+  $('numero').min=images[0];$('numero').max=images.at(-1);
+  aff('titre',mode==='analyser'?fiche.titre:p.nom);
+  aff('format',cle+'  /  '+(mode==='analyser'?fiche.format:p.w+' × '+p.h)+'  /  '+String(p.fps).replace('.',',')+' i/s  /  '+images.length+' images');
+  aff('note',mode==='analyser'?'Courbe des variations de pixels · Cliquer sur une vignette pour se déplacer.':mode==='comparer'?'Vignettes de la source entière'+(fiche?' · Analyser ouvre la vidéo complète.':''):'Les changements restent locaux. Enregistre les réglages pour les réutiliser.');
+  chap=-1;
+  if(fiche){
+    $('chapitre').replaceChildren(...fiche.plans.map(([i,s])=>versOpt(i,String(i).padStart(3,'0')+'  ·  '+s)));
+    aff('general',fiche.typographie);aff('palette',fiche.fond);aff('contexte',fiche.usage);aff('controle',fiche.controle);
+  }
+  aff('nomPlan',fiche?fiche.titre:p.nom);
+  aff('plage',cle+'   /   '+p.plages.map(g=>g.join('–')).join('  ·  '));
+  for(const k of ['detail','usage','variante'])aff(k,p[k]);
+  $('forcebloc').hidden=id===3;
+  aff('info','');aff('erreur','');
+  if(etats[id]){options=etats[id].options;actif=etats[id].actif;formulaire()}
+  else preset(0);
+  graphe();actualiser();
+}
+function graphe(){
+  const a=$('courbe'),c=a.getContext('2d');c.reset();
+  const serie=images.map(n=>mesures[cle]?.[n]?.[2]||0);
+  const max=Math.max(1,...serie),pas=a.width/images.length;
+  c.fillStyle='#5a5668';
+  serie.forEach((v,i)=>{const h=2+30*Math.sqrt(v/max);c.fillRect(i*pas,35-h,Math.max(1,pas-.75),h)});
+  if(fiche&&mode==='analyser')for(const [i] of fiche.plans){c.fillStyle='#d4ff72';c.fillRect(pas*i,3,2,32)}
+  if(mode!=='analyser')for(let i=0;i<images.length;i++)if(i===0||images[i]!==images[i-1]+1){c.fillStyle='#d4ff72';c.fillRect(pas*i,3,2,32)}
+}
+function position(i){index=Math.min(Math.max(0,Math.round(i)),images.length-1);actualiser()}
+function aller(n){
+  pause();
+  if(!images.includes(n)&&fiche&&banque[cle]&&n>=0&&n<fiche.total)return choisir(p.id,'analyser',n);
+  const i=images.reduce((best,v,j)=>Math.abs(v-n)<Math.abs(images[best]-n)?j:best,0);
+  position(i);
+}
+function bande(){
+  if($('filmstrip').hidden||chrono)return;
+  const start=Math.max(0,Math.min(images.length-7,index-3));
+  $('filmstrip').replaceChildren(...images.slice(start,start+7).map((n,j)=>{
+    const b=document.createElement('button'),im=new Image();im.src=url(n);im.alt='';
+    b.append(im,String(n));b.onclick=()=>{pause();position(start+j)};
+    b.classList.toggle('ici',start+j===index);return b;
+  }));
+}
+function analyser(n){
+  const j=fiche.plans.findLastIndex(q=>q[0]<=n);
+  if(j!==chap){
+    chap=j;
+    const [a,nom,type,couches,mouv,adapter]=fiche.plans[j],b=(fiche.plans[j+1]?.[0]||fiche.total)-1;
+    $('chapitre').value=a;
+    aff('compte','PASSAGE  '+(j+1)+' / '+fiche.plans.length);
+    aff('nom',nom);aff('type',type);aff('couches',couches);aff('mouvement',mouv);aff('adapter',adapter);
+    aff('periode','Images '+a+'–'+b+'  ·  '+texteTemps(a,p.fps)+' → '+texteTemps(b+1,p.fps));
+  }
+  const a=mesures[cle]?.[n];
+  if(a){
+    $('couleurs').replaceChildren();
+    for(const [k,label] of [[0,'Coins'],[1,'Accent']])if(a[k]){
+      const span=document.createElement('span');span.className='puce';span.style.background=a[k];$('couleurs').append(span,label+' '+a[k]);
+    }
+    aff('variations',n===0?'Première image.':'Écart RVB '+a[2]+' / 255 · '+a[3]+' % des pixels modifiés au-delà du seuil.');
+  }
+  aff('voir','Comparer le passage '+p.frames[0]+'–'+p.frames.at(-1));
+}
+function donnees(){return {id:p.id,images:p.plages,cadence:p.hz,options}}
+function snippet(){
+  return 'const plan = '+JSON.stringify(donnees(),null,2)+';\nconst canvas = document.querySelector("canvas");\nSerieB.dessiner(canvas, plan.id, '+index+', plan.options);';
+}
+function actualiser(){
+  const n=images[index];
+  $('curseur').value=index;$('numero').value=n;
+  aff('temps','N° '+String(n).padStart(3,'0')+'  ·  '+texteTemps(n,p.fps));
+  if(mode!=='creer')reference(n);
+  if(mode==='analyser')analyser(n);
+  else{
+    let faute='';
+    try{SerieB.dessiner($('rendu'),p.id,index,options)}catch(e){faute=e.message}
+    aff('erreur',faute);aff('code',snippet());
+    for(const k of ['film','png','reglages','sauver'])$(k).disabled=!!faute||(k==='film'&&(exportation||options.alpha));
+    if(!exportation)aff('info',options.alpha?'Le PNG garde le fond transparent. Le MP4 nécessite un fond.':'');
+  }
+  bande();
+}
+function preset(j){
+  actif=j;
+  options={mots:[...(j?p.essais[j-1]:p.mots)],tons:[...p.tons[j]],force:1,decor:true,alpha:false};
+  etats[p.id]={options,actif};formulaire();
+}
+function formulaire(){
+  ['ref','v1','v2'].forEach((k,i)=>$(k).classList.toggle('actif',i===actif));
+  $('champ').replaceChildren();$('tons').replaceChildren();
+  for(const [id,liste,noms] of [['champ',options.mots,p.champs],['tons',options.tons,['Fond','Accent','Encre']]]){
+    noms.forEach((s,i)=>{
+      const label=document.createElement('label'),a=document.createElement('input');
+      label.textContent=s;a.type=id==='champ'?'text':'color';a.value=liste[i];
+      if(id==='champ')a.maxLength=p.max[i];
+      a.oninput=()=>{liste[i]=a.value;actualiser()};
+      label.append(a);$(id).append(label);
+    });
+  }
+  for(const k of ['decor','alpha'])$(k).checked=options[k];
+  $('force').value=100*options.force;aff('dose',$('force').value+' %');
+}
+function sortir(blob,nom){
+  const a=document.createElement('a');a.download=nom;a.href=URL.createObjectURL(blob);a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+function clicMode(t){choisir(p.id,t,images[index])}
+tab.forEach(t=>action(t,()=>clicMode(t)));action('voir',()=>clicMode('comparer'));
+$('chapitre').onchange=e=>aller(+e.target.value);
+$('numero').onchange=e=>aller(+e.target.value);
+$('curseur').oninput=e=>{pause();position(+e.target.value)};
+$('vitesse').onchange=()=>{if(chrono){pause();clicLecture()}};
+$('courbe').onclick=e=>{pause();position(e.offsetX/$('courbe').clientWidth*(images.length-1))};
+action('jouer',clicLecture);action('debut',()=>{pause();position(0)});
+for(const [k,j] of [['avant',-1],['apres',1]])action(k,()=>{pause();position(index+j)});
+for(const k of ['zoom','grille'])$(k).onchange=()=>$('zone').classList.toggle(k,$(k).checked);
+for(const k of ['source','rendu'])$(k).onclick=e=>{
+  const a=$(k),r=a.getBoundingClientRect(),s=Math.min(r.width/a.width,r.height/a.height);
+  const x=Math.floor((e.clientX-r.left-r.width/2)/s+a.width/2),y=Math.floor((e.clientY-r.top-r.height/2)/s+a.height/2);
+  if(x<0||y<0||x>=a.width||y>=a.height)return;
+  const pix=a.getContext('2d').getImageData(x,y,1,1).data;
+  const col='#'+[...pix.slice(0,3)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  const span=document.createElement('span');span.className='puce';span.style.background=col;
+  $('pipette').replaceChildren(span,' '+col+' · '+x+', '+y);
+};
+['ref','v1','v2'].forEach((k,j)=>action(k,()=>{pause();preset(j);actualiser()}));
+for(const k of ['alpha','decor'])$(k).onchange=e=>{options[k]=e.target.checked;actualiser()};
+$('force').oninput=e=>{options.force=e.target.value/100;aff('dose',e.target.value+' %');actualiser()};
+action('png',()=>{pause();const nom=cle+'-'+images[index]+'.png';$('rendu').toBlob(b=>sortir(b,nom))});
+action('reglages',()=>sortir(new Blob([JSON.stringify(donnees(),null,2)],{type:'application/json'}),cle+'.json'));
+action('sauver',()=>sortir(new Blob([snippet()],{type:'text/javascript'}),cle+'.js'));
+action('film',async()=>{
+  pause();const plan=p,opts=structuredClone(options),a=document.createElement('canvas');
+  exportation=true;$('film').disabled=true;aff('info','Préparation…');
+  try{
+    const b=await SerieB.exportFilm(a,plan,i=>SerieB.dessiner(a,plan.id,i,opts),(i,t)=>aff('info','Encodage '+i+' / '+t));
+    sortir(b,local(plan.id)+'.mp4');aff('info','MP4 prêt.');
+  }catch(e){aff('info',e.message)}
+  finally{exportation=false;$('film').disabled=!!$('erreur').textContent||options.alpha}
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,select,textarea'))return;
+  const actionTouche={ArrowLeft:'avant',ArrowRight:'apres',' ':'jouer',Home:'debut'}[e.key];
+  if(actionTouche){e.preventDefault();$(actionTouche).click()}
+});
+document.fonts.ready.then(async()=>{
+  await Promise.all(['Inter','Anton','KaushanScript'].map(n=>document.fonts.load('400 30px '+n)));
+  choisir(4,'comparer',184);
+});
+</script>
+</body>
+</html>

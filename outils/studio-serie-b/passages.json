@@ -1,0 +1,602 @@
+{
+  "B1": {
+    "titre": "Still looking for an editor",
+    "fps": 30,
+    "total": 358,
+    "format": "720 × 720",
+    "typographie": "Sans géométrique serrée. La ligne basse est plus épaisse que la haute. Essai avec Inter 470 et 790.",
+    "fond": "Noir presque neutre, puis blanc froid et halo cyan. Le bleu sert à la fois à isoler un mot et à signaler une action.",
+    "usage": "Accroche de service, recherche, validation d’une demande.",
+    "controle": "Survoler les images 21 à 30. Un seul groupe change à la fois. Garder les mots secondaires lisibles sans halo.",
+    "plans": [
+      [
+        0,
+        "Une question en deux lignes",
+        "Casse de phrase. « Still looking » fin et serré au-dessus de « for an editor », plus lourd.",
+        "Noir uni → ligne haute → groupe inférieur par lettres.",
+        "Entrée horizontale floue. Le haut remonte pendant que les lettres du bas prennent leur place avec des rotations différentes.",
+        "Couper en fonction du sens. Dans une accroche courte, donner le plus de masse au métier recherché."
+      ],
+      [
+        22,
+        "Accent en trois temps",
+        "Le rectangle prend la place d’un mot entier. La ligne forte reste presque immobile.",
+        "Noir → lumière diffuse → texte → cache cyan, puis bleu pâle.",
+        "Still couvert de 22 à 24, looking de 25 à 27, for de 28 à 29. Le bord net et le halo ont des largeurs différentes.",
+        "Mesurer le mot après changement du texte. Un mot clair sur un aplat opaque doit être masqué pendant l’accent."
+      ],
+      [
+        30,
+        "Relais par l’objet",
+        "Seul « an editor » reste en gras. Un petit objet occupe la place de for.",
+        "Typographie → ordinateur incliné → trait lumineux à droite → coins autour de l’objet.",
+        "Le trait s’écarte. Le cadre apparaît, puis le texte recule derrière la nouvelle icône.",
+        "Sur une interview, terminer sur les mots. Garder l’objet pour un plan qui présente réellement un outil."
+      ],
+      [
+        43,
+        "Du nom à la recherche",
+        "Nom centré, police ronde légère. Le champ est sensiblement plus petit.",
+        "Lueur rouge au pied → icône → nom coloré puis blanc → filet de recherche.",
+        "Recul rapide de la phrase précédente. Le nom et le champ se stabilisent sous le même axe.",
+        "Prévoir de l’air entre titre et champ. Une recherche générique fonctionne aussi sans marque."
+      ],
+      [
+        64,
+        "Saisie dans le champ",
+        "Texte d’interface fin, aligné à gauche dans une capsule sombre.",
+        "Dégradé → filet translucide → loupe → saisie en blanc.",
+        "Le champ grossit pendant que la requête se remplit. Les bords gardent leur rayon.",
+        "Caler les lettres sur les syllabes. Éviter de grossir une capture floue pour simuler le champ."
+      ],
+      [
+        96,
+        "Résultat par balayage",
+        "La requête devient un nom plus gras, centré.",
+        "Champ → première chaîne → seconde chaîne découpée par un disque blanc.",
+        "Le curseur mobile traverse la capsule, qui passe ensuite au positif.",
+        "Relier deux états d’une interface. Poser une coupure simple si le changement de chaîne est secondaire."
+      ],
+      [
+        124,
+        "Bascule vers le clair",
+        "Courte injonction en noir. Deux groupes, le second plus lourd.",
+        "Fond gris bleu → grandes figures au bord inférieur → mots et petits carrés bleus.",
+        "Alternance de clair et sombre en 124–126, puis montée en biais. Le second groupe s’installe tandis que le premier repart.",
+        "Pour une version douce, couper une seule fois à 126. Éviter les éclairs en boucle."
+      ],
+      [
+        153,
+        "Promesse et exemples",
+        "« Get quality edits » se réunit sur une ligne noire en haut.",
+        "Fond clair → halo sous les cartes → vignettes en éventail → curseur.",
+        "Les mots se croisent en vertical avec étirement. Les vignettes pivotent, se chevauchent puis se replient.",
+        "Garder la promesse fixe pendant la démonstration. Réserver les ombres aux cartes."
+      ],
+      [
+        182,
+        "Appel à réserver",
+        "« Book a project » se forme en noir et bleu puis reste noir.",
+        "Fond pâle → tuile blanche qui sort → amorce → dernier mot.",
+        "Le dernier mot descend avec du flou vertical, se cale vers 199 et passe au noir.",
+        "Le changement de couleur peut indiquer la fin de l’entrée. Conserver une pause avant le bouton."
+      ],
+      [
+        210,
+        "Bouton extensible",
+        "Un signe plus devient une commande avec un verbe bleu fin.",
+        "Halo diffus → rectangle blanc à coins ronds → libellé → main.",
+        "Le mot disparaît vers le carré. La capsule s’élargit et la main remonte. Après contact, Apply devient Booked.",
+        "Une action et son résultat doivent garder le même centre. Enlever la main si elle cache le verbe."
+      ],
+      [
+        267,
+        "Dossier puis avis",
+        "Titres bleus soulignés, sous-titre gris, listes noires séparées par filets.",
+        "Fond bleu → deux panneaux de demande → fiche d’avis au premier plan.",
+        "Montée des deux listes, puis recouvrement de la première par une fiche plus proche.",
+        "Dans une démonstration réelle, limiter les lignes ou allonger cette pause pour permettre la lecture."
+      ],
+      [
+        311,
+        "Confirmation",
+        "Libellé gras au-dessus d’une phrase de remerciement plus petite.",
+        "Blanc → liste effacée → lignes noires → coche bleue.",
+        "Le fond se vide, les textes arrivent par le haut et le signe se dessine. Assombrissement dès 339 environ.",
+        "Conclure par un résultat. Pour un titre seul, omettre la coche et garder les deux graisses."
+      ]
+    ]
+  },
+  "B2": {
+    "titre": "SaaSWAVE · 3D et 2D",
+    "fps": 24,
+    "total": 612,
+    "format": "720 × 1280",
+    "typographie": "Le texte change de support. Petit corps dans les cartes, volume sur les objets, très grande graisse dans le final. Essai avec Inter 800.",
+    "fond": "Haut rendu, bas vue de travail. Rose et violet dans le décor, blanc cassé au moment où le mot occupe l’écran.",
+    "usage": "Démonstration de produit, bouton, promesse de formation.",
+    "controle": "Comparer les deux panneaux à 157 et 546. Le déplacement du mot dans le cadre ne prouve pas à lui seul un mouvement de caméra.",
+    "plans": [
+      [
+        0,
+        "Notifications en profondeur",
+        "Microtexte blanc sur cartes teintées, heure plus grande sur téléphone.",
+        "Table mauve → téléphone et papier → cartes → triangle violet.",
+        "La plongée s’ouvre, les cartes se séparent à différentes profondeurs et le papier se soulève.",
+        "Laisser le message principal plus lisible que les alertes. Une légère différence d’échelle suffit sur fond plat."
+      ],
+      [
+        34,
+        "Carte au point",
+        "Le libellé de la carte rose gagne la priorité.",
+        "Décor en retrait → cartes inclinées → pointeur net.",
+        "Une carte reste lisible pendant que les autres changent d’échelle et de netteté. Rotation vers le bureau.",
+        "Marquer une seule carte comme cible. Désaturer celles qui passent en arrière."
+      ],
+      [
+        76,
+        "Traversée du bureau",
+        "Les inscriptions du bureau restent secondaires.",
+        "Fenêtre lumineuse → bureau → pointeur → éléments au premier plan.",
+        "Le triangle guide le regard dans un changement de perspective. Le décor remplit progressivement le cadre.",
+        "Faire converger les lignes vers l’action suivante. Éviter un second titre en mouvement."
+      ],
+      [
+        132,
+        "Publish en volume",
+        "Verbe gras sur une touche translucide arrondie.",
+        "Bureau flou → bouton rose en biais → mot sombre → curseur violet.",
+        "Approche du bouton, passage du pointeur devant les dernières lettres, inversion vers le blanc au contact.",
+        "Appliquer la même perspective aux coins, à la base du mot et aux reflets. Préserver la lisibilité avant le clic."
+      ],
+      [
+        177,
+        "Retour au portable",
+        "Texte secondaire sur l’écran, faible taille apparente.",
+        "Écran → accessoires flottants → triangle et rubans colorés.",
+        "Recul et bascule. Les objets désignent le centre puis laissent passer une forme qui couvre l’image.",
+        "Réserver les gros titres au plan suivant pour éviter deux centres de lecture."
+      ],
+      [
+        224,
+        "Le feutre comme origine",
+        "Traces manuscrites et schémas très fins sur la feuille.",
+        "Papier → trait sombre → pointe du marqueur → ruban rouge.",
+        "Rotation du plan et rapprochement de la pointe. La trace a un début localisé.",
+        "Attacher le masque de tracé à la pointe. Un trait sans feutre allège le plan."
+      ],
+      [
+        272,
+        "Du trait au ruban",
+        "Le rouge prend une épaisseur que les notes grises n’ont pas.",
+        "Feuilles et notes → trait → volume brillant.",
+        "Recul depuis le dessin. Le ruban traverse les feuilles et s’échappe vers la droite.",
+        "Pour une signature, tracer d’abord la ligne de base puis augmenter localement son épaisseur."
+      ],
+      [
+        338,
+        "Lettres objets",
+        "Formes rouges puis lettres gonflées roses et violettes.",
+        "Petites notes → lettres épaisses et ombres → parapluie.",
+        "Le volume vient au premier plan. Le parapluie recouvre le mot et motive la coupe.",
+        "Limiter le volume à une expression courte. Laisser le reste en caractères plats."
+      ],
+      [
+        374,
+        "Titre derrière le parapluie",
+        "« Answers » blanc en gras et fragments roses plus petits.",
+        "Ciel et nuages → grand titre → parapluie rose → petites annotations.",
+        "Le titre s’installe derrière la toile. Le manche sépare les deux petites lignes.",
+        "N’occulter qu’une partie des lettres une fois le mot reconnaissable. Décaler le titre sous le sujet si nécessaire."
+      ],
+      [
+        415,
+        "Du ciel à la fiche",
+        "Titre noir aligné à gauche et mot en couleur, colonne de détails à droite.",
+        "Ciel recadré → panneau blanc → miniatures et liste.",
+        "La page remonte et réduit la part du ciel. Une forme rose ouvre la transition suivante.",
+        "Utiliser le bas du cadre pour l’offre. Remplacer la liste par deux points lisibles sur mobile."
+      ],
+      [
+        446,
+        "Dossier et contenu",
+        "Mots noirs sur des onglets, tracé sombre sur la couverture.",
+        "Fond blanc rosé → ruban circulaire → dossier jaune → fiches.",
+        "Le dossier pivote, les fiches se soulèvent puis s’alignent en rangée.",
+        "Pour une bibliothèque, associer chaque fiche à un thème. Garder la même échelle pour les onglets."
+      ],
+      [
+        485,
+        "Promesse en petit corps",
+        "« Go beyond tutorials. » sombre au-dessus de vignettes et boutons.",
+        "Blanc → navigation latérale → titre → bande de cartes → commandes bleues.",
+        "La bande défile puis se stabilise au centre. La page s’efface brusquement.",
+        "Cette pause permet de relire. Renforcer la taille si les vignettes ne servent que de texture."
+      ],
+      [
+        518,
+        "Variations de start",
+        "Capitales et minuscules, contour puis aplat. Nombre de points d’exclamation variable.",
+        "Aplats saturés → contour blanc → plaque claire avec texture rose → mot foncé.",
+        "Changement d’état très rapide de 518 à 527. Le carré entre par la droite.",
+        "Sur un montage destiné au public, retenir une seule inversion et prolonger la lecture. Éviter le clignotement."
+      ],
+      [
+        531,
+        "Carré et mot",
+        "« Building » sans grasse, d’abord rose puis encre foncée.",
+        "Ivoire → mot → petit carré fuchsia.",
+        "Le carré passe de droite à gauche entre 531 et 540. Le texte diminue et change de couleur à son passage.",
+        "Animer le masque du mot avec le même X que le carré. Éviter de faire bouger toutes les lettres."
+      ],
+      [
+        541,
+        "Mot hors cadre",
+        "« Real » en très grand corps rose. Le R puis le l dépassent les bords.",
+        "Ivoire → lettres en aplat → flou local vers le pied.",
+        "Le R entre à droite à 541. Le bord gauche atteint x≈16 à 544 sur 240, puis sort. Vers 554 le l est visible en entier.",
+        "Employer un mot de trois à cinq lettres. Tester à petite taille si chaque lettre a été lisible au cours du trajet."
+      ],
+      [
+        555,
+        "Chute de taille",
+        "« projects » en bas de casse gras, même rose.",
+        "Gris très clair → mot centré → amorce d’une nouvelle trace.",
+        "Largeur mesurée de 128 px aux images 555–556, 49 à 557, 28 à 560 sur la grille de 240 px.",
+        "Conserver les deux premières poses identiques. Une interpolation continue supprime le choc de taille."
+      ],
+      [
+        565,
+        "Signature",
+        "Trait libre rouge et rose, légende et pictogrammes minuscules en pied.",
+        "Fond fixe → trait montant → boucles → libellé de marque.",
+        "Le mot se disperse, le tracé se replie et la signature reste au centre.",
+        "Employer sa propre signature. Laisser le trait finir avant de lancer le générique."
+      ]
+    ]
+  },
+  "B3": {
+    "titre": "After Effects · signal",
+    "fps": 30,
+    "total": 584,
+    "format": "720 × 874",
+    "typographie": "Les deux légendes fixes en capitales identifient le rendu et la vue de travail. Le sujet animé est un ensemble de signes géométriques.",
+    "fond": "Noir légèrement violet sur lavande pâle. Panneau supérieur pour la forme et inférieur pour les chemins et poignées.",
+    "usage": "État de connexion ou transition entre deux écrans. Aucun mot animé à imiter ici.",
+    "controle": "Les départs sont décalés de 194 puis 195 images. Vérifier le haut à 1, 195 et 390. Les courbes exactes du projet restent inconnues.",
+    "plans": [
+      [
+        0,
+        "Cycle 1 · Disque",
+        "Légendes fines fixes. Un disque noir isolé prend la place du titre.",
+        "Plaque claire → disque centré. Le panneau inférieur rend les axes visibles.",
+        "Entrée rapide puis freinage en taille. Le diamètre dépasse le tiers du petit cadre.",
+        "Point de départ pour une ouverture abstraite. Garder une épaisseur et des bouts ronds communs."
+      ],
+      [
+        14,
+        "Cycle 1 · Descente en courbe",
+        "Le disque se réduit jusqu’à la taille d’un point.",
+        "Aplat → point. La courbe de travail est visible en bas.",
+        "Le centre part à droite, plonge et revient sur la gauche pendant la réduction.",
+        "Lier position et diamètre à deux courbes. Éviter un simple fondu entre les formes."
+      ],
+      [
+        28,
+        "Cycle 1 · Barre d’état",
+        "Quatre barrettes, trois étages de signal et un boîtier à droite.",
+        "Points → barres à bouts ronds → arcs → batterie.",
+        "Montée en cascade des quatre barres. Le Wi-Fi et le corps de la batterie se forment sur des durées différentes.",
+        "Pour une interface, garder le symbole central fixe le temps de reconnaître les trois groupes."
+      ],
+      [
+        58,
+        "Cycle 1 · Rétraction",
+        "La batterie devient un trait. Les quatre barres restent distinctes.",
+        "Boîtier réduit → trait isolé. Le signal central garde sa position.",
+        "La largeur diminue plus vite que la hauteur. Le petit trait commence à descendre.",
+        "Raccorder le trait au prochain arc par son épaisseur et son extrémité."
+      ],
+      [
+        81,
+        "Cycle 1 · Orbite",
+        "Les barrettes se condensent en points. Le trait se courbe.",
+        "Wi-Fi centré → arc mobile → points en chaîne.",
+        "Le trait passe au-dessus du signal, contourne la gauche et s’allonge. Les points oscillent avec un retard.",
+        "Réutiliser pour un chargement. Retirer les points si le cercle seul donne déjà l’état."
+      ],
+      [
+        113,
+        "Cycle 1 · Verrouillage",
+        "Quatre points en bas. Un arc ouvert et trois petites formes centrales.",
+        "Signal → anneau ouvert → points glissés sous l’ouverture.",
+        "Les points dépassent brièvement leur hauteur finale puis se resserrent. L’arc cesse de tourner.",
+        "Marquer la fin du chargement par l’alignement. Laisser une pause pour la lecture."
+      ],
+      [
+        154,
+        "Cycle 1 · Traversée du signe",
+        "Le symbole central remplit le panneau. Les légendes restent en place.",
+        "Zoom isolé dans le cadre → noir → aplat vide.",
+        "Les bords de l’anneau et les points sortent avant le signe central. À la fin le panneau est vide.",
+        "Utiliser le noir comme coupe éventuelle. Le code s’arrête avant le très gros plan."
+      ],
+      [
+        194,
+        "Cycle 2 · Disque",
+        "Légendes fines fixes. Un disque noir isolé prend la place du titre.",
+        "Plaque claire → disque centré. Le panneau inférieur rend les axes visibles.",
+        "Entrée rapide puis freinage en taille. Le diamètre dépasse le tiers du petit cadre.",
+        "Point de départ pour une ouverture abstraite. Garder une épaisseur et des bouts ronds communs."
+      ],
+      [
+        208,
+        "Cycle 2 · Descente en courbe",
+        "Le disque se réduit jusqu’à la taille d’un point.",
+        "Aplat → point. La courbe de travail est visible en bas.",
+        "Le centre part à droite, plonge et revient sur la gauche pendant la réduction.",
+        "Lier position et diamètre à deux courbes. Éviter un simple fondu entre les formes."
+      ],
+      [
+        222,
+        "Cycle 2 · Barre d’état",
+        "Quatre barrettes, trois étages de signal et un boîtier à droite.",
+        "Points → barres à bouts ronds → arcs → batterie.",
+        "Montée en cascade des quatre barres. Le Wi-Fi et le corps de la batterie se forment sur des durées différentes.",
+        "Pour une interface, garder le symbole central fixe le temps de reconnaître les trois groupes."
+      ],
+      [
+        252,
+        "Cycle 2 · Rétraction",
+        "La batterie devient un trait. Les quatre barres restent distinctes.",
+        "Boîtier réduit → trait isolé. Le signal central garde sa position.",
+        "La largeur diminue plus vite que la hauteur. Le petit trait commence à descendre.",
+        "Raccorder le trait au prochain arc par son épaisseur et son extrémité."
+      ],
+      [
+        275,
+        "Cycle 2 · Orbite",
+        "Les barrettes se condensent en points. Le trait se courbe.",
+        "Wi-Fi centré → arc mobile → points en chaîne.",
+        "Le trait passe au-dessus du signal, contourne la gauche et s’allonge. Les points oscillent avec un retard.",
+        "Réutiliser pour un chargement. Retirer les points si le cercle seul donne déjà l’état."
+      ],
+      [
+        307,
+        "Cycle 2 · Verrouillage",
+        "Quatre points en bas. Un arc ouvert et trois petites formes centrales.",
+        "Signal → anneau ouvert → points glissés sous l’ouverture.",
+        "Les points dépassent brièvement leur hauteur finale puis se resserrent. L’arc cesse de tourner.",
+        "Marquer la fin du chargement par l’alignement. Laisser une pause pour la lecture."
+      ],
+      [
+        348,
+        "Cycle 2 · Traversée du signe",
+        "Le symbole central remplit le panneau. Les légendes restent en place.",
+        "Zoom isolé dans le cadre → noir → aplat vide.",
+        "Les bords de l’anneau et les points sortent avant le signe central. À la fin le panneau est vide.",
+        "Utiliser le noir comme coupe éventuelle. Le code s’arrête avant le très gros plan."
+      ],
+      [
+        389,
+        "Cycle 3 · Disque",
+        "Légendes fines fixes. Un disque noir isolé prend la place du titre.",
+        "Plaque claire → disque centré. Le panneau inférieur rend les axes visibles.",
+        "Entrée rapide puis freinage en taille. Le diamètre dépasse le tiers du petit cadre.",
+        "Point de départ pour une ouverture abstraite. Garder une épaisseur et des bouts ronds communs."
+      ],
+      [
+        403,
+        "Cycle 3 · Descente en courbe",
+        "Le disque se réduit jusqu’à la taille d’un point.",
+        "Aplat → point. La courbe de travail est visible en bas.",
+        "Le centre part à droite, plonge et revient sur la gauche pendant la réduction.",
+        "Lier position et diamètre à deux courbes. Éviter un simple fondu entre les formes."
+      ],
+      [
+        417,
+        "Cycle 3 · Barre d’état",
+        "Quatre barrettes, trois étages de signal et un boîtier à droite.",
+        "Points → barres à bouts ronds → arcs → batterie.",
+        "Montée en cascade des quatre barres. Le Wi-Fi et le corps de la batterie se forment sur des durées différentes.",
+        "Pour une interface, garder le symbole central fixe le temps de reconnaître les trois groupes."
+      ],
+      [
+        447,
+        "Cycle 3 · Rétraction",
+        "La batterie devient un trait. Les quatre barres restent distinctes.",
+        "Boîtier réduit → trait isolé. Le signal central garde sa position.",
+        "La largeur diminue plus vite que la hauteur. Le petit trait commence à descendre.",
+        "Raccorder le trait au prochain arc par son épaisseur et son extrémité."
+      ],
+      [
+        470,
+        "Cycle 3 · Orbite",
+        "Les barrettes se condensent en points. Le trait se courbe.",
+        "Wi-Fi centré → arc mobile → points en chaîne.",
+        "Le trait passe au-dessus du signal, contourne la gauche et s’allonge. Les points oscillent avec un retard.",
+        "Réutiliser pour un chargement. Retirer les points si le cercle seul donne déjà l’état."
+      ],
+      [
+        502,
+        "Cycle 3 · Verrouillage",
+        "Quatre points en bas. Un arc ouvert et trois petites formes centrales.",
+        "Signal → anneau ouvert → points glissés sous l’ouverture.",
+        "Les points dépassent brièvement leur hauteur finale puis se resserrent. L’arc cesse de tourner.",
+        "Marquer la fin du chargement par l’alignement. Laisser une pause pour la lecture."
+      ],
+      [
+        543,
+        "Cycle 3 · Traversée du signe",
+        "Le symbole central remplit le panneau. Les légendes restent en place.",
+        "Zoom isolé dans le cadre → noir → aplat vide.",
+        "Les bords de l’anneau et les points sortent avant le signe central. À la fin le panneau est vide.",
+        "Utiliser le noir comme coupe éventuelle. Le code s’arrête avant le très gros plan."
+      ]
+    ]
+  },
+  "B4": {
+    "titre": "STICKER · collage",
+    "fps": 25,
+    "total": 867,
+    "format": "720 × 1280",
+    "typographie": "Quatre registres dans le titre. Sans blanche étroite, script jaune, petit caractère gris sur une touche et capitales découpées. Sous-titres blancs bordés de noir dans le tutoriel.",
+    "fond": "Ciel en pixels, papier incliné et ombres courtes. Sur une scène filmée, les lettres du panneau gardent sa perspective.",
+    "usage": "Générique de créateur, démonstration d’effet et appel à commenter.",
+    "controle": "Vérifier la boucle du l au-dessus de la première ligne en 156 et les bords du panneau en 460. Les caractères imprimés et les mots rapportés bougent différemment.",
+    "plans": [
+      [
+        0,
+        "De la recherche au panneau",
+        "Texte d’interface, puis grandes capitales déjà imprimées sur le panneau bleu.",
+        "Page verticale → image du panneau → vignette de logiciel → flèche.",
+        "Défilement rapide puis stabilisation. La vignette remonte et la flèche apparaît.",
+        "Faire du panneau le point d’arrivée du défilement. Une seule flèche suffit à désigner le détail."
+      ],
+      [
+        20,
+        "Papier sur la photo",
+        "Les capitales du panneau sont progressivement masquées. Un script très large apparaît au-dessus.",
+        "Ciel → tôle inclinée → papiers avec bords visibles → lettrage jaune.",
+        "Les collages s’accumulent séparément. Un grand titre arrive en dernier autour de 50.",
+        "Réserver les textes indispensables à la zone qui restera libre. Orienter les papiers selon le support."
+      ],
+      [
+        60,
+        "Dialogue sur décor",
+        "Petites phrases blanches bordées de sombre, alternativement centrées et proches du personnage.",
+        "Photographie intérieure → silhouettes en papier → légende.",
+        "Le personnage change de taille et de pose. La légende reste courte et suit la réplique.",
+        "Détacher le sous-titre par un filet sombre. Ne pas le faire trembler avec la silhouette."
+      ],
+      [
+        119,
+        "Exclamation en papier",
+        "Trois grandes capitales de polices, tailles et couleurs différentes sur des chutes claires.",
+        "Photo → lettres en éventail → tête au premier plan → rupture colorée.",
+        "Apparition groupée puis coupure vers des bandes bruitées à 132.",
+        "Réserver les lettres hétérogènes à une exclamation. Remplacer la rupture par une coupe directe en version sobre."
+      ],
+      [
+        140,
+        "Ligne blanche",
+        "« Recreating » en sans légère très serrée, blanc avec ombre sombre décalée.",
+        "Ciel et nuages en gros pixels → ombre → ligne claire.",
+        "Début déjà visible à 140, mot entier vers 148. La ligne s’élève de quelques pixels.",
+        "Poser une base lisible avant le script. Sur ciel clair, garder une ombre bleue."
+      ],
+      [
+        152,
+        "Script jaune",
+        "« Cool » incliné, raccords continus. La hampe du l traverse la ligne précédente.",
+        "Ligne blanche → ombre bleue courte → jaune saturé.",
+        "De 152 à 157, la hauteur colorée passe de 61 à 101 px sur la grille de 240. Inclinaison plus forte à 158. Réduction vers 165.",
+        "Choisir un mot avec une ascendante. Garder deux ou trois lettres de la base entièrement visibles de chaque côté du croisement."
+      ],
+      [
+        159,
+        "Touche rapportée",
+        "Petit mot gris calé en bas à droite sur une touche claire.",
+        "Script → touche blanche en biais → double contour fin.",
+        "La touche arrive d’un coup à droite. Elle se réduit avec le script puis reprend un peu de taille.",
+        "Choisir une touche en rapport avec le message. La retirer pour une version à deux niveaux."
+      ],
+      [
+        167,
+        "Capitales une à une",
+        "« FROM » en capitales dépareillées, F rouge, R vert, O sur fond bleu, M brun.",
+        "Ciel → texte et touche → morceaux de papier superposés.",
+        "F en 167, R en 169, O en 171, M en 173. Les papiers se masquent partiellement.",
+        "Décaler de deux images à 25 i/s, soit 80 ms par lettre. Régler les chevauchements sur les bords du papier."
+      ],
+      [
+        175,
+        "Fin de phrase",
+        "Retour à la sans blanche avec « the » et points successifs.",
+        "Titre composé → fragment blanc à droite → ordinateur détouré au premier plan.",
+        "La ponctuation se complète, puis l’objet couvre une partie des capitales. Le groupe remonte avant la coupe.",
+        "Pour un titre autonome, finir avant l’objet. Réutiliser le même corps blanc au début et à la fin."
+      ],
+      [
+        199,
+        "Traduction et panneau",
+        "« Part one » puis deuxième écriture. Marques jaunes rectangulaires.",
+        "Ciel → carte de traduction → panneau plus proche → collages.",
+        "Le jaune suit les deux fragments à lire. Le panneau couvre une partie de la carte.",
+        "Accentuer une seule correspondance à la fois. Garder la typographie native de chaque écriture."
+      ],
+      [
+        236,
+        "Question illustrée",
+        "Légende courte en blanc à gros contour noir. Le texte de la bulle est beaucoup plus petit.",
+        "Fond en mouvement → carte de requête → silhouette → sous-titre.",
+        "La carte entre par la droite puis occupe le centre. La silhouette sort pour libérer le champ.",
+        "Traiter la requête comme une illustration si sa taille empêche de la lire."
+      ],
+      [
+        280,
+        "Séparation des plans",
+        "Texte d’application en haut, sous-titres contrastés en bas. « KEEP GOING » est imprimé sur le panneau.",
+        "Interface claire → résultat sur vert → sous-titre au-dessus.",
+        "L’image du panneau isolé apparaît vers 295 puis grossit.",
+        "Prévoir une version détourée du panneau pour pouvoir placer des lettres derrière."
+      ],
+      [
+        315,
+        "Forme sur le panneau",
+        "Capitales noires imprimées. Un rectangle blanc les recouvre.",
+        "Décor → capture de logiciel → photo du panneau → forme et points d’édition → légende.",
+        "Alternance de la photo et du détourage, puis zoom sur la surface à remplacer.",
+        "Repérer les quatre coins avant toute animation du lettrage."
+      ],
+      [
+        390,
+        "Précomposition et perspective",
+        "Les libellés du logiciel appartiennent à la démonstration. Le sous-titre livre le nom de l’effet.",
+        "Capture inclinée → fenêtre de précomposition → réglage Corner Pin → quatre coins de la plaque.",
+        "Le rectangle blanc est ajusté en perspective. La vue élargie permet de vérifier le parallélisme des bords.",
+        "Préparer les lettres dans un espace rectangulaire puis déformer le groupe avec les quatre coins du support."
+      ],
+      [
+        465,
+        "Intérieur du groupe",
+        "Sous-titres blancs sur la zone sombre. Les petites inscriptions des collages restent du décor.",
+        "Interface sombre → rectangle blanc → éléments détourés.",
+        "La vue change d’échelle. Les collages se rassemblent sur le rectangle.",
+        "Régler la densité en vue à plat avant de contrôler le résultat en perspective."
+      ],
+      [
+        534,
+        "Décalage des arrivées",
+        "Le texte explique les actions. Les trajectoires et pistes deviennent l’illustration.",
+        "Fond noir → rectangle → collages entrants → lignes et pistes visibles.",
+        "Les éléments arrivent de plusieurs directions. Vers 590–600 les débuts de calques forment un escalier.",
+        "Varier la direction et le délai. Garder le dernier impact plus lisible que le premier."
+      ],
+      [
+        619,
+        "Réaction du support",
+        "La légende nomme la rotation puis l’impact. Lettres et panneau restent solidaires.",
+        "Photo intégrée → panneau → point de collision → courbes et images clés.",
+        "La petite inclinaison du panneau répond à l’arrivée des papiers.",
+        "Faire pivoter le support depuis son pied et amortir le retour. Garder un texte extérieur stable."
+      ],
+      [
+        702,
+        "Mot derrière le poteau",
+        "« STICKER » en capitales blanches entre guillemets, sans légère et serrée.",
+        "Paysage → mot blanc → poteau et panneau détourés → papiers volants.",
+        "Retour à la photo en plein cadre. Le mot se complète vers 733. Le poteau masque une lettre puis bascule et libère le texte.",
+        "Un masque de premier plan suffit si la caméra reste fixe. Vérifier la lisibilité après le départ du poteau."
+      ],
+      [
+        783,
+        "Retour au dialogue",
+        "Sous-titre bref, puis place laissée à la réaction visuelle.",
+        "Pièce → silhouettes de papier → dernière réplique.",
+        "Changements de poses puis deux images noires à partir de 865.",
+        "Finir sans relancer le grand titre. Un silence typographique peut conclure la scène."
+      ]
+    ]
+  }
+}
